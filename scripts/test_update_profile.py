@@ -78,6 +78,22 @@ class CalendarTest(unittest.TestCase):
             group = ElementTree.fromstring(svg).find(".//*[@id='activity']")
             self.assertEqual(len({node.get("transform") for node in group}), 366)
 
+    def test_scales_follow_dates_instead_of_api_order(self):
+        days = {date(2025, 1, 3): 22, date(2025, 1, 2): 7, date(2025, 1, 1): 1, date(2024, 12, 31): 0}
+        marks = profile.scales(days)
+        self.assertEqual(marks, profile.scales(dict(reversed(days.items()))))
+        self.assertEqual(re.findall(r'fill="(#[a-f0-9]+)"', marks), ["#f2fbff", "#b4fff1", "#fff3a9"])
+        self.assertNotIn("<use", profile.scales({}))
+
+    def test_static_scenes_and_linked_icons(self):
+        for svg in self.root.joinpath("assets").rglob("*.svg"):
+            text = svg.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"crispEdges|<image\b|<animate|<script|@keyframes|<text\b")
+            root = ElementTree.fromstring(text)
+            identifiers = {node.get("id") for node in root.iter() if node.get("id")}
+            for link in re.findall(r'(?:href="|url\()#([\w-]+)', text):
+                self.assertIn(link, identifiers)
+
     def test_reject_partial_or_broken_response(self):
         original = self.output()
         for failure in ("error", "missing", "duplicate", "mismatch", "negative", "boolean", "outside"):

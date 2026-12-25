@@ -1,5 +1,6 @@
 import calendar
 import json
+import math
 import re
 import subprocess
 from datetime import date, datetime, timezone
@@ -87,29 +88,28 @@ def calendar_markup(rows):
             f'  <sub>{start} – {last:%b %Y} · <a href="./ACTIVITY.md">{stats}</a></sub>\n</p>')
 
 
-def crystals(active, night):
-    sky = [(5, 4, 58, 38), (72, 4, 199, 10), (96, 11, 163, 17),
-           (218, 25, 245, 39), (232, 4, 253, 23), (283, 4, 375, 21), (341, 22, 374, 30)]
-    lake = [(165, 112, 246, 119), (222, 99, 247, 111)]
-    cells = [(x, y) for left, top, right, bottom in sky + lake
-             for y in range(top, bottom, 4) for x in range(left, right, 4)]
-    candidates = sorted(cells, key=lambda p: (p[0] * 73 + p[1] * 137 + p[0] * p[1]) % 1013)
-    bright = []
-    for x, y in candidates:
-        if all((x - a)**2 + (y - b)**2 >= 14**2 for a, b in bright):
-            bright.append((x, y))
-        if len(bright) == 28:
-            break
-    ordered = bright + [point for point in candidates if point not in bright]
-    if active > len(ordered):
-        raise ValueError("Not enough places for every active day")
-    colors = ("#f2ffff", "#82e6ff") if night else ("#ffffff", "#eafcff")
-    stars = ("M0 -3L1 -1L3 0L1 1L0 3L-1 1L-3 0L-1 -1Z",
-             "M0 -2L1 0L0 2L-1 0Z", "M0 -2L2 0L0 2L-2 0Z")
+WAVES = ((112, 210), (274, 248), (448, 194), (622, 238), (757, 133))
+
+
+def scales(days):
+    counts = [value for _, value in sorted(days.items()) if value]
     marks = []
-    for i, (x, y) in enumerate(ordered[:active]):
-        shape = stars[i % 3] if i < len(bright) else "M0 0h1v1H0z"
-        marks.append(f'    <path transform="translate({x} {y})" fill="{colors[i % 2]}" d="{shape}"/>')
+    for i, count in enumerate(counts):
+        position = 0.18 + 3.58 * (i + 0.5) / len(counts)
+        part = int(position)
+        t = position - part
+        x0, y0 = WAVES[part]
+        x1, y1 = WAVES[part + 1]
+        x = x0 + (x1 - x0) * t
+        y = y0 + (y1 - y0) * t * t * (3 - 2 * t)
+        slope = 6 * (y1 - y0) * t * (1 - t) / (x1 - x0)
+        angle = math.degrees(math.atan(slope))
+        height = 0.40 + 0.16 * position
+        width = min(height * 1.35, (x1 - x0) * 3.58 / (len(counts) * 23))
+        tint = "#fff3a9" if count >= 20 else "#b4fff1" if count >= 5 else "#f2fbff"
+        marks.append(f'    <use xlink:href="#scale" fill="{tint}" '
+                     f'transform="translate({x:.2f} {y:.2f}) rotate({angle:.2f}) '
+                     f'scale({width:.3f} {height:.3f})"/>')
     return "\n".join(['  <g id="activity">', *marks, '  </g>'])
 
 
@@ -139,7 +139,7 @@ def render(root, today, payload):
     for theme in ("midnight", "sunrise"):
         svg = root / "assets" / (theme + ".svg")
         image = replace_section(svg.read_text(encoding="utf-8"), r'  <g id="activity">.*?</g>',
-                                crystals(active, theme == "midnight"))
+                                scales(days))
         ElementTree.fromstring(image)
         files[svg] = image
     for _, kind in BALLS:

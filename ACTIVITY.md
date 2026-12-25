@@ -1,8 +1,8 @@
-# Articuno’s field guide
+# Reading the activity calendar
 
 [Back to the profile](./README.md)
 
-The twelve Poké Balls cover the current month and the previous eleven, from left to right. Select a ball or a month below to open the corresponding activity on GitHub. Each crystal in the landscape marks one active day. After 28 days, smaller points of light keep the sky and lake clear.
+The twelve Poké Balls cover the current month and the previous eleven, from left to right. Select a ball or a month below to open the corresponding activity on GitHub. The ice serpent carries one scale for each active day. Read from the tail on the left to the crest on the right. White scales mark 1–4 contributions, mint marks 5–19 and gold marks 20 or more. Inactive days leave no scale.
 
 <!-- months:start -->
 

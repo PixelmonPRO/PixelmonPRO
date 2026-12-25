@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/midnight.svg">
-    <img src="./assets/sunrise.svg" width="100%" alt="Articuno soaring over an alpine lake. Each ice crystal marks an active day on GitHub.">
+    <img src="./assets/sunrise.svg" width="100%" alt="An ice serpent crossing a mountain lake. Its Articuno crest leads a trail of scales, one per active day on GitHub.">
   </picture>
 </p>
 
