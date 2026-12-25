@@ -1,0 +1,45 @@
+name: Refresh the contribution calendar
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile.yml"
+      - "scripts/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-calendar
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'PixelmonPRO/PixelmonPRO' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Test the renderer
+        run: python3 -B -m unittest discover -s scripts
+      - name: Read contributions from GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/update_profile.py
+      - name: Save changed files only
+        run: |
+          git add -- README.md ACTIVITY.md assets/midnight.svg assets/sunrise.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(profile): refresh contribution calendar"
+          git push origin HEAD:main

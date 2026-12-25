@@ -1,0 +1,10 @@
+query($login: String!, $start: DateTime!, $end: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $start, to: $end) {
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { date contributionCount } }
+      }
+    }
+  }
+}

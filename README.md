@@ -1,17 +1,26 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/midnight.svg">
-    <img src="./assets/sunrise.svg" width="100%" alt="Articuno — a pixel snake chasing an apple over an alpine lake.">
+    <img src="./assets/sunrise.svg" width="100%" alt="Articuno soaring over an alpine lake. Each ice crystal marks an active day on GitHub.">
   </picture>
 </p>
 
 <p align="center">
-  I build tools in <strong>Java</strong> and translate open source software into Russian.<br>
+  I build tools for <strong>Java</strong> developers and translate games into Russian.<br>
   I also dance to drum &amp; bass.
 </p>
 
+<!-- calendar:start -->
+
 <p align="center">
-  <a href="https://t.me/ArticunoPRO"><strong>Telegram</strong></a> &nbsp;·&nbsp;
-  <a href="mailto:articuno.develop@gmail.com">Email</a> &nbsp;·&nbsp;
+  <a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-01-01&amp;to=2026-01-31" title="January 2026 · 22 contributions"><img alt="January 2026 · 22 contributions" src="./assets/balls/ultra.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-02-01&amp;to=2026-02-28" title="February 2026 · 15 contributions"><img alt="February 2026 · 15 contributions" src="./assets/balls/great.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-03-01&amp;to=2026-03-31" title="March 2026 · 3 contributions"><img alt="March 2026 · 3 contributions" src="./assets/balls/poke.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-04-01&amp;to=2026-04-30" title="April 2026 · 212 contributions"><img alt="April 2026 · 212 contributions" src="./assets/balls/master.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-05-01&amp;to=2026-05-31" title="May 2026 · 0 contributions"><img alt="May 2026 · 0 contributions" src="./assets/balls/empty.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-06-01&amp;to=2026-06-30" title="June 2026 · 0 contributions"><img alt="June 2026 · 0 contributions" src="./assets/balls/empty.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-07-01&amp;to=2026-07-31" title="July 2026 · 0 contributions"><img alt="July 2026 · 0 contributions" src="./assets/balls/empty.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-08-01&amp;to=2026-08-31" title="August 2026 · 4 contributions"><img alt="August 2026 · 4 contributions" src="./assets/balls/poke.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-09-01&amp;to=2026-09-30" title="September 2026 · 1 contribution"><img alt="September 2026 · 1 contribution" src="./assets/balls/poke.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-10-01&amp;to=2026-10-31" title="October 2026 · 0 contributions"><img alt="October 2026 · 0 contributions" src="./assets/balls/empty.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-11-01&amp;to=2026-11-30" title="November 2026 · 0 contributions"><img alt="November 2026 · 0 contributions" src="./assets/balls/empty.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-12-01&amp;to=2026-12-31" title="December 2026 · 1 contribution"><img alt="December 2026 · 1 contribution" src="./assets/balls/poke.svg" width="8%"></a><br>
+  <sub>Jan – Dec 2026 · <a href="./ACTIVITY.md">258 contributions · 20 active days</a></sub>
+</p>
+
+<!-- calendar:end -->
+
+<p align="center">
+  <a href="https://t.me/ArticunoPRO"><strong>Telegram</strong></a> &emsp;
+  <a href="mailto:articuno.develop@gmail.com">Email</a> &emsp;
   <a href="https://soundcloud.com/articunopro">SoundCloud</a>
 </p>

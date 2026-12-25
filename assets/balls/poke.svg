@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 32 32" width="44" height="44" shape-rendering="crispEdges">
+  <title>Poké Ball</title>
+  <path fill="#17223b" d="M8 2h8v1h2v1h2v2h1v2h1v8h-1v2h-1v2h-2v1h-2v1H8v-1H6v-1H4v-2H3v-2H2V8h1V6h1V4h2V3h2z"/>
+  <path fill="#bacce0" d="M4 13h16v3h-1v1h-1v1h-1v1h-2v1H9v-1H7v-1H6v-1H5v-1H4z"/>
+  <path fill="#f5fafc" d="M4 13h14v2h-1v1h-1v1h-2v1H7v-1H6v-1H5v-1H4z"/>
+  <path fill="#b2253f" d="M4 11V8h1V7h1V6h1V5h2V4h6v1h2v1h1v1h1v1h1v3z"/>
+  <path fill="#fa4447" d="M4 11V8h1V7h1V6h1V5h2V4h6v1h2v4h-2v1H9v1z"/>
+  <path fill="#ffa5a6" d="M6 8V7h1V6h3v1H8v1z"/>
+  <path fill="#17223b" d="M10 8h4v1h1v1h1v4h-1v1h-1v1h-4v-1H9v-1H8v-4h1V9h1z"/>
+  <path fill="#e1ebf2" d="M10 10h4v4h-4z"/>
+  <path fill="#fff" d="M10 10h3v3h-3z"/>
+</svg>
