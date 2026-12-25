@@ -2,7 +2,7 @@
 
 [Back to the profile](./README.md)
 
-The twelve Poké Balls cover the current month and the previous eleven, from left to right. Select a ball or a month below to open the corresponding activity on GitHub. The ice serpent carries one scale for each active day. Read from the tail on the left to the crest on the right. White scales mark 1–4 contributions, mint marks 5–19 and gold marks 20 or more. Inactive days leave no scale.
+The twelve Poké Balls cover the current month and the previous eleven, from left to right. Select a ball or a month below to open the corresponding activity on GitHub. Each scale on Articuno’s tail marks one active day. Read from the tip on the left toward the wings on the right. White scales mark 1–4 contributions, mint marks 5–19 and gold marks 20 or more. Inactive days leave no scale.
 
 <!-- months:start -->
 
