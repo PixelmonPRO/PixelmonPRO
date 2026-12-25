@@ -1,8 +1,10 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/midnight.svg">
-    <img src="./assets/sunrise.svg" width="100%" alt="Articuno gliding over a mountain lake with wings spread. Each scale on the tail marks an active day on GitHub.">
-  </picture>
+  <a href="./assets/flight.gif" title="Open the animated banner">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/flight-still.png">
+      <img src="./assets/flight.gif" width="100%" alt="Articuno in the sunset sky. Each spark in the wake marks an active day on GitHub.">
+    </picture>
+  </a>
 </p>
 
 <p align="center">

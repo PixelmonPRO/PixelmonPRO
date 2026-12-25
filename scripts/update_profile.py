@@ -3,6 +3,7 @@ import json
 import math
 import re
 import subprocess
+import tempfile
 from datetime import date, datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree
@@ -128,6 +129,21 @@ def section(path, name, content):
     return replace_section(current, begin + ".*?" + end, "\n\n".join([begin, content, end]))
 
 
+def flight(root, days):
+    counts = [value for _, value in sorted(days.items()) if value]
+    source = root / "assets/intro.gif"
+    with tempfile.TemporaryDirectory() as scratch:
+        poster = Path(scratch) / "still.png"
+        result = subprocess.run(
+            ["go", "run", ROOT / "scripts/flight.go", source, poster],
+            input=json.dumps(counts).encode(), stdout=subprocess.PIPE, check=True, timeout=120,
+        )
+        if not result.stdout.startswith(b"GIF89a") or not result.stdout.endswith(b";"):
+            raise ValueError("Incomplete flight animation")
+        return {root / "assets/flight.gif": result.stdout if counts else source.read_bytes(),
+                root / "assets/flight-still.png": poster.read_bytes()}
+
+
 def render(root, today, payload):
     period = months(today)
     days = read_days(payload, period[0], today)
@@ -144,6 +160,9 @@ def render(root, today, payload):
         files[svg] = image
     for _, kind in BALLS:
         ElementTree.parse(root / "assets" / "balls" / (kind + ".svg"))
+    for path, content in flight(root, days).items():
+        if not path.exists() or path.read_bytes() != content:
+            path.write_bytes(content)
     for path, text in files.items():
         if path.read_text(encoding="utf-8") != text:
             path.write_text(text, encoding="utf-8", newline="\n")

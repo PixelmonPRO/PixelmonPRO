@@ -2,6 +2,7 @@ import contextlib
 import io
 import re
 import shutil
+import subprocess
 import tempfile
 import unittest
 from datetime import date, timedelta
@@ -55,11 +56,20 @@ class CalendarTest(unittest.TestCase):
 
     def test_sparse_calendar_and_repeat(self):
         data = response(self.today, {date(2024, 1, 1): 1, date(2024, 2, 28): 48, date(2024, 2, 29): 2})
+        source = (self.root / "assets/intro.gif").read_bytes()
         self.update(data)
         first = self.output()
+        banner = (self.root / "assets/flight.gif").read_bytes()
+        poster = (self.root / "assets/flight-still.png").read_bytes()
+        self.assertNotEqual(source, banner)
         self.update(data)
         self.assertEqual(first, self.output())
+        self.assertEqual(banner, (self.root / "assets/flight.gif").read_bytes())
+        self.assertEqual(poster, (self.root / "assets/flight-still.png").read_bytes())
+        self.assertEqual(source, (self.root / "assets/intro.gif").read_bytes())
         text = self.readme.read_text(encoding="utf-8")
+        self.assertIn('src="./assets/flight.gif"', text)
+        self.assertIn('srcset="./assets/flight-still.png"', text)
         self.assertIn("51 contributions · 3 active days", text)
         self.assertIn("January 2024 · 1 contribution\"", text)
         self.assertEqual(re.findall(r'assets/balls/(\w+)\.svg', text), ["poke", "master"] + ["empty"] * 10)
@@ -72,6 +82,8 @@ class CalendarTest(unittest.TestCase):
 
     def test_zero_and_leap_year_capacity(self):
         self.update(response(self.today, {}))
+        self.assertEqual((self.root / "assets/intro.gif").read_bytes(),
+                         (self.root / "assets/flight.gif").read_bytes())
         self.assertEqual(self.readme.read_text(encoding="utf-8").count("balls/empty.svg"), 12)
         self.update(response(self.today, {self.today - timedelta(days=n): 3 for n in range(366)}))
         for svg in self.output()[2:]:
@@ -122,6 +134,18 @@ class CalendarTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.update(response(self.today, {}))
         self.assertEqual(self.output(), original)
+
+    def test_damaged_animation_keeps_last_snapshot(self):
+        original = self.output()
+        assets = self.root / "assets"
+        (assets / "intro.gif").write_bytes(b"broken GIF")
+        banner = (assets / "flight.gif").read_bytes()
+        poster = (assets / "flight-still.png").read_bytes()
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.update(response(self.today, {self.today: 1}))
+        self.assertEqual(original, self.output())
+        self.assertEqual(banner, (assets / "flight.gif").read_bytes())
+        self.assertEqual(poster, (assets / "flight-still.png").read_bytes())
 
     def test_damaged_second_image_does_not_update_first(self):
         (self.root / "assets/sunrise.svg").write_text("<svg/>", encoding="utf-8")
