@@ -2,11 +2,11 @@ import {test} from "node:test"
 import assert from "node:assert/strict"
 import {readFileSync} from "node:fs"
 import {createCanvas} from "@napi-rs/canvas"
-import {selection} from "./visit.mjs"
+import {selection,skyLayer,upcoming} from "./visit.mjs"
 import "./water/trail.js"
 import "./water/koi.js"
 
-const {forDate,sky,water}=globalThis.LakeVisits
+const {forDate,water}=globalThis.LakeVisits
 const {months}=JSON.parse(readFileSync(new URL("../../archive/lake.json",import.meta.url),"utf8"))
 const dates=year=>{
   const values=[]
@@ -41,7 +41,15 @@ test("a pair switches together, including posters, without touching totals or li
   assert.throws(()=>selection(source+source))
 })
 
-test("all variants loop on both layers and leave the contribution route intact",()=>{
+test("the site includes both sides of a date boundary without publishing a calendar",()=>{
+  assert.equal(upcoming(new Date("2028-04-10T20:59:59Z")).size,0)
+  assert.deepEqual([...upcoming(new Date("2028-02-28T17:00:00Z"))],[["leviathan","winter"]])
+  assert.deepEqual([...upcoming(new Date("2028-12-31T09:00:00Z"))],
+    [["finale","winter"],["bloom","winter"]])
+  assert.deepEqual([...upcoming(new Date("2028-12-31T21:00:00Z"))],[["bloom","winter"]])
+})
+
+test("all variants loop on both layers and leave the contribution route intact",async()=>{
   const ctx=createCanvas(1280,320).getContext("2d")
   const plan=globalThis.LakeTrail.course(months,"winter","day")
   const original=JSON.stringify(plan)
@@ -52,7 +60,8 @@ test("all variants loop on both layers and leave the contribution route intact",
   }
   for(const key of dates(2028)){
     for(const phase of ["day","night","sunset","dawn"]){
-      const draw=t=>sky(ctx,key,t,phase)
+      const paint=await skyLayer(key,phase)
+      const draw=t=>paint(ctx,t)
       const first=frame(draw,0)
       assert.ok(first.some(x=>x>0),key)
       const last=frame(draw,1)

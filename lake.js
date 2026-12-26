@@ -18,7 +18,14 @@
   const monthName=key=>locale.format(new Date(key+"-01T00:00:00Z"))
   const dateLabel=key=>monthName(key)+" "+key.slice(0,4)
   const count=(n,name)=>n.toLocaleString("en")+" "+name+(n===1?"":"s")
-  const url=()=>"assets/sky/"+$("season").value+"-"+$("phase").value+(state.playing?".gif":".png")
+  const composite=new Set(($("sky").dataset.scenes||"").split(" ").filter(Boolean))
+  const createCanvas=(width,height)=>Object.assign(document.createElement("canvas"),{width,height})
+  let details
+  function url(){
+    const {season,phase,visit}=state.plan
+    const name=composite.has(visit)?"visit-"+visit:season
+    return "assets/sky/"+name+"-"+phase+(state.playing?".gif":".png")
+  }
   const dayKey=(key,day)=>key+"-"+String(day).padStart(2,"0")
   let handle=0, previous=0
 
@@ -47,9 +54,9 @@
     const {position,plan,texture,selected}=state
     const t=(position+.54)%1
     const stats=lake.render(ctx,plan,texture,t)
-    if(plan.visit){
+    if(plan.visit&&!composite.has(plan.visit)){
       veil.clearRect(0,0,1280,320)
-      visits.sky(veil,plan.visit,t,plan.phase)
+      visits.sky(veil,plan.visit,t,plan.phase,plan.painting)
     }
     if(selected)lake.ripple(ctx,selected.x,selected.y,selected.radius+12,1,"#ffedc9")
     $("time").value=Math.round(position*1000)
@@ -89,7 +96,23 @@
     const key=state.plan.season===seasonAt(localTime())?visits.forDate(new Date()):null
     if(state.plan.visit===key)return false
     state.plan.visit=key
-    $("veil").hidden=!key
+    $("veil").hidden=!key||composite.has(key)
+    state.plan.painting=null
+    if(!$("veil").hidden&&visits.painted(key)){
+      const plan=state.plan
+      if(!details){
+        details=new Image()
+        details.src="scripts/motion/water/details.webp"
+      }
+      const sheet=details
+      sheet.decode().then(()=>{
+        if(state.plan!==plan||plan.visit!==key)return
+        plan.painting=visits.material(sheet,createCanvas,key,plan.phase)
+        display()
+      }).catch(()=>{
+        if(details===sheet)details=null
+      })
+    }
     state.plan.scenery=key?(c,t,x,plan)=>visits.water(c,key,t,x,plan):undefined
     return true
   }
@@ -141,7 +164,6 @@
     try{
       await Promise.all([water.decode(),bank.decode(),cover.decode()])
       if(token!==state.token)return
-      const createCanvas=(width,height)=>Object.assign(document.createElement("canvas"),{width,height})
       state.texture=lake.prepare(createCanvas,state.plan,water,bank,cover)
       $("play").disabled=false
       playback()
@@ -193,6 +215,13 @@
     }
     if(selected)visit(selected)
   }
+  $("sky").onerror=()=>{
+    if(composite.delete(state.plan.visit)){
+      state.plan.visit=undefined
+      syncVisit()
+      playback()
+    }
+  }
   $("phase").onchange=load
   $("season").onchange=load
   $("retry").onclick=load
@@ -200,7 +229,7 @@
   function watchDate(){
     clearTimeout(midnight)
     if(document.hidden)return
-    if(syncVisit())display()
+    if(syncVisit())playback()
     midnight=setTimeout(watchDate,86400000-localTime().getTime()%86400000+50)
   }
   document.addEventListener("visibilitychange",()=>{

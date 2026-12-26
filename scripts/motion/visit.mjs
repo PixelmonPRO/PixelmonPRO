@@ -2,6 +2,7 @@ import {copyFileSync,readFileSync,writeFileSync,mkdtempSync,rmSync} from "node:f
 import {join,resolve} from "node:path"
 import {tmpdir} from "node:os"
 import {fileURLToPath} from "node:url"
+import "./water/motifs.js"
 import "./water/visits.js"
 
 const visits=globalThis.LakeVisits
@@ -16,16 +17,61 @@ export function selection(markdown) {
   return {season,phase,markdown}
 }
 
+export async function skyLayer(key,phase) {
+  let painting
+  if(visits.painted(key)){
+    const {loadImage,createCanvas}=await import("@napi-rs/canvas")
+    const sheet=await loadImage(new URL("./water/details.webp",import.meta.url))
+    painting=visits.material(sheet,createCanvas,key,phase)
+  }
+  return (ctx,t)=>visits.sky(ctx,key,t,phase,painting)
+}
+
 export async function renderVisit(folder,key,season,phase,months) {
   const {animator,encode}=await import("./render.mjs")
   const {frameCount}=await import("./route.mjs")
   const {animate}=await import("./lake.mjs")
-  const top=await animator(season,phase,(c,t,light)=>visits.sky(c,key,t,light))
+  const top=await animator(season,phase,await skyLayer(key,phase))
   const water=await animate(months,season,phase,(c,t,x,plan)=>visits.water(c,key,t,x,plan))
   const palette=join(folder,"palette.png")
   await encode(top,frameCount(phase),join(folder,"sky.gif"),palette)
   await encode(i=>water(i*globalThis.LakeTrail.frames/192),192,join(folder,"lake.gif"),palette,20)
   writeFileSync(join(folder,"lake.png"),water(0,true).toBuffer("image/png"))
+}
+
+export function upcoming(instant) {
+  const scenes=new Map()
+  for(const delta of [0,86400000]){
+    const day=new Date(instant.getTime()+delta)
+    const key=visits.forDate(day)
+    if(!key)continue
+    const month=new Date(day.getTime()+3*3600000).getUTCMonth()
+    scenes.set(key,["winter","spring","summer","autumn"][Math.floor(((month+1)%12)/3)])
+  }
+  return scenes
+}
+
+async function packageSkies(instant) {
+  const scenes=upcoming(instant)
+  if(!scenes.size)return
+  const {animator,encode}=await import("./render.mjs")
+  const {frameCount}=await import("./route.mjs")
+  const {phases}=await import("./sky.mjs")
+  const page=join(root,"_site","lake.html")
+  const html=readFileSync(page,"utf8")
+  const slot='<img id="sky"'
+  if(!html.includes(slot))throw new Error("Missing sky in lake page")
+  const folder=mkdtempSync(join(tmpdir(),"profile-site-"))
+  try{
+    for(const [key,season] of scenes)for(const phase of phases){
+      const draw=await animator(season,phase,await skyLayer(key,phase))
+      const gif=join(root,"_site","assets","sky","visit-"+key+"-"+phase+".gif")
+      await encode(draw,frameCount(phase),gif,join(folder,"palette.png"))
+    }
+    writeFileSync(page,html.replace(slot,slot+' data-scenes="'+[...scenes.keys()].join(" ")+'"'))
+  }finally{
+    rmSync(folder,{recursive:true,force:true})
+  }
 }
 
 async function apply(key) {
@@ -50,5 +96,6 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   if(!Number.isFinite(instant.getTime()))throw new RangeError("Invalid instant")
   const key=visits.forDate(instant)
   if(process.argv[2]==="--active")console.log(key?"yes":"no")
+  else if(process.argv[2]==="--site")await packageSkies(instant)
   else if(key)await apply(key)
 }
