@@ -46,7 +46,7 @@ class CalendarTest(unittest.TestCase):
     def test_calendar_boundaries(self):
         self.assertEqual(profile.months(date(2025, 1, 1))[0], date(2024, 2, 1))
         self.assertEqual(profile.months(date(2025, 2, 1))[-1], date(2025, 2, 1))
-        self.assertIn("to=2024-02-29", profile.month_link(date(2024, 2, 1), 2))
+        self.assertIn("to=2024-02-29", profile.month_link(date(2024, 2, 1), 2, 1))
 
     def test_thresholds(self):
         cases = {0: "empty", 1: "poke", 4: "poke", 5: "great", 19: "great",
@@ -71,8 +71,14 @@ class CalendarTest(unittest.TestCase):
         self.assertIn('src="./assets/flight.gif"', text)
         self.assertIn('srcset="./assets/flight-still.png"', text)
         self.assertIn("51 contributions · 3 active days", text)
-        self.assertIn("January 2024 · 1 contribution\"", text)
-        self.assertEqual(re.findall(r'assets/balls/(\w+)\.svg', text), ["poke", "master"] + ["empty"] * 10)
+        self.assertIn("January 2024 · 1 contribution · 1 active day\"", text)
+        balls = re.findall(r'src="./(archive/\d{4}/\d{2}-ball.svg)"', text)
+        self.assertEqual(len(balls), 12)
+        icons = [(self.root / path).read_text(encoding="utf-8") for path in balls]
+        self.assertIn("Poké Ball · January 2024", icons[0])
+        self.assertIn("Master Ball · February 2024", icons[1])
+        self.assertIn('stroke-dasharray="2 27"', icons[1])
+        self.assertTrue(all("stroke-dasharray" not in icon for icon in icons[2:]))
         self.assertEqual(text.count("tab=overview"), 12)
         self.assertIn("[Feb 2024]", first[1].decode())
         self.assertIn("to=2024-02-29) | 50 | 2 |", first[1].decode())
@@ -84,7 +90,10 @@ class CalendarTest(unittest.TestCase):
         self.update(response(self.today, {}))
         self.assertEqual((self.root / "assets/intro.gif").read_bytes(),
                          (self.root / "assets/flight.gif").read_bytes())
-        self.assertEqual(self.readme.read_text(encoding="utf-8").count("balls/empty.svg"), 12)
+        balls = list(self.root.glob("archive/2024/*-ball.svg"))
+        self.assertEqual(len(balls), 12)
+        for path in balls:
+            self.assertNotIn("stroke-dasharray", path.read_text(encoding="utf-8"))
         self.update(response(self.today, {self.today - timedelta(days=n): 3 for n in range(366)}))
         for svg in self.output()[2:]:
             group = ElementTree.fromstring(svg).find(".//*[@id='activity']")

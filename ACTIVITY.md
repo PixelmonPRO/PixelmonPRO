@@ -1,12 +1,26 @@
-# Reading the activity calendar
+# Side B
 
 [Back to the profile](./README.md)
 
-The twelve Poké Balls cover the current month and the previous eleven, from left to right. Select a ball or a month below to open the corresponding activity on GitHub.
+<!-- sleeve:start -->
 
-Each spark trailing Articuno marks one active day. Read from the left toward the tail. A pulse of light travels along the trail once per loop. Larger sparks mark busier days.
+[![Side B · December 2026 · 1 contribution · 1 active day](./archive/2026/12.svg)](./archive/2026/12.svg)
 
-[Animation](./assets/flight.gif) · [Still frame](./assets/flight-still.png) · [Original GIF](./assets/intro.gif)
+**December 2026 · 1 contribution · 1 active day**
+
+<p><strong>Save point → <span lang="ru">Точка сохранения</span></strong><br>A location calls for a noun. On a button, the same idea becomes a verb — «Сохранить».</p>
+
+[All sleeves](./archive/README.md) · [Constellation](./archive/2026/12-sky.svg) · [Arkberg](./archive/2026/12-ridge.svg)
+
+<!-- sleeve:end -->
+
+Each sleeve carries a month of my GitHub calendar. Read the record clockwise from the top. A mint ray marks an active day. Its length reflects the number of contributions on that date.
+
+Stars connect consecutive active dates. The Arkberg skyline puts a peak on every active day. The largest daily count in each year sets the scale, with a square root to keep quieter days visible.
+
+## Twelve months
+
+The Poké Balls on the profile open the last twelve months of activity, oldest first. The outer ring shows the share of active days in the month.
 
 <!-- months:start -->
 
@@ -39,7 +53,14 @@ Each spark trailing Articuno marks one active day. Read from the left toward the
 
 Counts come from the [GitHub contribution calendar](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference). They include qualifying commits, issues, pull requests and reviews.
 
-## The fjord
+<details>
+<summary>From the original sunset to a trail of sparks</summary>
+
+![The trail at sunset](./assets/flight-still.png)
+
+The [original loop](./assets/intro.gif) shows Articuno above the city. In [the calendar version](./assets/flight.gif), one spark appears for each active day. Follow the trail from the left toward the tail. A pulse travels along it once per loop.
+
+### The fjord
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/midnight.svg">
@@ -48,9 +69,13 @@ Counts come from the [GitHub contribution calendar](https://docs.github.com/en/a
 
 The static illustration follows your GitHub theme. Read from the tip of the tail toward the wings. White scales mark 1–4 contributions, mint marks 5–19 and gold marks 20 or more.
 
+</details>
+
 ## Updates
 
 [GitHub Actions](./.github/workflows/profile.yml) checks once a day at 06:17 UTC and saves only changed files. A failed query leaves the previous snapshot in place. GitHub may [pause schedules after 60 days without repository activity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). The repository owner can enable or run the workflow from the Actions tab.
+
+[Editing the collection, publishing the interactive edition and opening a seasonal poll](./scripts/EDITIONS.md)
 
 The renderer needs Python 3.10+, Go 1.22+ and an authenticated GitHub CLI. It requests dates and contribution counts from the [GraphQL calendar](./scripts/calendar.graphql). No separate service or personal access token is required for the workflow.
 

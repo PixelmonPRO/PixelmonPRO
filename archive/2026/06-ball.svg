@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="36" viewBox="0 0 64 48" role="img" aria-labelledby="label">
+  <title id="label">Quiet month · June 2026 · 0 contributions · 0 active days</title>
+  <circle cx="32" cy="24" r="16.5" fill="#82acbf" fill-opacity=".09" stroke="#72879b" stroke-width="2"/>
+  <path d="M15.5 24H27.5M36.5 24H48.5" stroke="#72879b" stroke-width="2.3"/>
+  <circle cx="32" cy="24" r="4.5" fill="none" stroke="#72879b" stroke-width="2"/>
+<circle cx="32" cy="24" r="22" fill="none" stroke-width="2.4" stroke="#8199b2" opacity=".24"/>
+</svg>

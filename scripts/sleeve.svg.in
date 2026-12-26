@@ -1,0 +1,52 @@
+<defs>
+<linearGradient id="sleeve" x2="1" y2=".65">
+<stop stop-color="#10192b"/>
+<stop offset="1" stop-color="#1e2b43"/>
+</linearGradient>
+<linearGradient id="skyline" x2=".16" y2=".94">
+<stop stop-color="#22315b"/>
+<stop offset=".49" stop-color="{mid}"/>
+<stop offset="1" stop-color="{sun}"/>
+</linearGradient>
+<linearGradient id="disc" x1=".1" x2=".92" y1=".05" y2=".9">
+<stop stop-color="#050d17"/>
+<stop offset=".29" stop-color="#28425a"/>
+<stop offset=".5" stop-color="#0a1220"/>
+<stop offset=".72" stop-color="#243551"/>
+<stop offset="1" stop-color="#020913"/>
+</linearGradient>
+<clipPath id="cover">
+<rect x="41" y="45" width="312" height="330" rx="3"/>
+</clipPath>
+</defs>
+<rect width="700" height="420" rx="18" fill="url(#sleeve)"/>
+<g clip-path="url(#cover)">
+<rect x="41" y="45" width="312" height="330" fill="url(#skyline)"/>
+<circle cx="159" cy="166" r="49" fill="#fff6d8" opacity=".86"/>
+<path fill="#ffddcb" opacity=".35" d="M37 144L109 151L213 142L145 155L77 153Z"/>
+<path d="M40 245L79 217L116 236L219 164L243 209L284 194L353 257V380H40Z" fill="#516299"/>
+<path d="M145 216L219 164L196 200L193 190L174 211L178 198Z" fill="#f3d3ca"/>
+<path d="M219 164L244 209L267 237L206 197Z" fill="#303c71"/>
+<path d="M40 213L104 247L144 238L181 250L238 224L290 259L353 226V380H40Z" fill="#252f53"/>
+<path d="M40 235L111 269L207 278L276 249L354 287V381H40Z" fill="#131f36"/>
+<path fill="#142938" d="M40 278H359V355H40Z"/>
+<path fill="{mid}" d="M40 278H355L191 281L126 284H40Z"/>
+<path fill="{sun}" d="M84 278H253L128 283L211 286H106L156 283ZM123 292H193L147 294ZM137 300H165L159 302Z"/>
+<path d="M40 284L113 302L148 346L307 289H354V380H40Z" fill="#0b1426"/>
+</g>
+<path d="M41 47H353M41 374H354" stroke="#fff" opacity=".18"/>
+<g font-family="Segoe UI, sans-serif" fill="#f4f8ff">
+<text x="61" y="342" font-weight="650" font-size="28" letter-spacing="1">{name}</text>
+</g>
+<g transform="translate(470 210)">
+<circle r="184" fill="#050b15" stroke="#6b8195" stroke-width="1.5"/>
+<circle r="178" fill="url(#disc)"/>
+{grooves}
+<path d="M-157 -77A175 175 0 0 1-65 -163L-18 -55L-46 -32Z M159 70A175 175 0 0 1 73 160L23 53L45 30Z" fill="#a7d4e3" opacity=".095"/>
+{marks}
+<circle r="55" fill="url(#skyline)"/>
+<circle r="47" fill="none" stroke="#f4ffff" opacity=".54"/>
+<circle r="6" fill="#111b2b"/>
+<circle r="12" fill="none" stroke="#fff" opacity=".45"/>
+<path d="M-36 -21A42 42 0 0 1 16 -39M36 21A42 42 0 0 1 -16 39" fill="none" stroke="#fff" opacity=".66" stroke-width="2"/>
+</g>

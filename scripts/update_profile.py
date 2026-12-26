@@ -1,12 +1,15 @@
 import calendar
 import json
 import math
+import os
 import re
 import subprocess
 import tempfile
 from datetime import date, datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree
+
+import album
 
 ROOT = Path(__file__).resolve().parents[1]
 ACCOUNT = "PixelmonPRO"
@@ -55,11 +58,12 @@ def month_url(first):
     return f"https://github.com/{ACCOUNT}?tab=overview&from={first}&to={end}"
 
 
-def month_link(first, count):
+def month_link(first: date, count: int, active: int) -> str:
     url = month_url(first).replace("&", "&amp;")
     name = f"{first:%B %Y} · {count} contribution{'s' if count != 1 else ''}"
+    name += f" · {active} active day{'s' if active != 1 else ''}"
     return (f'<a href="{url}" title="{name}">'
-            f'<img alt="{name}" src="./assets/balls/{ball(count)}.svg" width="8%"></a>')
+            f'<img alt="{name}" src="./archive/{first:%Y/%m}-ball.svg" width="8%"></a>')
 
 
 def monthly_totals(period, days):
@@ -78,7 +82,7 @@ def monthly_table(rows):
 
 
 def calendar_markup(rows):
-    links = [month_link(month, count) for month, count, _ in rows]
+    links = [month_link(month, count, active) for month, count, active in rows]
     first, last = rows[0][0], rows[-1][0]
     start = f"{first:%b}" if first.year == last.year else f"{first:%b %Y}"
     total = sum(count for _, count, _ in rows)
@@ -86,7 +90,7 @@ def calendar_markup(rows):
     stats = (f"{total:,} contribution{'s' if total != 1 else ''} · "
              f"{active} active day{'s' if active != 1 else ''}")
     return ('<p align="center">\n  ' + "".join(links) + "<br>\n"
-            f'  <sub>{start} – {last:%b %Y} · <a href="./ACTIVITY.md">{stats}</a></sub>\n</p>')
+            f'  <sub>{start} – {last:%b %Y} · <a href="./ACTIVITY.md">Side B · {stats}</a></sub>\n</p>')
 
 
 WAVES = ((112, 210), (274, 248), (448, 194), (622, 238), (757, 133))
@@ -144,14 +148,18 @@ def flight(root, days):
                 root / "assets/flight-still.png": poster.read_bytes()}
 
 
-def render(root, today, payload):
+def render(root, today, payload, *, pages: bool = False):
     period = months(today)
     days = read_days(payload, period[0], today)
     active = sum(n > 0 for n in days.values())
     rows = monthly_totals(period, days)
     readme, guide = root / "README.md", root / "ACTIVITY.md"
-    files = {readme: section(readme, "calendar", calendar_markup(rows)),
-             guide: section(guide, "months", monthly_table(rows))}
+    issues = album.collect(root, period, days)
+    files, cover = album.build(root, issues, month_url, ball, pages=pages)
+    files[readme] = section(readme, "calendar", calendar_markup(rows))
+    current = section(guide, "months", monthly_table(rows))
+    files[guide] = replace_section(current, r"<!-- sleeve:start -->.*?<!-- sleeve:end -->",
+                                   f"<!-- sleeve:start -->\n\n{cover}\n\n<!-- sleeve:end -->")
     for theme in ("midnight", "sunrise"):
         svg = root / "assets" / (theme + ".svg")
         image = replace_section(svg.read_text(encoding="utf-8"), r'  <g id="activity">.*?</g>',
@@ -164,11 +172,12 @@ def render(root, today, payload):
         if not path.exists() or path.read_bytes() != content:
             path.write_bytes(content)
     for path, text in files.items():
-        if path.read_text(encoding="utf-8") != text:
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8", newline="\n")
     print(f"{period[0]} to {today} · {sum(days.values())} contributions · {active} active days")
 
 
 if __name__ == "__main__":
     now = datetime.now(timezone.utc).date()
-    render(ROOT, now, fetch(months(now)[0], now))
+    render(ROOT, now, fetch(months(now)[0], now), pages=os.getenv("SIDE_B_PAGES") == "true")

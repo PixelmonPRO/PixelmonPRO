@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
+<title id="title">Arkberg · January 2026 · 22 contributions · 2 active days</title>
+<desc id="desc">Day (contributions) — 20 (21), 21 (1)</desc>
+<defs>
+<linearGradient id="haze" x2=".15" y2="1">
+<stop stop-color="#0f1d3b"/>
+<stop offset=".55" stop-color="#5975c0"/>
+<stop offset=".91" stop-color="#93dfd5"/>
+</linearGradient>
+<linearGradient id="mount" x2="1" y2=".2">
+<stop stop-color="#c4fcfb"/>
+<stop offset="1" stop-color="#48adae"/>
+</linearGradient>
+</defs>
+<rect width="700" height="420" fill="url(#haze)"/>
+<circle cx="560" cy="266" r="72" fill="#ffe4c2" opacity=".15"/>
+<circle cx="560" cy="266" r="55" fill="#ffe4c2" opacity=".85"/>
+<path fill="#274868" opacity=".76" d="M0 231L80 288L118 259L182 307L242 279L280 303L390 243L457 291L480 272L530 302L597 257L673 294L700 262V385H0Z"/>
+<path fill="#142d48" d="M0 309L54 267L174 330L278 293L364 324L432 305L530 335L677 254L700 257V426H0Z"/>
+<g transform="translate(432.67 0)"><path d="M-18.70 339L0 222.13L18.70 339Z" fill="url(#mount)"/><path d="M0 222.13L18.70 339L-2 339Z" fill="#13768b"/><path d="M-5 236.13L0 222.13L5 242.13L1 235.13L-2 242.13Z" fill="#efffff"/><circle cy="213.13" r="3.5" fill="#ffd99c"/></g>
+<g transform="translate(453.33 0)"><path d="M-15.03 339L0 296.30L15.03 339Z" fill="url(#mount)"/><path d="M0 296.30L15.03 339L-2 339Z" fill="#13768b"/><path d="M-5 310.30L0 296.30L5 316.30L1 309.30L-2 316.30Z" fill="#efffff"/><circle cy="287.30" r="3.5" fill="#ffd99c"/></g>
+<path d="M0 337H700V420H0Z" fill="#0c1e36"/>
+<path d="M15 337H685" stroke="#afefed" stroke-width="1.4" opacity=".76"/>
+<path d="M40.00 356v7" stroke="#748da3" stroke-width="2"/>
+<text x="40.00" y="400" text-anchor="middle" fill="#e4effc" font-size="21">1</text>
+<path d="M60.67 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M81.33 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M102.00 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M122.67 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M143.33 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M164.00 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M184.67 356v7" stroke="#748da3" stroke-width="2"/>
+<text x="184.67" y="400" text-anchor="middle" fill="#e4effc" font-size="21">8</text>
+<path d="M205.33 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M226.00 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M246.67 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M267.33 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M288.00 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M308.67 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M329.33 356v7" stroke="#748da3" stroke-width="2"/>
+<text x="329.33" y="400" text-anchor="middle" fill="#e4effc" font-size="21">15</text>
+<path d="M350.00 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M370.67 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M391.33 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M412.00 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M432.67 356v14" stroke="#91fff2" stroke-width="4"/>
+<path d="M453.33 356v14" stroke="#91fff2" stroke-width="4"/>
+<path d="M474.00 356v7" stroke="#748da3" stroke-width="2"/>
+<text x="474.00" y="400" text-anchor="middle" fill="#e4effc" font-size="21">22</text>
+<path d="M494.67 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M515.33 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M536.00 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M556.67 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M577.33 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M598.00 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M618.67 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M639.33 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M660.00 356v7" stroke="#748da3" stroke-width="2"/>
+<text x="660.00" y="400" text-anchor="middle" fill="#e4effc" font-size="21">31</text>
+</svg>
