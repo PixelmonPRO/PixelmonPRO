@@ -43,6 +43,12 @@ Choose a still to open the animation. Each time of day has a different flight pa
 | **Sunset · 17:17** | **Night · 21:17** |
 | [![Autumn sunset](./assets/sky/autumn-sunset.png)](./assets/sky/autumn-sunset.gif) | [![Autumn night](./assets/sky/autumn-night.png)](./assets/sky/autumn-night.gif) |
 
+## Small details to find
+
+At sunset and at night, look below the bridge on the left for the reflection of the passing train. A flock crosses the morning and daytime skies in spring and autumn. At night the lights of the town ripple on the water and a meteor passes overhead.
+
+The bright stars above the mountain sketch a different shape each season. Look for Orion in winter, the Big Dipper in spring, the Summer Triangle in summer and the W of Cassiopeia in autumn. These are stylised patterns. The [stars below the banner](./ACTIVITY.md) mark active days on GitHub.
+
 ## Behind the scenes
 
 The first sunset had drifting lights and a nearly still silhouette. This version follows the same composition with a new cloud painting and articulated wings. The bird passes behind the foreground post. The wings fold at rest and the long tail follows each change in direction a little later. [How the frames are rendered](./scripts/motion/README.md).

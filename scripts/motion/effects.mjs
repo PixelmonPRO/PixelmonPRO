@@ -1,10 +1,10 @@
-import { Path2D } from "@napi-rs/canvas"
+import { post } from "./poles.mjs"
 import {beak} from "./flight.mjs"
 import {streamers} from "./train.mjs"
 import {pose, rail, smooth, tau, world} from "./route.mjs"
 
 const {sin,cos,PI}=Math
-const post=new Path2D("M118 0L251 126L248 320H293L290 160L308 177V147L291 131L289 0H251L250 95L152 0Z")
+
 
 function shine(ctx,x,y,r,alpha) {
   const halo=ctx.createRadialGradient(x,y,0,x,y,r)

@@ -1,4 +1,6 @@
 import { createCanvas } from "@napi-rs/canvas"
+import { firmament, luminary, glow } from "./firmament.mjs"
+import { infrastructure } from "./poles.mjs"
 
 const tau = Math.PI * 2
 const { sin, cos } = Math
@@ -54,93 +56,84 @@ function grade(ctx, season, phase) {
   ctx.putImageData(frame,0,0)
 }
 
-function glow(ctx,x,y,r,color) {
-  const halo=ctx.createRadialGradient(x,y,0,x,y,r)
-  halo.addColorStop(0,color)
-  halo.addColorStop(1,color.slice(0,7)+"00")
-  ctx.fillStyle=halo
-  ctx.fillRect(x-r,y-r,2*r,2*r)
-}
-
-function circle(ctx,x,y,r,paint) {
-  ctx.beginPath()
-  ctx.arc(x,y,r,0,tau)
-  ctx.fillStyle=paint
-  ctx.fill()
-}
-
-function aurora(ctx) {
-  ctx.save()
-  ctx.globalCompositeOperation="screen"
-  for(let x=300;x<980;x+=2){
-    const t=(x-300)/680
-    const y=55+17*sin(t*7.3)+12*sin(t*12+.7)+3*sin(t*61)
-    const fade=ctx.createLinearGradient(x,-25,x,y+8)
-    fade.addColorStop(0,"#5f6ad300")
-    fade.addColorStop(.69,"#43e1c254")
-    fade.addColorStop(.87,"#73ebcb68")
-    fade.addColorStop(1,"#9cffed00")
-    ctx.fillStyle=fade
-    ctx.globalAlpha=(.54+.14*sin(t*183)+.07*cos(t*364))*sin(Math.PI*t)**2
-    ctx.fillRect(x,0,2,y+8)
-  }
-  ctx.restore()
-}
-
-function skyLight(ctx, phase, season) {
-  if (phase==="night") {
-    if(season==="winter")aurora(ctx)
-    const x=season==="winter" ? 432 : 448
-    glow(ctx,x,69,108,"#8abffc62")
-    glow(ctx,x,69,55,"#bcefff60")
-    circle(ctx,x,69,21,"#a1c9ed78")
-    ctx.fillStyle="#fff9db"
-    ctx.beginPath()
-    ctx.arc(x,69,21,.78,4.66)
-    ctx.arc(x+8,64,18,4.14,1.28,true)
-    ctx.fill()
-    for(let i=1;i<=103;i++) {
-      const sx=(i*317.49)%1280,sy=(i*19.82+i*i*.54)%207
-      if ((sx>249&&sx<295) || (sx>902&&sy>96) || (sx<255&&Math.abs(sy-sx+123)<22)) continue
-      circle(ctx,sx,sy,.4+(i%9)*.076,"#d2ebff9e")
-    }
-  }
-  if (phase==="dawn") {
-    glow(ctx,426,238,160,"#ffb78286")
-    glow(ctx,426,238,70,"#ffe9ba8c")
-    circle(ctx,426,238,22,"#fff6d9bb")
-    ctx.fillStyle="#fcd7ba9c"
-    ctx.fillRect(392,246,82,2)
-    ctx.fillRect(382,250,62,1)
-  }
-  if (phase==="day") glow(ctx,496,12,195,"#efffff3c")
-}
-
-export function backdrop(plate,season,phase) {
-  const sky=createCanvas(1280,320)
-  const ctx=sky.getContext("2d")
+export function poles(plate,season,phase) {
+  const canvas=createCanvas(1280,320)
+  const ctx=canvas.getContext("2d")
   ctx.imageSmoothingQuality="high"
   ctx.drawImage(plate,0,-26,1280,427)
   grade(ctx,season,phase)
-  skyLight(ctx,phase,season)
+  return infrastructure(canvas,season,phase)
+}
+
+const veil={
+  winter:["#87a2d3","#def5ff","#b6e3ff"],
+  spring:["#e6a8d1","#ffd2db","#feb8ca"],
+  summer:["#4867b7","#9ce0f9","#ffb377"],
+  autumn:["#a4638a","#ffca92","#f1a559"],
+}
+
+export function sceneryName(season,phase) {
+  return phase==="day" && season!=="summer"?season:phase
+}
+
+export function backdrop(painting,season,phase) {
+  const sky=createCanvas(1280,320)
+  const ctx=sky.getContext("2d")
+  ctx.imageSmoothingQuality="high"
+  ctx.drawImage(painting,0,-50,1280,1280*painting.height/painting.width)
+  const [cap,haze,shore]=veil[season]
+  const night=phase==="night"
+  const colour=ctx.createLinearGradient(0,0,0,320)
+  colour.addColorStop(0,cap+(night?"24":"28"))
+  colour.addColorStop(.55,haze+(night?"09":"0f"))
+  colour.addColorStop(.70,haze+(night?"0c":phase==="day"?"41":"21"))
+  colour.addColorStop(.8,shore+(night?"0c":"0a"))
+  colour.addColorStop(1,cap+"14")
+  ctx.fillStyle=colour
+  ctx.fillRect(0,0,1280,320)
+  if(phase!=="day"){
+    const cast={winter:"#76aeee",spring:"#ee89bb",summer:"#ffc878",autumn:"#f68b51"}[season]
+    const gradient=ctx.createLinearGradient(0,0,0,320)
+    gradient.addColorStop(0,cast+(night?"13":"24"))
+    gradient.addColorStop(.44,cast+"00")
+    gradient.addColorStop(.68,cast+(night?"0b":"31"))
+    gradient.addColorStop(.86,cast+(night?"08":"12"))
+    gradient.addColorStop(1,cast+"00")
+    ctx.fillStyle=gradient
+    ctx.fillRect(0,0,1280,320)
+  }
+  const shade=ctx.createLinearGradient(0,0,0,320)
+  shade.addColorStop(0,night?"#040b270f":"#15316c25")
+  shade.addColorStop(.42,"#12173a00")
+  shade.addColorStop(.74,"#161a3c00")
+  shade.addColorStop(1,night?"#06102a30":"#17133849")
+  ctx.fillStyle=shade
+  ctx.fillRect(0,0,1280,320)
+  luminary(ctx,season,phase)
+  firmament(ctx,season,phase)
   return sky
 }
 
 const counts = {winter:60,spring:29,summer:28,autumn:22}
 
-export function air(ctx, t, season, phase) {
+export function air(ctx, t, season, phase, inFront, bird) {
   for (let i=1;i<=counts[season];i++) {
     const z = ((i*53)%29)/29
+    if((z>.76)!==inFront) continue
     const angle = tau*(t+i*.614)
     const winter = season==="winter", summer=season==="summer"
     const q = (i*.67257+t*(i%8===0 ? 2 : 1))%1
-    const x = ((i*284.17 + 1460 - 225*q + 21*sin(angle) + 7*cos(2*angle))%1460)-50
-    const y = summer ? 350-390*q+13*cos(2*angle) : 405*q-44+9*sin(angle)
+    let x = ((i*284.17 + 1460 - 225*q + 21*sin(angle) + 7*cos(2*angle))%1460)-50
+    let y = summer ? 350-390*q+13*cos(2*angle) : 405*q-44+9*sin(angle)
     if (y< -17||y>337) continue
+    const dx=x-bird.x,dy=y-bird.y
+    const response=inFront?0:Math.max(0,1-(dx*dx+dy*dy)/27000)**2
+    y+=response*(13+18*bird.power-8*bird.recovery)
+    x+=response*(dx<0?-16:9)
     const opacity=(.35+.57*z)*(.87+.13*sin(3*angle))
     ctx.save()
     ctx.translate(x,y)
-    ctx.globalAlpha=opacity * (z<.7 ? Math.min(1,Math.max(0, (Math.abs(x-270)-18)/6)) : 1)
+    ctx.globalAlpha=opacity*(inFront?.79:.77)*(1-.78*Math.max(0,1-((dx-38)**2+dy*dy)/5900))
     ctx.rotate(.55+.55*sin(angle))
     if (winter||summer) {
       const size=.66+z*z*2.9

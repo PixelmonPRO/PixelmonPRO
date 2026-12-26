@@ -9,7 +9,10 @@ import { once } from "node:events"
 import { drawBird } from "./flight.mjs"
 import { behind, finish } from "./effects.mjs"
 import { frameCount, pose } from "./route.mjs"
-import { seasons, phases, feathers, backdrop, air } from "./sky.mjs"
+import { foreground } from "./verge.mjs"
+import { lakeside } from "./lakeside.mjs"
+import { twinkle } from "./firmament.mjs"
+import { seasons, phases, feathers, backdrop, poles, sceneryName, air } from "./sky.mjs"
 
 export const width = 1280, height = 320
 const here = fileURLToPath(new URL(".",import.meta.url))
@@ -19,7 +22,12 @@ const raw = ["-f","rawvideo","-pixel_format","rgba","-video_size","1280x320","-f
 export async function animator(season, phase) {
   if (!seasons.includes(season) || !phases.includes(phase)) throw new RangeError("Unknown season or light")
   const frames = frameCount(phase)
-  const sky = backdrop(await loadImage(join(here,"sky.png")),season,phase)
+  const [plate,horizon] = await Promise.all([
+    loadImage(join(here,"sky.png")),
+    loadImage(join(here,"paint",sceneryName(season,phase)+".webp")),
+  ])
+  const structures=poles(plate,season,phase)
+  const sky=backdrop(horizon,season,phase)
   const canvas = createCanvas(width,height)
   const ctx = canvas.getContext("2d")
   const colors = feathers(phase)
@@ -27,10 +35,15 @@ export async function animator(season, phase) {
     const t=index/frames
     ctx.drawImage(sky,0,0)
     const state=pose(t,phase,season)
+    twinkle(ctx,t,season,phase)
+    lakeside(ctx,t,season,phase,state.u)
+    air(ctx,t,season,phase,false,state)
+    ctx.drawImage(structures,0,0)
     behind(ctx,t,state)
     drawBird(ctx,state,colors)
-    finish(ctx,t,state,sky)
-    air(ctx,t,season,phase)
+    finish(ctx,t,state,structures)
+    foreground(ctx,t,season,phase)
+    air(ctx,t,season,phase,true,state)
     return canvas
   }
 }

@@ -8,6 +8,9 @@ import { streamers } from "./train.mjs"
 import { drawBird, gaze, beak } from "./flight.mjs"
 import { finish } from "./effects.mjs"
 import { feathers, phases, seasons } from "./sky.mjs"
+import { twinkle } from "./firmament.mjs"
+import { lakeside } from "./lakeside.mjs"
+import { foreground } from "./verge.mjs"
 import { animator, height, width } from "./render.mjs"
 import { frameCount, pose, rail, world } from "./route.mjs"
 
@@ -158,5 +161,39 @@ test("the beak tracks the ice crystal during recoil and the summer pursuit chang
     const [x,y]=world(m,[h.x,h.y])
     const direction=Math.atan2(74-y,871-x)
     assert.ok(Math.abs(h.angle+m.pitch-direction)<.01)
+  }
+})
+
+
+test("the meteor crosses the night sky while the daylight layer stays clear",()=>{
+  const ctx=createCanvas(width,height).getContext("2d")
+  twinkle(ctx,.246,"winter","day")
+  assert.equal(inkCount(ctx.getImageData(0,0,width,height)),0)
+  twinkle(ctx,.246,"winter","night")
+  assert.ok(inkCount(ctx.getImageData(778,16,125,66))>75)
+  assert.ok(inkCount(ctx.getImageData(35,18,110,100))>0)
+})
+
+test("the ice burst reflects in the water below the crystal and then disappears",()=>{
+  const lights=u=>{
+    const ctx=createCanvas(width,height).getContext("2d")
+    lakeside(ctx,.2,"winter","night",u)
+    return ctx.getImageData(817,259,105,54).data
+  }
+  const before=lights(.42)
+  assert.deepEqual(lights(.75),before)
+  assert.notDeepEqual(lights(.535),before)
+})
+
+test("the moving branches frame the corners without covering the landing rail",()=>{
+  const ctx=createCanvas(width,height).getContext("2d")
+  for(const season of seasons){
+    for(const t of [0,.25,.5,.75]){
+      ctx.clearRect(0,0,width,height)
+      foreground(ctx,t,season,"day")
+      assert.equal(inkCount(ctx.getImageData(0,0,width,235)),0)
+      assert.equal(inkCount(ctx.getImageData(160,0,990,height)),0)
+      assert.ok(inkCount(ctx.getImageData(1180,241,100,79))>100)
+    }
   }
 })
