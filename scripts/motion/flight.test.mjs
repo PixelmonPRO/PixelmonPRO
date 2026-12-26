@@ -1,5 +1,7 @@
 import { test } from "node:test"
 import { readFileSync } from "node:fs"
+import { join } from "node:path"
+import { buildLakes, preview } from "./lake.mjs"
 import { execFileSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 import assert from "node:assert/strict"
@@ -97,10 +99,13 @@ test("the full scene returns to its opening pose and weather in every season",as
   }
 })
 
-test("sky and lake GIFs use the same frame clock and repeat without a cut",()=>{
+test("sky and lake GIFs use the same frame clock and repeat without a cut",async()=>{
+  await buildLakes(preview,seasons)
+  const {files}=JSON.parse(readFileSync(new URL("../../assets/lake/manifest.json",import.meta.url),"utf8"))
   for(const season of seasons)for(const phase of phases)for(const layer of ["sky","lake"]){
     const scene=layer+"/"+season+"-"+phase
-    const file=fileURLToPath(new URL("../../assets/"+scene+".gif",import.meta.url))
+    const name=season+"-"+phase+".gif"
+    const file=layer==="lake"&&!(name in files)?join(preview,name):fileURLToPath(new URL("../../assets/"+scene+".gif",import.meta.url))
     const frames=frameCount(phase)
     const [w,h]=layer==="sky"?[320,80]:[288,56]
     const stride=w*h*3

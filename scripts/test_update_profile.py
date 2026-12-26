@@ -10,6 +10,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 import update_profile as profile
+from test_lake import all_lakes
 
 
 def response(today, events):
@@ -30,6 +31,11 @@ class CalendarTest(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         shutil.copytree(profile.ROOT / "assets", self.root / "assets")
+        for ext in ("png", "gif"):
+            name = f"winter-day.{ext}"
+            target = self.root / "assets/lake" / name
+            if not target.exists():
+                shutil.copyfile(all_lakes() / name, target)
         self.readme = self.root / "README.md"
         shutil.copyfile(profile.ROOT / "README.md", self.readme)
         self.guide = self.root / "ACTIVITY.md"

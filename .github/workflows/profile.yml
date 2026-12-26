@@ -39,14 +39,17 @@ jobs:
       - name: Select the current sky
         run: |
           export PROFILE_INSTANT="$(date -u +%Y-%m-%dT%H:%M:%S+00:00)"
-          python3 -B scripts/sky_clock.py
           active=$(node scripts/motion/visit.mjs --active)
-          if [ "$active" = yes ]; then
+          lake=$(python3 -B scripts/sky_clock.py --needs-lake)
+          if [ "$active" = yes ] || [ "$lake" = yes ]; then
             npm ci --prefix scripts/motion --ignore-scripts --no-audit --no-fund
             if ! command -v ffmpeg >/dev/null; then
               sudo apt-get update
               sudo apt-get install -y --no-install-recommends ffmpeg
             fi
+          fi
+          python3 -B scripts/sky_clock.py
+          if [ "$active" = yes ]; then
             node scripts/motion/visit.mjs
           fi
           git add -- README.md assets/sky/ assets/lake/

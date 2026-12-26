@@ -1,5 +1,5 @@
 {
-  "input": "f31c437e3a02689803994bec3dcaceb6a02fadb88482231116be18284c7201e7",
+  "input": "41ac39c7f69469b252e5504c1e70e65a70e4e205df317b9599d57fc1dedecd29",
   "files": {
     "winter-dawn.gif": "a74a38b0007594a9af5f6781c5266758777195f44d8336e3b0076a8136799942",
     "winter-dawn.png": "0ba9988ae3061e06a17739a1be4ce8c4e697d9df59503083b99f1b45170a1e60",
@@ -8,30 +8,6 @@
     "winter-sunset.gif": "0f2c0a411e222acbb3e2b7f67f860051b8aaf18d85c8eb5524e9acff0427ebb1",
     "winter-sunset.png": "aec022e812b77dede444eacba58ab523997aadd81628dab12909cd2422dc91dd",
     "winter-night.gif": "1c05a13a7f10202b9ede9c113033bad597fa2fb14f1e6af95a8b176b842ebefb",
-    "winter-night.png": "7164b37591806d1108ebfc2b5e5f7edf1b3c4ec277320dfa6989000a709c0b0d",
-    "spring-dawn.gif": "9441fbf849b9679a4d5dcbf83f1333e21d431b764eb373922ba86e81d624b50f",
-    "spring-dawn.png": "2304110eaf2d479924b0fc2439458824b115631780eda3ebc1912412fb59f6ff",
-    "spring-day.gif": "9291e330dc9b341618feab23f480468ff99aa0677771f874a5c1017db8c77e46",
-    "spring-day.png": "41da2f1a333104853780abc990c9717ed0fd5af996b3d451356e7fd5ff1e87f2",
-    "spring-sunset.gif": "86695c1702c9394127bdf3252d857f8052dcab9718864eb6afc7d02e129959c5",
-    "spring-sunset.png": "7e00b2f53bff08d3ae6d557d0a488ea389b464ae3a070c4be189fa7f39e4e066",
-    "spring-night.gif": "ffa63fc170815d5650f3cf794b0e69360702fa030d41fee0c524fafe6f3205fe",
-    "spring-night.png": "913781660b63f9617ac9811ee0cca0369d9fc9b383cf64f245dbcf802b25ee8e",
-    "summer-dawn.gif": "09278acdb5bdfeb4035c2a48287785fe18f832af00038591f570ff40b10b0f48",
-    "summer-dawn.png": "df80688cce91534d4159def12ff98f81b7b92dcdbd96ad7b2c7e31f679cbf0e2",
-    "summer-day.gif": "8e1cbfbf128b2716eb2e4decf633872be446adf14e89b04666c6e1e4b58bb662",
-    "summer-day.png": "57d14188980f15077e88477014793af620b423d2908dd01fcbd7acca51f276c0",
-    "summer-sunset.gif": "a4af5dbe98ef56a1fc43adf926b59887f32df867d204ad12146dd5fb92878ae6",
-    "summer-sunset.png": "14a95706ca2bebf2cee946bb46537e2777e5593dee99d9aeeb2462d437d03174",
-    "summer-night.gif": "6779d47e8b6e6cfd1c6a9ed4b6a379df5a86762fdd4493fe320ce04d537f15f7",
-    "summer-night.png": "13658f869e50ed4fab7bd9fbc4a100b121c6844c13291957e45062d9b12d3084",
-    "autumn-dawn.gif": "4a246f9b569729c71e4bac1ca8ad41c8020a58e82bc73b0c029dfdbdd6e4a5af",
-    "autumn-dawn.png": "942790943720864f797af969c9ab1634b2c8689d5d871b85b30e7167e11cbcef",
-    "autumn-day.gif": "eca62a62960d420f5dc04dbc069f96245465c113cb63825a3994ae22af27f666",
-    "autumn-day.png": "c0cd2d1c7381519e527a016a935ccf47c0dc4ac4562607f69186a8b09f92eccf",
-    "autumn-sunset.gif": "09f72ce13f30d5f60c7884550a58058d90bc21136af9a97bd8c5419b97dfd043",
-    "autumn-sunset.png": "8ae68c826e4be499d81e324a2e1353aaca3ed78e2822166fce9d1a59f026c50a",
-    "autumn-night.gif": "532e30d8e27bc471dd5defa0593b96fe3293eaf21b1dcf1f9f7b22bd8f703219",
-    "autumn-night.png": "428bf8ac151cc75b6d3c73c1dad459aca1d46845f106fbf2f5c3d5c9feb8edb6"
+    "winter-night.png": "7164b37591806d1108ebfc2b5e5f7edf1b3c4ec277320dfa6989000a709c0b0d"
   }
 }

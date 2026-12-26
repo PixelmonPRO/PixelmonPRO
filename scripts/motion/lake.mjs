@@ -12,8 +12,9 @@ import "./water/koi.js"
 const {seasons,phases,course,render,width,height}=globalThis.LakeTrail
 const here=fileURLToPath(new URL(".",import.meta.url))
 const file=join(here,"../../archive/lake.json")
-const output=join(here,"../../assets/lake")
-const assets=seasons.flatMap(s=>phases.map(p=>s+"-"+p))
+const published=join(here,"../../assets/lake")
+export const preview=join(here,"../../.cache/lake")
+const namesFor=season=>phases.map(phase=>season+"-"+phase)
 function digest(path) {
   const bytes=readFileSync(path)
   const data=/\.(?:m?js|json)$/.test(path)?bytes.toString("utf8").replaceAll("\r\n","\n"):bytes
@@ -41,15 +42,17 @@ export async function animate(months,season,phase,scenery) {
   }
 }
 
-async function main() {
+export async function buildLakes(output,selected) {
+  if(!selected.length||!selected.every(season=>seasons.includes(season)))throw new RangeError("Unknown season")
+  const assets=selected.flatMap(namesFor)
   const dest=join(output,"manifest.json")
   const sources=[file, ...["lake.mjs","render.mjs","water/clock.js","package-lock.json","water/koi.js","water/trail.js","water/cover.png",
     ...[...phases,...seasons].map(p=>"water/"+p+".webp")].map(name=>join(here,name))]
   const input=createHash("sha256").update(sources.map(digest).join("/")).digest("hex")
   const names=assets.flatMap(key=>[key+".gif",key+".png"])
-  if(existsSync(dest)){
-    const cache=JSON.parse(readFileSync(dest,"utf8"))
-    if(cache.input===input&&names.every(name=>existsSync(join(output,name))&&cache.files[name]===digest(join(output,name)))){
+  const cache=existsSync(dest)?JSON.parse(readFileSync(dest,"utf8")):null
+  if(cache?.input===input&&Object.keys(cache.files).length===names.length){
+    if(names.every(name=>existsSync(join(output,name))&&cache.files[name]===digest(join(output,name)))){
       console.log("Lake artwork matches the calendar.")
       return
     }
@@ -73,4 +76,8 @@ async function main() {
     rmSync(tmp,{recursive:true,force:true})
   }
 }
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main()
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  const season=process.argv[2]
+  if(!season||season==="--all")await buildLakes(preview,seasons)
+  else await buildLakes(process.argv[3]||published,[season])
+}
