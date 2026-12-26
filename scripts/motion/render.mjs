@@ -1,0 +1,72 @@
+import { createCanvas, loadImage } from "@napi-rs/canvas"
+import { execFileSync, spawn } from "node:child_process"
+import { mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join, resolve } from "node:path"
+import { fileURLToPath } from "node:url"
+import { pipeline } from "node:stream/promises"
+import { once } from "node:events"
+import { drawBird } from "./flight.mjs"
+import { seasons, phases, feathers, backdrop, air } from "./sky.mjs"
+
+export const frames = 144
+export const width = 1280, height = 320
+const here = fileURLToPath(new URL(".",import.meta.url))
+const common = ["-nostdin","-hide_banner","-loglevel","error","-y"]
+const raw = ["-f","rawvideo","-pixel_format","rgba","-video_size","1280x320","-framerate","25","-i","pipe:0"]
+
+export async function animator(season, phase) {
+  if (!seasons.includes(season) || !phases.includes(phase)) throw new RangeError("Unknown season or light")
+  const sky = backdrop(await loadImage(join(here,"sky.png")),season,phase)
+  const canvas = createCanvas(width,height)
+  const ctx = canvas.getContext("2d")
+  const colors = feathers(phase)
+  return index => {
+    const t=index/frames
+    ctx.drawImage(sky,0,0)
+    drawBird(ctx,t,colors)
+    air(ctx,t,season,phase)
+    return canvas
+  }
+}
+
+function* pixels(draw, stride) {
+  for (let i=0; i<frames; i+=stride) {
+    const frame = draw(i).getContext("2d").getImageData(0,0,width,height)
+    yield Buffer.from(frame.data.buffer)
+  }
+}
+
+async function encode(draw, target, palette) {
+  execFileSync("ffmpeg",[...common,...raw,"-vf","palettegen=stats_mode=full","-frames:v","1","-threads","1",palette],
+               {input:Buffer.concat([...pixels(draw,18)]),timeout:30000})
+  const ff = spawn("ffmpeg",[...common,...raw,"-i",palette,"-lavfi",
+    "paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle","-gifflags","+transdiff+offsetting",
+    "-loop","0","-threads","2",target],{stdio:["pipe","ignore","inherit"],timeout:120000})
+  const [[code]] = await Promise.all([once(ff,"close"),pipeline(pixels(draw,1),ff.stdin)])
+  if (code !== 0) throw new Error("GIF encoder failed for "+target)
+  execFileSync("ffmpeg",[...common,"-i",target,"-frames:v","1","-threads","1",target.replace(/\.gif$/, ".png")],{timeout:30000})
+}
+
+async function main(options) {
+  const out=join(here,"../../assets/sky")
+  const names=seasons.flatMap(s=>phases.map(p=>s+"-"+p))
+  const wanted=options.length ? options : names
+  if (!wanted.every(name=>names.includes(name))) throw new RangeError("Expected season-light, e.g. winter-dawn")
+  const tmp=mkdtempSync(join(tmpdir(),"profile-flight-"))
+  try {
+    mkdirSync(out,{recursive:true})
+    for (const name of wanted) {
+      const [season, phase] = name.split("-")
+      const target=join(out,name+".gif")
+      await encode(await animator(season,phase),target,join(tmp,"colors.png"))
+      console.log(name,statSync(target).size)
+    }
+  } finally {
+    rmSync(tmp,{recursive:true,force:true})
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main(process.argv.slice(2))
+}

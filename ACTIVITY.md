@@ -1,6 +1,6 @@
 # Side B
 
-[Back to the profile](./README.md)
+[Back to the profile](./README.md) · [All sixteen skies](./FLIGHT.md)
 
 <!-- sleeve:start -->
 
@@ -13,6 +13,8 @@
 [All sleeves](./archive/README.md) · [Constellation](./archive/2026/12-sky.svg) · [Arkberg](./archive/2026/12-ridge.svg)
 
 <!-- sleeve:end -->
+
+The stars on the profile follow active days from left to right over twelve months. Brighter links connect adjacent days on each side of the record. Gold stars mark 20 or more contributions, teal marks 5–19 and the smallest stars mark 1–4.
 
 Each sleeve carries a month of my GitHub calendar. Read the record clockwise from the top. A mint ray marks an active day. Its length reflects the number of contributions on that date.
 
@@ -58,6 +60,8 @@ Counts come from the [GitHub contribution calendar](https://docs.github.com/en/a
 
 ![The trail at sunset](./assets/flight-still.png)
 
+The [seasonal portraits](./FLIGHT.md) follow the same flight across four seasons. The moving flecks in the sky represent the weather. The star chart below the biography carries the activity data.
+
 The [original loop](./assets/intro.gif) shows Articuno above the city. In [the calendar version](./assets/flight.gif), one spark appears for each active day. Follow the trail from the left toward the tail. A pulse travels along it once per loop.
 
 ### The fjord
@@ -73,7 +77,7 @@ The static illustration follows your GitHub theme. Read from the tip of the tail
 
 ## Updates
 
-[GitHub Actions](./.github/workflows/profile.yml) checks once a day at 06:17 UTC and saves only changed files. A failed query leaves the previous snapshot in place. GitHub may [pause schedules after 60 days without repository activity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). The repository owner can enable or run the workflow from the Actions tab.
+[GitHub Actions](./.github/workflows/profile.yml) checks the calendar at 06:17 UTC and selects the morning, daytime, sunset and night illustrations at 05:17, 09:17, 17:17 and 21:17 Moscow time. Scheduled runs can be delayed. Only changed files are saved. A failed query leaves the previous snapshot in place. GitHub may [pause schedules after 60 days without repository activity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). The repository owner can enable or run the workflow from the Actions tab.
 
 [Editing the collection, publishing the interactive edition and opening a seasonal poll](./scripts/EDITIONS.md)
 

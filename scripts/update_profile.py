@@ -10,6 +10,8 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 import album
+from signal_art import signal
+from sky_clock import banner
 
 ROOT = Path(__file__).resolve().parents[1]
 ACCOUNT = "PixelmonPRO"
@@ -148,7 +150,7 @@ def flight(root, days):
                 root / "assets/flight-still.png": poster.read_bytes()}
 
 
-def render(root, today, payload, *, pages: bool = False):
+def render(root, today, payload, *, pages: bool = False, instant: datetime | None = None):
     period = months(today)
     days = read_days(payload, period[0], today)
     active = sum(n > 0 for n in days.values())
@@ -156,7 +158,12 @@ def render(root, today, payload, *, pages: bool = False):
     readme, guide = root / "README.md", root / "ACTIVITY.md"
     issues = album.collect(root, period, days)
     files, cover = album.build(root, issues, month_url, ball, pages=pages)
-    files[readme] = section(readme, "calendar", calendar_markup(rows))
+    at = instant or datetime(today.year, today.month, today.day, 9, tzinfo=timezone.utc)
+    files[readme] = banner(root, section(readme, "calendar", calendar_markup(rows)), at)
+    for theme in ("dark", "light"):
+        illustration = signal(period[-1], days, dark=theme == "dark")
+        ElementTree.fromstring(illustration)
+        files[root / "assets/sky" / f"orbit-{theme}.svg"] = illustration
     current = section(guide, "months", monthly_table(rows))
     files[guide] = replace_section(current, r"<!-- sleeve:start -->.*?<!-- sleeve:end -->",
                                    f"<!-- sleeve:start -->\n\n{cover}\n\n<!-- sleeve:end -->")
@@ -179,5 +186,6 @@ def render(root, today, payload, *, pages: bool = False):
 
 
 if __name__ == "__main__":
-    now = datetime.now(timezone.utc).date()
-    render(ROOT, now, fetch(months(now)[0], now), pages=os.getenv("SIDE_B_PAGES") == "true")
+    instant = datetime.now(timezone.utc)
+    now = instant.date()
+    render(ROOT, now, fetch(months(now)[0], now), pages=os.getenv("SIDE_B_PAGES") == "true", instant=instant)

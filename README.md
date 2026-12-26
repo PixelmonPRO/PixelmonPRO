@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="./assets/flight.gif" title="Open the animated banner">
+  <a href="./FLIGHT.md" title="Explore all four seasons and times of day">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/flight-still.png">
-      <img src="./assets/flight.gif" width="100%" alt="Articuno in the sunset sky. Each spark in the wake marks an active day on GitHub.">
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/sky/winter-day.png">
+      <img src="./assets/sky/winter-day.gif" width="100%" alt="Articuno in flight · winter · day">
     </picture>
   </a>
 </p>
@@ -10,6 +10,15 @@
 <p align="center">
   I build tools for <strong>Java</strong> developers and translate games into Russian.<br>
   I also dance to drum &amp; bass.
+</p>
+
+<p align="center">
+  <a href="./ACTIVITY.md" title="Explore the record and constellations">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/sky/orbit-dark.svg">
+      <img src="./assets/sky/orbit-light.svg" width="100%" alt="One star per active day. The record in the centre shows the current month.">
+    </picture>
+  </a>
 </p>
 
 <!-- calendar:start -->
