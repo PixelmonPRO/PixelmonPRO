@@ -8,7 +8,8 @@
 </p>
 
 <p align="center">
-  I code cool stuff.
+  <strong>Hey, I'm Articuno! 👋</strong><br>
+  I code for gamers and music lovers.
 </p>
 
 <p align="center">
