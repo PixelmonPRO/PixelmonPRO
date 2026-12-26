@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
+<title id="title">Constellation · June 2026 · 0 contributions · 0 active days</title>
+<desc id="desc">No active days.</desc>
+<defs>
+<linearGradient id="haze" x2=".15" y2="1">
+<stop stop-color="#0f1d3b"/>
+<stop offset=".55" stop-color="#304b71"/>
+<stop offset=".91" stop-color="#f6e59d"/>
+</linearGradient>
+<linearGradient id="mount" x2="1" y2=".2">
+<stop stop-color="#c4fcfb"/>
+<stop offset="1" stop-color="#48adae"/>
+</linearGradient>
+</defs>
+<rect width="700" height="420" fill="url(#haze)"/>
+<circle cx="560" cy="266" r="72" fill="#ffe4c2" opacity=".15"/>
+<circle cx="560" cy="266" r="55" fill="#ffe4c2" opacity=".85"/>
+<path fill="#274868" opacity=".76" d="M0 231L80 288L118 259L182 307L242 279L280 303L390 243L457 291L480 272L530 302L597 257L673 294L700 262V385H0Z"/>
+<path fill="#142d48" d="M0 309L54 267L174 330L278 293L364 324L432 305L530 335L677 254L700 257V426H0Z"/>
+
+<path d="M0 337H700V420H0Z" fill="#0c1e36"/>
+<path d="M15 337H685" stroke="#afefed" stroke-width="1.4" opacity=".76"/>
+<path d="M40.00 356v7" stroke="#748da3" stroke-width="2"/>
+<text x="40.00" y="400" text-anchor="middle" fill="#e4effc" font-size="21">1</text>
+<path d="M61.38 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M82.76 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M104.14 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M125.52 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M146.90 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M168.28 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M189.66 356v7" stroke="#748da3" stroke-width="2"/>
+<text x="189.66" y="400" text-anchor="middle" fill="#e4effc" font-size="21">8</text>
+<path d="M211.03 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M232.41 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M253.79 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M275.17 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M296.55 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M317.93 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M339.31 356v7" stroke="#748da3" stroke-width="2"/>
+<text x="339.31" y="400" text-anchor="middle" fill="#e4effc" font-size="21">15</text>
+<path d="M360.69 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M382.07 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M403.45 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M424.83 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M446.21 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M467.59 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M488.97 356v7" stroke="#748da3" stroke-width="2"/>
+<text x="488.97" y="400" text-anchor="middle" fill="#e4effc" font-size="21">22</text>
+<path d="M510.34 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M531.72 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M553.10 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M574.48 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M595.86 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M617.24 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M638.62 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M660.00 356v7" stroke="#748da3" stroke-width="2"/>
+<text x="660.00" y="400" text-anchor="middle" fill="#e4effc" font-size="21">30</text>
+</svg>

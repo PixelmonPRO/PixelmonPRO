@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="44" viewBox="0 0 120 44" role="img" aria-label="Email">
+  <rect x=".5" y="1.5" width="119" height="41" rx="20.5" fill="#142135" stroke="#49627c"/>
+  <g transform="translate(26 12)" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#86eade" stroke-width="1.7">
+      <rect x="1.25" y="3.5" width="17.5" height="13" rx="2.5"/>
+      <path d="m2.3 5.2 6.3 5a2.25 2.25 0 0 0 2.8 0l6.3-5"/>
+    </g>
+  </g>
+  <g transform="translate(54 16.5)" fill="none" stroke="#f1f6ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(0 0)" d="M6.5 0H0V10H6.5M0 4.95H5.8"/>
+    <path transform="translate(9.1 0)" d="M0 3.1V10M0 6.1C0 2 5.5 1.8 5.5 5.8V10M5.5 6.1C5.5 2 11 1.8 11 5.8V10"/>
+    <path transform="translate(22.9 0)" d="M6.6 3.1V10M6.6 6.5C6.6 1.8 0 1.8 0 6.5S6.6 11.2 6.6 6.5"/>
+    <path transform="translate(32.1 0)" d="M.65 0V.25M.65 3.1V10"/>
+    <path transform="translate(36.3 0)" d="M.5-.5V10"/>
+  </g>
+</svg>

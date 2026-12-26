@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="36" viewBox="0 0 64 48" role="img" aria-labelledby="label">
+  <title id="label">Master Ball · April 2026 · 212 contributions · 5 active days</title>
+  <defs>
+    <linearGradient id="shell" x1=".18" x2=".84" y1="0" y2="1"><stop stop-color="#ffae88"/><stop offset=".56" stop-color="#a574d5"/><stop offset="1" stop-color="#5d2eab"/></linearGradient>
+    <linearGradient id="pearl" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#e9f7fc"/><stop offset="1" stop-color="#91b5cc"/></linearGradient>
+    <linearGradient id="ring" x2=".6" y2="1"><stop stop-color="#374f68"/><stop offset="1" stop-color="#10233c"/></linearGradient>
+  </defs>
+  <circle cx="32" cy="24" r="18.6" fill="url(#ring)" stroke="#9bc0d2" stroke-opacity=".45" stroke-width="1.2"/>
+  <path fill="url(#pearl)" d="M15.15 25.5A16.93 16.93 0 0 0 48.85 25.5Z" opacity="1"/>
+  <path fill="#7ca5bc" d="M22 37.65L30.5 34L43 34.4L40 38.97Q31.4 43.4 22 37.65Z" opacity="0.38"/>
+  <path fill="#fafefe" d="M15.15 25.5L30.5 34L22 37.65Q16 33.5 15.15 25.5Z" opacity="0.67"/>
+  <path fill="#638aa3" d="M43 34.4L40 38.97A16.93 16.93 0 0 0 48.85 25.5L40 29Z" opacity="0.56"/>
+  <path fill="url(#shell)" d="M15.15 22.5A16.93 16.93 0 0 1 48.85 22.5Z" opacity="1"/>
+  <path fill="#5d2eab" d="M29 22.5L42.4 10.8Q48.4 15.5 48.85 22.5Z" opacity="0.49"/>
+  <path fill="#ffae88" d="M15.15 22.5L29 22.5L25 10.1Z" opacity="0.55"/>
+  <path fill="#ffae88" d="M16 18.8Q18.3 11 25.3 8.5Q27 19.4 16 18.8Z M48 18.8Q45.7 11 38.7 8.5Q37 19.4 48 18.8Z" opacity="1"/>
+  <path fill="#fff8ff" d="M27 16L28 9L32 12L36 9L37 16H35L34.4 12.4L32 14.5L29.6 12.4L29 16Z" opacity="1"/>
+  <path fill="#fff" d="M18 17.2Q21.7 8.4 32 8.15L25.6 10.3L21.4 14.1Z" opacity="0.76"/>
+  <circle cx="32" cy="24" r="7" fill="url(#ring)"/>
+  <circle cx="32" cy="24" r="4.65" fill="url(#pearl)"/>
+  <circle cx="32" cy="24" r="2.95" fill="#fff" stroke="#b3cddc" stroke-width=".65"/>
+<circle cx="32" cy="24" r="22" fill="none" stroke-width="2.4" stroke="#8199b2" opacity=".24"/><circle cx="32" cy="24" r="22" fill="none" stroke-width="2.4" stroke="#a574d5" pathLength="30" stroke-dasharray="5 25" transform="rotate(-90 32 24)"/><circle cx="32" cy="24" r="3" fill="#a574d5"/><circle cx="31.4" cy="23.4" r="1.7" fill="#ffae88"/><g transform="translate(56 10)"><circle r="6" fill="#ffae88" opacity=".18"/><path d="M0 -6Q.9 -.9 5 0Q.9 .9 0 6Q-.9 .9 -5 0Q-.9 -.9 0 -6" fill="#ffe299" stroke="#a85b28" stroke-width=".5"/></g>
+</svg>

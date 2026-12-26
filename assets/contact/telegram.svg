@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="44" viewBox="0 0 120 44" role="img" aria-label="Telegram">
+  <rect x=".5" y="1.5" width="119" height="41" rx="20.5" fill="#142135" stroke="#49627c"/>
+  <g transform="translate(15 12)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#8dd5ff" d="M1.2 9.1 18 2.3q1.6-.6 1.2 1.4l-3 13.6q-.3 1.5-1.8.6l-7-5.2 7.2-6.5q.6-.6-.3-.2l-9 5.5-4.1-1.3q-1.4-.5 0-1.1Z"/>
+  </g>
+  <g transform="translate(43 16.5)" fill="none" stroke="#f1f6ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(0 0)" d="M0 0H8.9M4.45 0V10"/>
+    <path transform="translate(10 0)" d="M.15 6.5H6.5C6.5 1.5 0 1.6 0 6.5C0 10 3.6 11 5.9 9.2"/>
+    <path transform="translate(18.8 0)" d="M.5-.5V10"/>
+    <path transform="translate(22.6 0)" d="M.15 6.5H6.5C6.5 1.5 0 1.6 0 6.5C0 10 3.6 11 5.9 9.2"/>
+    <path transform="translate(31.4 0)" d="M6.6 3.1V10C6.6 13.9 2.9 14.7.7 13M6.6 6.5C6.6 1.8 0 1.8 0 6.5S6.6 11.2 6.6 6.5"/>
+    <path transform="translate(40.7 0)" d="M0 3.1V10M0 6.5Q.25 3 3.9 3"/>
+    <path transform="translate(46.9 0)" d="M6.6 3.1V10M6.6 6.5C6.6 1.8 0 1.8 0 6.5S6.6 11.2 6.6 6.5"/>
+    <path transform="translate(56.1 0)" d="M0 3.1V10M0 6.1C0 2 5.5 1.8 5.5 5.8V10M5.5 6.1C5.5 2 11 1.8 11 5.8V10"/>
+  </g>
+</svg>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Side B · PixelmonPRO</title>
+  <link rel="stylesheet" href="album.css">
+  <script src="album.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://github.com/PixelmonPRO">
+    <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+      <circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 22A14 14 0 0 1 22 8M36 22A14 14 0 0 1 22 36" stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M22 10Q23 21 33 22Q23 23 22 34Q21 23 11 22Q21 21 22 10" fill="currentColor"/>
+    </svg>
+    PixelmonPRO
+  </a>
+  <nav aria-label="Explore">
+    <a href="lake.html">Lake Trail</a>
+    <a href="#sleeves">Collection</a>
+    <a href="#story">The artwork</a>
+    <a href="https://github.com/PixelmonPRO/PixelmonPRO/blob/main/ACTIVITY.md">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <div class="player">
+    <div class="visual">
+      <a id="full" href="$current.svg" aria-label="Open the full-size illustration">
+        <img id="art" width="700" height="420" alt="$title" src="$current.svg">
+      </a>
+      <div class="transport interactive">
+        <div id="modes" role="group" aria-label="Artwork">
+          <button type="button" data-mode="record" aria-pressed="true">Vinyl</button>
+          <button type="button" data-mode="sky" aria-pressed="false">Stars</button>
+          <button type="button" data-mode="ridge" aria-pressed="false">Arkberg</button>
+        </div>
+        <div class="step">
+          <button type="button" id="prev" aria-label="Previous month">←</button>
+          <button type="button" id="next" aria-label="Next month">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div id="issues" aria-live="polite" aria-atomic="true">
+$descriptions
+      </div>
+      <p id="legend">One groove marker per active day. Read clockwise from the top. Longer rays mean more contributions.</p>
+    </div>
+  </div>
+  <section id="sleeves" aria-label="Monthly collection">
+    <div class="row"><h2>Collection</h2><label class="year">Year <select id="year">$years</select></label></div>
+    <div class="grid" id="months">
+$months
+    </div>
+    <p class="key">Colour shows monthly contributions. Each outer ring tracks the share of active days.</p>
+  </section>
+  <section id="story">
+    <h2>The artwork</h2>
+    <details id="flight">
+      <summary>From a sunset to a calendar</summary>
+      <p>The original loop follows Articuno across a sunset. In the new version each spark marks one active day over the last twelve months. The earliest spark is on the left. The newest sits near the tail.</p>
+      <figure>
+        <img id="frame" loading="lazy" src="assets/flight-still.png" alt="Articuno and the trail of sparks above the city at sunset">
+        <figcaption id="frameTitle">Flight · Still frame</figcaption>
+      </figure>
+      <div id="scenes" class="switches" role="group" aria-label="Compare artwork">
+        <a href="assets/intro.gif" data-description="Articuno flying over the original sunset">Original GIF</a>
+        <a href="assets/flight.gif" data-description="Animated sunset with a spark for each active day">With sparks</a>
+        <a href="assets/flight-still.png" data-description="A still frame of the spark trail" aria-current="true">Still frame</a>
+        <a href="assets/sunrise.svg" data-description="A scale for each active day over a fjord at sunrise">Sunrise</a>
+        <a href="assets/midnight.svg" data-description="A scale for each active day over a fjord at night">Midnight</a>
+      </div>
+      <p>In the fjord illustrations the same dates run along the tail, from the tip to the wings. White marks 1–4 contributions, mint 5–19 and gold 20 or more.</p>
+    </details>
+    <details id="palette">
+      <summary>Seasonal colours</summary>
+      <p>The sky changes with the month. Preview the three colours for a future sleeve.</p>
+      <div class="samples">
+        <figure><div class="sample frost"></div><figcaption>Frost</figcaption></figure>
+        <figure><div class="sample ember"></div><figcaption>Ember</figcaption></figure>
+        <figure><div class="sample aurora"></div><figcaption>Aurora</figcaption></figure>
+      </div>
+$poll
+    </details>
+    <details>
+      <summary>How to read a month</summary>
+      <p>Vinyl marks dates clockwise. Stars and summits run from left to right. Only consecutive active days form constellations. The underlying counts come from the public GitHub calendar and include more than commits.</p>
+      <p>The largest day in each calendar year sets the scale. A small base and square-root scaling keep quieter days visible. Days with zero contributions have no marker.</p>
+      <p>An empty slot means zero contributions. Red marks 1–4, blue 5–19 and yellow 20–49. From 50 contributions, the Master Ball takes its colours from the monthly sleeve. A spark appears at 100, 250, 500 and 1,000 contributions.</p>
+    </details>
+  </section>
+</main>
+<footer>
+  <span>Side B · PixelmonPRO</span>
+  <nav aria-label="Contact">
+    <a href="https://t.me/ArticunoPRO"><img src="./assets/contact/telegram.svg" width="120" height="44" alt="Telegram"></a>
+    <a href="mailto:articuno.develop@gmail.com"><img src="./assets/contact/email.svg" width="120" height="44" alt="Email"></a>
+  </nav>
+</footer>
+</body>
+</html>

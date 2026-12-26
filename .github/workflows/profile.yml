@@ -1,0 +1,134 @@
+name: Refresh the contribution calendar
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+    - cron: "17 2,14,18,21 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile.yml"
+      - "scripts/**"
+      - "assets/**"
+      - "editions.json"
+      - "album.css"
+      - "album.js"
+      - "lake.css"
+      - "lake.js"
+      - "ACTIVITY.md"
+      - "README.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-calendar
+  cancel-in-progress: false
+
+jobs:
+  light:
+    if: github.repository == 'PixelmonPRO/PixelmonPRO' && github.ref == 'refs/heads/main' && github.event.schedule == '17 2,14,18,21 * * *'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Select the current sky
+        run: |
+          export PROFILE_INSTANT="$(date -u +%Y-%m-%dT%H:%M:%S+00:00)"
+          python3 -B scripts/sky_clock.py
+          active=$(node scripts/motion/visit.mjs --active)
+          if [ "$active" = yes ]; then
+            npm ci --prefix scripts/motion --ignore-scripts --no-audit --no-fund
+            if ! command -v ffmpeg >/dev/null; then
+              sudo apt-get update
+              sudo apt-get install -y --no-install-recommends ffmpeg
+            fi
+            node scripts/motion/visit.mjs
+          fi
+          git add -- README.md assets/sky/ assets/lake/
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(profile): change the light over the skyline"
+          git push origin HEAD:main
+
+  update:
+    permissions:
+      contents: write
+    if: github.repository == 'PixelmonPRO/PixelmonPRO' && github.ref == 'refs/heads/main' && github.event.schedule != '17 2,14,18,21 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Prepare the lake renderer
+        run: |
+          npm ci --prefix scripts/motion --ignore-scripts --no-audit --no-fund
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Test the renderer
+        run: |
+          go test scripts/flight.go scripts/flight_test.go
+          python3 -B -m unittest discover -s scripts
+          node --test scripts/motion/lake.test.mjs scripts/motion/visit.test.mjs
+      - name: Read contributions from GitHub
+        env:
+          SIDE_B_PAGES: ${{ vars.SIDE_B_PAGES }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export PROFILE_INSTANT="$(date -u +%Y-%m-%dT%H:%M:%S+00:00)"
+          python3 -B scripts/update_profile.py
+          node scripts/motion/visit.mjs
+      - name: Save changed files only
+        run: |
+          git add -- README.md ACTIVITY.md LAKE.md archive/ index.html lake.html assets/lake/ assets/midnight.svg assets/sunrise.svg assets/flight.gif assets/flight-still.png assets/sky/
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(profile): refresh contribution calendar"
+          git push origin HEAD:main
+
+      - name: Package the interactive collection
+        if: vars.SIDE_B_PAGES == 'true'
+        run: |
+          mkdir -p _site/assets/sky _site/scripts/motion
+          cp index.html album.css album.js lake.html lake.css lake.js _site/
+          cp -r scripts/motion/water _site/scripts/motion/
+          cp assets/sky/*.{png,mp4} _site/assets/sky/
+          cp -r archive _site/
+          cp -r assets/contact _site/assets/
+          cp assets/{intro.gif,flight.gif,flight-still.png,midnight.svg,sunrise.svg} _site/assets/
+          node scripts/motion/visit.mjs --site
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        if: vars.SIDE_B_PAGES == 'true'
+        with:
+          path: _site
+
+  publish:
+    needs: update
+    if: vars.SIDE_B_PAGES == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

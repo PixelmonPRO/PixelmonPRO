@@ -1,0 +1,53 @@
+.lake-title,.controls,.buoys,.entries,.mode-row>div,#selection { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.lake-title,.player-row,.mode-row,#selection { justify-content:space-between }
+.lake-title { margin:25px 0 22px }
+.lake-title h1 { font-size:clamp(31px,3vw,46px); margin:0 0 4px }
+#shuffle { background:var(--panel); border-color:var(--line); align-self:flex-end; color:var(--light) }
+#shuffle:hover { border-color:var(--light) }
+.lake-title label { color:var(--muted); font-size:14px }
+.lake-title select { display:block; font-size:16px; min-width:130px; margin-top:4px; color:var(--text) }
+.landscape { border-radius:16px; background:var(--panel) }
+.panorama { position:relative; border-radius:16px 16px 0 0; overflow:hidden }
+#sky,#water,#veil:not([hidden]) { display:block; width:100%; height:auto }
+#veil { position:absolute; inset:0; pointer-events:none }
+#water { border-radius:0 0 16px 16px; cursor:crosshair; touch-action:pan-y }
+.buoys { flex-wrap:nowrap; padding:6px 0; gap:0 }
+.buoys button { flex:1; min-width:0; padding:5px 0; color:var(--muted); border-radius:10px; font-size:14px }
+.buoys img { width:min(100%,55px); height:auto; display:block; margin:0 auto 2px }
+.buoys button[aria-pressed=true] { background:#153b43; color:var(--light); border-color:#417779 }
+.player-row { margin:16px 0 24px }
+#time { flex:1; min-width:80px; height:36px; accent-color:var(--light); cursor:pointer }
+.primary { min-width:99px; font-weight:600; background:var(--light); color:var(--base) }
+.primary:hover { background:#b0fff4 }
+#status { font-size:15px; color:var(--muted); min-width:117px }
+#log { border-top:1px solid var(--line); padding:26px 0 36px; scroll-margin-top:16px }
+.mode-row { margin:18px 0 13px }
+.mode-row>div { background:var(--panel); border-radius:26px; padding:4px; gap:3px }
+#totals { font-weight:550; color:var(--light) }
+#reset,#retry,.entries button { background:var(--panel); border:1px solid var(--line); color:var(--text) }
+#reset:hover,#retry:hover,.entries button:hover { border-color:var(--light) }
+#selection { color:var(--accent); margin-top:17px; font-size:16px }
+#selection:empty { display:none }
+.entries { margin:18px 0 24px; gap:9px }
+.entries button { padding:7px 11px; font-size:15px; border-radius:10px; text-align:left }
+.entries button b { color:var(--light); margin-left:6px }
+.entries button.gold b { color:var(--accent) }
+.entries button[aria-pressed=true] { background:#193444; color:white; border-color:var(--accent) }
+.instructions { max-width:70ch }
+#error { padding:10px; color:var(--accent) }
+@media(max-width:760px) {
+ .buoys { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); padding:4px }
+ .buoys img { width:min(100%,44px) }
+ .lake-title { margin:14px 0 }
+ .lake-title .controls { width:100%; gap:6px }
+ #shuffle { order:3; font-size:14px; padding-inline:8px }
+ .lake-title label { flex:1 }
+ .lake-title select { width:100%; min-width:0 }
+ .mode-row button { padding:7px 11px; font-size:14px }
+ .primary { padding:8px 12px; min-width:75px }
+ #status { order:4; flex-basis:100% }
+ .player-row { gap:6px; margin:12px 0 16px }
+ #log { padding-top:18px }
+ .entries button { flex:1 0 125px; font-size:14px }
+ .row { flex-wrap:wrap }
+}

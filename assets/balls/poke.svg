@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="36" viewBox="0 0 64 48" role="img" aria-labelledby="label">
+  <title id="label">Poké Ball</title>
+  <defs>
+    <linearGradient id="shell" x1=".18" x2=".84" y1="0" y2="1"><stop stop-color="#ff9485"/><stop offset=".56" stop-color="#fb5861"/><stop offset="1" stop-color="#b92350"/></linearGradient>
+    <linearGradient id="pearl" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#e9f7fc"/><stop offset="1" stop-color="#91b5cc"/></linearGradient>
+    <linearGradient id="ring" x2=".6" y2="1"><stop stop-color="#374f68"/><stop offset="1" stop-color="#10233c"/></linearGradient>
+  </defs>
+  <circle cx="32" cy="24" r="18.6" fill="url(#ring)" stroke="#9bc0d2" stroke-opacity=".45" stroke-width="1.2"/>
+  <path fill="url(#pearl)" d="M15.15 25.5A16.93 16.93 0 0 0 48.85 25.5Z" opacity="1"/>
+  <path fill="#7ca5bc" d="M22 37.65L30.5 34L43 34.4L40 38.97Q31.4 43.4 22 37.65Z" opacity="0.38"/>
+  <path fill="#fafefe" d="M15.15 25.5L30.5 34L22 37.65Q16 33.5 15.15 25.5Z" opacity="0.67"/>
+  <path fill="#638aa3" d="M43 34.4L40 38.97A16.93 16.93 0 0 0 48.85 25.5L40 29Z" opacity="0.56"/>
+  <path fill="url(#shell)" d="M15.15 22.5A16.93 16.93 0 0 1 48.85 22.5Z" opacity="1"/>
+  <path fill="#b92350" d="M29 22.5L42.4 10.8Q48.4 15.5 48.85 22.5Z" opacity="0.49"/>
+  <path fill="#ff9485" d="M15.15 22.5L29 22.5L25 10.1Z" opacity="0.55"/>
+  <path fill="#fff" d="M18 17.2Q21.7 8.4 32 8.15L25.6 10.3L21.4 14.1Z" opacity="0.76"/>
+  <circle cx="32" cy="24" r="7" fill="url(#ring)"/>
+  <circle cx="32" cy="24" r="4.65" fill="url(#pearl)"/>
+  <circle cx="32" cy="24" r="2.95" fill="#fff" stroke="#b3cddc" stroke-width=".65"/>
+</svg>
