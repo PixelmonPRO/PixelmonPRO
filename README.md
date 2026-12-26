@@ -8,8 +8,7 @@
 </p>
 
 <p align="center">
-  I build apps and developer tools.<br>
-  I translate games into Russian.
+  I code cool stuff.
 </p>
 
 <p align="center">
