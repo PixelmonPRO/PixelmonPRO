@@ -1,0 +1,9 @@
+Personal profile content
+
+All rights reserved to the extent held by the author. No additional
+permission to copy, adapt or distribute the original artwork, animations
+or personal text is granted by the software licence. Permissions under
+applicable law and the terms of the hosting platform remain unaffected.
+No rights in third-party material or exclusive rights in facts are claimed.
+
+See docs/ASSETS.md for the scope and contact details.
