@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url"
 import { pipeline } from "node:stream/promises"
 import { once } from "node:events"
 import { drawBird } from "./flight.mjs"
-import { finish } from "./effects.mjs"
-import { frameCount } from "./route.mjs"
+import { behind, finish } from "./effects.mjs"
+import { frameCount, pose } from "./route.mjs"
 import { seasons, phases, feathers, backdrop, air } from "./sky.mjs"
 
 export const width = 1280, height = 320
@@ -26,7 +26,9 @@ export async function animator(season, phase) {
   return index => {
     const t=index/frames
     ctx.drawImage(sky,0,0)
-    const state=drawBird(ctx,t,colors,phase)
+    const state=pose(t,phase,season)
+    behind(ctx,t,state)
+    drawBird(ctx,state,colors)
     finish(ctx,t,state,sky)
     air(ctx,t,season,phase)
     return canvas

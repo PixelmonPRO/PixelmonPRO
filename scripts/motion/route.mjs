@@ -18,7 +18,7 @@ const routes = {
     keys:[
       [0,-70,94,.62,-.04], [.17,174,82,.66,.03], [.31,416,92,.79,.22],
       [.448,660,158,1.05,.14], [.535,852,214,1.05,.10], [.626,1020,173,.89,-.35],
-      [.748,1180,94,.77,-.26], [.86,1364,99,.70,.13], [1,1453,170,.63,.10],
+      [.748,1180,94,.77,-.26], [.86,1364,99,.70,.13], [1,1436,170,.63,.10],
     ],
   },
   sunset: {
@@ -26,7 +26,7 @@ const routes = {
     keys:[
       [0,-70,196,.72,-.04], [.18,172,171,.81,-.20], [.32,420,104,.88,-.1],
       [.48,675,149,1.06,.015], [.59,863,154,1.02,-.08], [.70,1044,88,.83,-.22],
-      [.817,1258,84,.72,.13], [1,1468,198,.7,.1],
+      [.817,1258,84,.72,.13], [1,1459,198,.7,.1],
     ],
   },
   night: {
@@ -67,16 +67,19 @@ function sample(keys,u) {
     duration*t*(1-t)*((1-t)*slope(keys,i,j)-t*slope(keys,i+1,j)))
 }
 
-export function trailingRise(m, fraction) {
-  const u=Math.max(0,m.u-fraction*.087)
-  const past=sample(routes[m.phase].keys,u)
-  return (past[1]-m.y)/m.size
+export function pose(t, phase, season) {
+  const route=routes[phase]
+  return motionAt(((t+route.cover)%1+1)%1,phase,season)
 }
 
-export function pose(t, phase) {
+export function motionAt(u,phase,season) {
   const route=routes[phase]
-  const u=(t%1+route.cover)%1
   const [x,y,size,incline]=sample(route.keys,u)
+  const before=sample(route.keys,Math.max(u-.004,0))
+  const after=sample(route.keys,Math.min(u+.004,.999999))
+  const look=sample(route.keys,Math.min(u+.024,.999999))
+  const seconds=(Math.min(u+.004,.999999)-Math.max(u-.004,0))*route.frames/25
+  const vx=(after[0]-before[0])/seconds, vy=(after[1]-before[1])/seconds
   const gate=(a,b,c,d)=>smooth(a,b,u)*(1-smooth(c,d,u))
   const landed=phase==="dawn"
   const contact=landed && u>=.54 && u<=.748
@@ -88,20 +91,37 @@ export function pose(t, phase) {
   const bank=phase==="day"?gate(.456,.52,.554,.667):phase==="sunset"?gate(.48,.57,.65,.755):0
   const charge=phase==="night"?gate(.361,.476,.496,.57):0
   const burst=phase==="night"?gate(.479,.498,.532,.565):0
-  const beat=tau*route.beats*(u-route.cover)+.35*sin(tau*3*(u-route.cover))
-  const flap=(1-glide)*(1-.88*brake)*(1-fold)*(1-.86*push)
-  const drift=(1-settle)*flap
-  const height=y+drift*5.1*cos(beat-.55)
-  const pitch=incline+drift*.042*sin(beat-.75)
-  const stroke = (delay=0) => {
-    const angle=beat-delay
-    const wave=cos(angle)+.055*sin(2*angle)
-    return blend(blend(wave,.42,glide),.72,Math.max(brake,push))
-  }
-  return {
-    x:x+drift*1.2*sin(beat), y:height, size, pitch, beat, u, phase, contact,
-    settle, fold, brake, push, glide, bank, charge, burst, flap, stroke,
-    roll:.09*sin(tau*u*2)+.37*bank,
-    turn:landed?gate(.598,.636,.66,.708):0,
-  }
+  const chase=phase==="sunset"&&season==="summer" ? gate(.225,.31,.594,.686) : 0
+  const flutter=tau*(u-.286)*4.2
+  const pursuit=chase*16*sin(flutter-.92)
+  const firefly=chase?{
+    x:x+size*(128+29*cos(flutter*.78)),y:y-24+29*sin(flutter),strength:chase,
+  }:null
+  const raw=tau*route.beats*(u-route.cover)+.35*sin(tau*3*(u-route.cover))
+  const beat=raw+.18*(1-cos(raw))
+  const flare=Math.max(brake,push)
+  const flap=(1-glide)*(1-flare*.9)*(1-fold)
+  const recovery=Math.max(0,-sin(beat-.19))**1.6*flap
+  const power=Math.max(0,sin(beat))*flap
+  const stroke=(lag=0)=>blend(blend(cos(beat-lag),.29,glide),.68,flare)
+  const force=(1-settle)*(1-fold)
+  const heave=force*flap*(6.4*cos(beat-.56)-1.4*power)
+  const tangent=Math.atan2(vy,Math.max(vx,122))
+  const heading=blend(incline,Math.max(-.42,Math.min(.34,tangent)),.49)
+  const pitch=force*(heading+chase*.105*cos(flutter-.92)+.047*flap*sin(beat-.67)-.035*power)
+  const roll=(.08*sin(tau*u*2)+.33*bank-.08*charge)*(1-fold)
+  const shoulderLift=3.8*stroke(.04)*(1-fold)+1.5*recovery
+  const chest=(1-fold)*(1.7*power-.9*recovery)+fold*.83*cos(11*PI*u)
+  const spine=-settle*.95+.027*flap*sin(beat-.49)
+  const shoulder=[9+2.4*power-4.3*recovery-9*settle,-7-shoulderLift-6*settle]
+  const rump=[-41*cos(spine)-2*sin(spine),-41*sin(spine)+2*cos(spine)+1.3*power]
+  const turn=landed?gate(.598,.636,.66,.708):0
+  return {x:x+force*flap*2.1*sin(beat-.5),y:y+heave+pursuit,size,pitch,beat,u,phase,season,firefly,contact,
+    settle,fold,brake,push,glide,bank,charge,burst,flap,stroke,roll,turn,
+    speed:Math.hypot(vx,vy),heave,power,recovery,shoulder,chest,spine,rump,
+    look:Math.atan2(look[1]-y,Math.max(18,look[0]-x))}
+}
+
+export function world(m,[x,y]) {
+  return [m.x+m.size*(x*cos(m.pitch)-y*sin(m.pitch)),m.y+m.size*(x*sin(m.pitch)+y*cos(m.pitch))]
 }

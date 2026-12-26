@@ -69,8 +69,27 @@ function circle(ctx,x,y,r,paint) {
   ctx.fill()
 }
 
+function aurora(ctx) {
+  ctx.save()
+  ctx.globalCompositeOperation="screen"
+  for(let x=300;x<980;x+=2){
+    const t=(x-300)/680
+    const y=55+17*sin(t*7.3)+12*sin(t*12+.7)+3*sin(t*61)
+    const fade=ctx.createLinearGradient(x,-25,x,y+8)
+    fade.addColorStop(0,"#5f6ad300")
+    fade.addColorStop(.69,"#43e1c254")
+    fade.addColorStop(.87,"#73ebcb68")
+    fade.addColorStop(1,"#9cffed00")
+    ctx.fillStyle=fade
+    ctx.globalAlpha=(.54+.14*sin(t*183)+.07*cos(t*364))*sin(Math.PI*t)**2
+    ctx.fillRect(x,0,2,y+8)
+  }
+  ctx.restore()
+}
+
 function skyLight(ctx, phase, season) {
   if (phase==="night") {
+    if(season==="winter")aurora(ctx)
     const x=season==="winter" ? 432 : 448
     glow(ctx,x,69,108,"#8abffc62")
     glow(ctx,x,69,55,"#bcefff60")

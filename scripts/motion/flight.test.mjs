@@ -3,11 +3,13 @@ import { execFileSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 import assert from "node:assert/strict"
 import { createCanvas } from "@napi-rs/canvas"
-import { drawBird, gaze } from "./flight.mjs"
+import { skeleton } from "./plumage.mjs"
+import { streamers } from "./train.mjs"
+import { drawBird, gaze, beak } from "./flight.mjs"
 import { finish } from "./effects.mjs"
 import { feathers, phases, seasons } from "./sky.mjs"
 import { animator, height, width } from "./render.mjs"
-import { frameCount, pose, rail } from "./route.mjs"
+import { frameCount, pose, rail, world } from "./route.mjs"
 
 function inkCount(frame) {
   let count=0
@@ -23,7 +25,7 @@ test("the flight crosses the landscape with head up, no vertical clipping and a 
     const xs=[]
     for(let i=0;i<frameCount(phase);i++){
       ctx.clearRect(0,-20,width,height+40)
-      const state=drawBird(ctx,i/frameCount(phase),feathers(phase),phase)
+      const state=drawBird(ctx,pose(i/frameCount(phase),phase),feathers(phase))
       assert.equal(inkCount(ctx.getImageData(0,0,width,20)),0,phase+" top "+i)
       assert.equal(inkCount(ctx.getImageData(0,height+20,width,20)),0,phase+" bottom "+i)
       if(state.x<25 || state.x>width) {
@@ -46,7 +48,7 @@ test("the dawn landing holds both feet on the crossbar while the wings fold and 
   const spans=[]
   for(let i=0;i<frameCount("dawn");i++){
     ctx.clearRect(0,0,width,height)
-    const m=drawBird(ctx,i/frameCount("dawn"),feathers("dawn"),"dawn")
+    const m=drawBird(ctx,pose(i/frameCount("dawn"),"dawn"),feathers("dawn"))
     if(!m.contact)continue
     frames++
     for(const x of [1084,1096]){
@@ -108,5 +110,53 @@ test("encoded GIFs animate continuously from the last actual frame to the first"
     const seam=difference(frames-1,0)
     const neighbor=Math.max(difference(frames-2,frames-1),difference(0,1))
     assert.ok(seam>0&&seam<neighbor*1.5,scene+" boundary "+seam+" vs "+neighbor)
+  }
+})
+
+
+test("the airframe keeps both wings on the shoulder and the ribbon on the moving rump",()=>{
+  for(const p of phases){
+    const frames=frameCount(p)
+    let travel=0
+    let previous
+    for(let i=0;i<frames;i++){
+      const m=pose(i/frames,p,"summer")
+      for(const far of [true,false]){
+        const [x,y]=skeleton(m,far)[0]
+        assert.ok(Math.hypot(x-m.shoulder[0],y-m.shoulder[1])<4)
+      }
+      const segments=streamers(m)
+      assert.deepEqual(segments[0],m.rump)
+      let length=0
+      for(let j=1;j<segments.length;j++){
+        const [x,y]=segments[j], [ax,ay]=segments[j-1]
+        length+=Math.hypot(x-ax,y-ay)
+      }
+      assert.ok(Math.abs(length-210)<.001,p+" frame "+i+" stretched tail")
+      const tip=world(m,segments.at(-1))
+      if(previous&&Math.abs(m.x-previous.m.x)<100){
+        const delta=Math.hypot(tip[0]-previous.tip[0],tip[1]-previous.tip[1])
+        travel=Math.max(travel,delta)
+      }
+      previous={tip,m}
+    }
+    assert.ok(travel<40,p+" tail jumped by "+travel)
+  }
+})
+
+test("the beak tracks the ice crystal during recoil and the summer pursuit changes the glide",()=>{
+  const head=pose(.48,"sunset","summer")
+  const flight=Array.from({length:216},(_,i)=>pose(i/216,"sunset","summer"))
+  assert.equal(head.firefly,null)
+  const chase=flight.filter(p=>p.firefly?.strength>.8)
+  assert.ok(chase.length>35)
+  assert.ok(chase.every(m=>m.firefly.x>beak(m)[0]))
+  assert.ok(flight.some((m,i)=>Math.abs(m.y-pose(i/216,"sunset","spring").y)>12))
+  for(let i=195;i<=204;i++){
+    const m=pose(i/240,"night","winter")
+    const h=gaze(m)
+    const [x,y]=world(m,[h.x,h.y])
+    const direction=Math.atan2(74-y,871-x)
+    assert.ok(Math.abs(h.angle+m.pitch-direction)<.01)
   }
 })

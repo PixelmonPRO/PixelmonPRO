@@ -6,10 +6,10 @@ Choose a still to open the animation. Each time of day has a different flight pa
 
 | Flight | Action | Loop |
 | --- | --- | ---: |
-| Dawn | A gentle landing on the crossbar, a look around and a push back into the sky | 9.60 s |
+| Dawn | A landing on the crossbar leaves a line of frost that melts after takeoff | 9.60 s |
 | Day | A dive through the clouds and a climbing turn with an icy wake | 7.68 s |
-| Sunset | A long glide with a trail of drifting lights | 8.64 s |
-| Night | A gathering of frost, a beam and a snow crystal opening in the sky | 9.60 s |
+| Sunset | Light trails the tail through the glide. In summer the bird follows a firefly | 8.64 s |
+| Night | The ice beam lights the clouds. In winter a faint aurora hangs above the skyline | 9.60 s |
 
 ## Winter · Snow
 

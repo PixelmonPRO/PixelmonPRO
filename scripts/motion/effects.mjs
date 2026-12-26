@@ -1,6 +1,7 @@
 import { Path2D } from "@napi-rs/canvas"
-import {gaze} from "./flight.mjs"
-import {pose, rail, smooth, tau} from "./route.mjs"
+import {beak} from "./flight.mjs"
+import {streamers} from "./train.mjs"
+import {pose, rail, smooth, tau, world} from "./route.mjs"
 
 const {sin,cos,PI}=Math
 const post=new Path2D("M118 0L251 126L248 320H293L290 160L308 177V147L291 131L289 0H251L250 95L152 0Z")
@@ -65,15 +66,22 @@ function crystal(ctx,x,y,t) {
 function ice(ctx,m) {
   const {u}=m
   if(u<.357 || u>.676)return
-  const head=gaze(m)
-  const a=head.angle
-  const dx=(head.x+25*cos(a))*m.size, dy=(head.y+25*sin(a)+1)*m.size
-  const x=m.x+dx*cos(m.pitch)-dy*sin(m.pitch)
-  const y=m.y+dx*sin(m.pitch)+dy*cos(m.pitch)
+  const [x,y]=beak(m)
   const target=[871,74]
   const angle=Math.atan2(target[1]-y,target[0]-x)
   const length=Math.hypot(target[0]-x,target[1]-y)
   const charge=smooth(.363,.478,u)*(1-smooth(.485,.539,u))
+  const light=smooth(.468,.522,u)*(1-smooth(.538,.635,u))
+  if(light>0) {
+    ctx.save()
+    ctx.globalCompositeOperation="screen"
+    ctx.globalAlpha=.37*light
+    ctx.translate(811,99)
+    ctx.rotate(-.18)
+    ctx.scale(1,.43)
+    shine(ctx,0,0,123,.86)
+    ctx.restore()
+  }
   if(charge>0) {
     ctx.save()
     ctx.globalAlpha=charge
@@ -130,9 +138,11 @@ function wake(ctx,t,m) {
   ctx.save()
   for(let i=0;i<21;i++){
     const age=(m.u*6.3+i*.61803)%1
-    const p=pose(t-age*.14+1,m.phase)
-    const x=p.x-(43+88*age)*p.size
-    const y=p.y+11-49*p.pitch+age*(9+14*sin(i*7.31)+7*sin(m.u*28+i))
+    const p=pose(t-age*.105+1,m.phase,m.season)
+    const tail=streamers(p)
+    const [tx,ty]=world(p,tail.at(-1-i%8))
+    const x=tx-12*age
+    const y=ty+age*(7+18*sin(i*7.31)+8*sin(m.u*28+i))
     const radius=strength*sin(PI*age)*(1.3+3.7*(.5+.5*cos(i*31)))
     ctx.globalAlpha=Math.min(1,radius*.52)
     if(dive)shard(ctx,x,y,radius*1.5,age*3.2+i)
@@ -167,12 +177,59 @@ function powder(ctx,m) {
   ctx.restore()
 }
 
+function frost(ctx,m) {
+  const growth=smooth(.538,.614,m.u)
+  const ice=growth*(1-smooth(.774,.951,m.u))
+  if(ice<=0)return
+  ctx.save()
+  ctx.translate(rail.x,rail.y)
+  ctx.scale(ice,1)
+  ctx.globalAlpha=Math.min(1,2*ice)
+  ctx.strokeStyle="#b5faff"
+  ctx.lineWidth=2.4
+  ctx.beginPath()
+  ctx.moveTo(-43,.8)
+  ctx.lineTo(43,0)
+  ctx.stroke()
+  for(let n=0;n<13;n++){
+    const x=6.5*(n-6)
+    const y=(3+n*3%8)*ice
+    shard(ctx,x,y*.31,y*.73,.04)
+    if(n%3===0)shine(ctx,x,0,8,.62)
+  }
+  ctx.restore()
+}
+
+function firefly(ctx,m) {
+  if(!m.firefly)return
+  const {x,y,strength}=m.firefly
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.globalAlpha=strength
+  const pulse=.5+.5*cos(tau*16*m.u)
+  shine(ctx,0,0,17+pulse*7,.78)
+  ctx.fillStyle="#fff2b6"
+  ctx.beginPath()
+  ctx.arc(0,0,2.3+pulse,0,tau)
+  ctx.fill()
+  for(const side of [-1,1]){
+    ctx.beginPath()
+    ctx.ellipse(side*3,-3,4.6,1.3,side*(-.4-.64*pulse),0,tau)
+    ctx.fill()
+  }
+  ctx.restore()
+}
+
+export function behind(ctx,t,m) {
+  if(m.phase==="day" || m.phase==="sunset")wake(ctx,t,m)
+  if(m.phase==="dawn")frost(ctx,m)
+}
+
 export function finish(ctx,t,m,sky) {
   switch(m.phase) {
     case "dawn": powder(ctx,m);break
     case "night": ice(ctx,m);break
-    case "day":
-    case "sunset": wake(ctx,t,m);break
+    case "sunset": firefly(ctx,m);break
   }
   if(m.x>-100&&m.x<680){
     ctx.save()

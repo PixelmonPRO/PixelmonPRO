@@ -1,6 +1,8 @@
 # Flight renderer
 
-The original 1280 × 320 GIF is preserved in [assets/intro.gif](../../assets/intro.gif). The layered animation uses a new, clean sky plate made from its sunset. `route.mjs` sets position, depth, pitch and wing timing. `flight.mjs` draws the head, body and feet. `plumage.mjs` projects the feather rows and computes tail lag from the recent flight path. `effects.mjs` adds the foreground occlusion and the action for each time of day. The weather has a periodic trajectory so that the loop includes no duplicate hold frame.
+The original 1280 × 320 GIF is preserved in [assets/intro.gif](../../assets/intro.gif). The layered animation uses a new, clean sky plate made from its sunset. `route.mjs` couples the path, shoulder load, body pitch and braking posture. `flight.mjs` draws the tapered body and stabilises the head. `plumage.mjs` projects the shoulder, elbow, wrist and primary feathers. `train.mjs` advances a 30-link ribbon at 100 Hz, starting at the rump. Gravity, drag and the delayed wing wake bend the ribbon while each link keeps its length. The model is an artistic approximation of flight. `effects.mjs` follows the actual beak and ribbon positions for the beam and the drifting lights. The weather has a periodic trajectory so that the loop includes no duplicate hold frame.
+
+The shoulder motion and flare were informed by [gliding raptor kinematics](https://pubmed.ncbi.nlm.nih.gov/34255986/) and [takeoff and landing observations](https://pubmed.ncbi.nlm.nih.gov/20435815/).
 
 Use Node.js 22 and FFmpeg with the `palettegen` and `paletteuse` filters. From this directory run
 
