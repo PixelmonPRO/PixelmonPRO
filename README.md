@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  I build tools for <strong>Java</strong> developers and translate games into Russian.<br>
-  I also dance to drum &amp; bass.
+  I build apps and developer tools.<br>
+  I translate games into Russian.
 </p>
 
 <p align="center">
@@ -31,13 +31,11 @@
       <img src="./assets/lake/winter-day.gif" width="100%" alt="Koi collecting lights from the calendar · 21 public commits">
     </picture>
   </a><br>
-  <sub>Jan – Dec 2026 · <a href="./ACTIVITY.md">258 contributions · 20 active days</a> · <a href="./LAKE.md">21 public commits</a></sub>
+  <sub>Jan – Dec 2026 · 258 contributions · 20 active days · 21&nbsp;public&nbsp;commits</sub>
 </p>
 
 <!-- calendar:end -->
 
 <p align="center">
-  <a href="https://t.me/ArticunoPRO"><strong>Telegram</strong></a> &emsp;
-  <a href="mailto:articuno.develop@gmail.com">Email</a> &emsp;
-  <a href="https://soundcloud.com/articunopro">SoundCloud</a>
+  <a href="https://t.me/ArticunoPRO"><img src="./assets/contact/telegram.svg" width="120" height="44" alt="Telegram"></a>&ensp;<a href="mailto:articuno.develop@gmail.com"><img src="./assets/contact/email.svg" width="120" height="44" alt="Email"></a>
 </p>

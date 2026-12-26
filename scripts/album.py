@@ -13,7 +13,6 @@ from album_art import PALETTES, Edition, landscape, record, ring
 HERE = Path(__file__).parent
 MonthMap = dict[date, tuple[tuple[int, int], ...]]
 MonthLink = Callable[[date], str]
-SOUNDCLOUD = "https://soundcloud.com/articunopro"
 
 
 def month_start(key: str) -> date:
@@ -127,7 +126,7 @@ def player(issues: list[Edition], source: MonthLink, entries: dict[str, dict[str
                              for issue in issues)
     page = Template((HERE / "album.html.in").read_text(encoding="utf-8"))
     return page.substitute(current=path_for(current), title=current.caption, months=months,
-                           descriptions=descriptions, years=options, poll=poll, sound=SOUNDCLOUD)
+                           descriptions=descriptions, years=options, poll=poll)
 
 
 def year_book(issues: list[Edition], source: MonthLink) -> str:

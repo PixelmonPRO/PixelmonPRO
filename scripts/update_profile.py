@@ -101,8 +101,7 @@ def calendar_markup(rows, public: int = 0, pages: bool = False):
             f'      <img src="./assets/lake/winter-day.gif" width="100%" alt="Koi collecting lights from the calendar · {commits}">\n'
             '    </picture>\n'
             '  </a><br>\n'
-            f'  <sub>{start} – {last:%b %Y} · <a href="./ACTIVITY.md">{stats}</a>'
-            f' · <a href="{lake}">{commits}</a></sub>\n</p>')
+            f'  <sub>{start} – {last:%b %Y} · {stats} · {commits.replace(" ", "&nbsp;")}</sub>\n</p>')
 
 
 WAVES = ((112, 210), (274, 248), (448, 194), (622, 238), (757, 133))

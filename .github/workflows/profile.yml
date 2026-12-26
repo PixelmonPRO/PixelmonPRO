@@ -97,6 +97,7 @@ jobs:
           cp -r scripts/motion/water _site/scripts/motion/
           cp assets/sky/*.{gif,png} _site/assets/sky/
           cp -r archive _site/
+          cp -r assets/contact _site/assets/
           cp assets/{intro.gif,flight.gif,flight-still.png,midnight.svg,sunrise.svg} _site/assets/
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         if: vars.SIDE_B_PAGES == 'true'
