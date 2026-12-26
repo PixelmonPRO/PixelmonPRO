@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 import album
 import lake_data
 from signal_art import signal
-from sky_clock import instant as profile_instant, pair
+from sky_clock import instant as profile_instant, pair, prepare_lake, render_lake
 
 ROOT = Path(__file__).resolve().parents[1]
 ACCOUNT = "PixelmonPRO"
@@ -171,7 +171,7 @@ def render(root, today, payload, *, pages: bool = False, instant: datetime | Non
     commits = lake_data.public_commits(payload["data"]["user"]["contributionsCollection"], days)
     files.update(lake_data.outputs(root, period, days, commits, pages))
     markup = calendar_markup(rows, sum(commits.values()), pages)
-    files[readme] = pair(root, section(readme, "calendar", markup), at)
+    profile = pair(root, section(readme, "calendar", markup), at)
     for theme in ("dark", "light"):
         illustration = signal(period[-1], days, dark=theme == "dark")
         ElementTree.fromstring(illustration)
@@ -190,6 +190,7 @@ def render(root, today, payload, *, pages: bool = False, instant: datetime | Non
     for path, content in flight(root, days).items():
         if not path.exists() or path.read_bytes() != content:
             path.write_bytes(content)
+    files[readme] = profile
     for path, text in files.items():
         if not path.exists() or path.read_text(encoding="utf-8") != text:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -204,5 +205,6 @@ if __name__ == "__main__":
     result = fetch(first, now)
     groups = lake_data.complete_groups(result, first, now, fetch)
     result["data"]["user"]["contributionsCollection"]["commitContributionsByRepository"] = groups
-    render(ROOT, now, result, pages=os.getenv("SIDE_B_PAGES") == "true", instant=instant)
-    subprocess.run(["node", ROOT / "scripts/motion/lake.mjs"], check=True, timeout=300)
+    with prepare_lake(ROOT, instant):
+        render(ROOT, now, result, pages=os.getenv("SIDE_B_PAGES") == "true", instant=instant)
+    render_lake(ROOT, instant, ROOT / "assets/lake")

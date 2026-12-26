@@ -1,5 +1,11 @@
+import hashlib
+import json
 import os
 import re
+import subprocess
+import sys
+import tempfile
+from contextlib import ExitStack, contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -7,6 +13,7 @@ from album_art import SEASONS
 
 PROFILE_CLOCK = timezone(timedelta(hours=3))
 PERIODS = ((21, "night"), (17, "sunset"), (9, "day"), (5, "dawn"), (0, "night"))
+PHASES = {name for _, name in PERIODS}
 
 
 def instant() -> datetime:
@@ -21,6 +28,54 @@ def scene(at: datetime) -> tuple[str, str]:
     season = SEASONS[(local.month % 12) // 3].lower()
     phase = next(name for hour, name in PERIODS if local.hour >= hour)
     return season, phase
+
+
+def needs_lake(root: Path, at: datetime) -> bool:
+    season, _ = scene(at)
+    return any(not (root / "assets/lake" / name).is_file() for name in lake_files(season))
+
+
+def lake_files(season: str) -> set[str]:
+    return {f"{season}-{phase}.{ext}" for phase in PHASES for ext in ("gif", "png")}
+
+
+def render_lake(root: Path, at: datetime, output: Path) -> None:
+    season, _ = scene(at)
+    subprocess.run(["node", "scripts/motion/lake.mjs", season, output], cwd=root, check=True, timeout=300)
+
+
+@contextmanager
+def prepare_lake(root: Path, at: datetime):
+    if not needs_lake(root, at):
+        yield
+        return
+
+    folder = root / "assets/lake"
+    folder.mkdir(parents=True, exist_ok=True)
+    manifest = folder / "manifest.json"
+    previous = json.loads(manifest.read_text(encoding="utf-8"))["files"] if manifest.exists() else {}
+    season, _ = scene(at)
+    upcoming = lake_files(season)
+    with tempfile.TemporaryDirectory(dir=folder.parent) as work:
+        staging = Path(work)
+        render_lake(root, at, staging)
+        with ExitStack() as rollback:
+            for name in upcoming:
+                target = folder / name
+                if not target.exists():
+                    (staging / name).replace(target)
+                    rollback.callback(target.unlink, missing_ok=True)
+            yield
+            rollback.pop_all()
+
+        for path in staging.glob("*-*.*"):
+            path.replace(folder / path.name)
+        (staging / "manifest.json").replace(manifest)
+        seasonal = set().union(*(lake_files(name.lower()) for name in SEASONS))
+        for name in (seasonal - upcoming) & previous.keys():
+            path = folder / name
+            if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == previous[name]:
+                path.unlink()
 
 
 def banner(root: Path, readme: str, at: datetime) -> str:
@@ -68,4 +123,10 @@ def refresh(root: Path, at: datetime) -> None:
 
 
 if __name__ == "__main__":
-    refresh(Path(__file__).resolve().parents[1], instant())
+    root = Path(__file__).resolve().parents[1]
+    now = instant()
+    if sys.argv[1:] == ["--needs-lake"]:
+        print("yes" if needs_lake(root, now) else "no")
+    else:
+        with prepare_lake(root, now):
+            refresh(root, now)

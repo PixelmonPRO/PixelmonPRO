@@ -1,0 +1,23 @@
+Additional terms under section 7 of GNU AGPL version 3
+
+These terms apply only to original software in this repository for which
+the authors are entitled to grant them. They accompany the unmodified
+licence text in LICENSE.
+
+1. Attribution (section 7(b))
+
+When conveying this software or a work based on it, preserve the following
+attribution in the source notices and in any appropriate legal notices
+that already display it:
+
+    PixelmonPRO profile - Copyright (C) 2026 Articuno
+    https://github.com/PixelmonPRO/PixelmonPRO
+
+You may add credits for your own contributions. This term does not require
+adding a visible credit to a profile, illustration or web page.
+
+2. Names and marks (section 7(e))
+
+No rights under trademark law are granted to use project names, logos or
+other marks. See TRADEMARKS.md. This term does not restrict the rights
+granted to the software under the AGPL.

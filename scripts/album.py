@@ -10,7 +10,7 @@ from xml.etree import ElementTree
 
 from album_art import PALETTES, Edition, landscape, record, ring
 
-HERE = Path(__file__).parent
+SITE = Path(__file__).resolve().parents[1] / "site"
 MonthMap = dict[date, tuple[tuple[int, int], ...]]
 MonthLink = Callable[[date], str]
 
@@ -124,7 +124,7 @@ def player(issues: list[Edition], source: MonthLink, entries: dict[str, dict[str
     months = "\n".join(selector(issue, issue == current) for issue in issues)
     descriptions = "\n".join(description(issue, source, notes(issue.first, entries), current=issue == current)
                              for issue in issues)
-    page = Template((HERE / "album.html.in").read_text(encoding="utf-8"))
+    page = Template((SITE / "templates/album.html.in").read_text(encoding="utf-8"))
     return page.substitute(current=path_for(current), title=current.caption, months=months,
                            descriptions=descriptions, years=options, poll=poll)
 
@@ -154,7 +154,7 @@ def landing(issue: Edition, entries: dict[str, dict[str, str]], poll: str, pages
 
 def build(root: Path, issues: list[Edition], source: MonthLink, kind: Callable[[int], str],
           *, pages: bool) -> tuple[dict[Path, str], str]:
-    config = json.loads((HERE.parent / "editions.json").read_text(encoding="utf-8"))
+    config = json.loads((SITE / "editions.json").read_text(encoding="utf-8"))
     entries = config["editions"]
     for key in entries:
         notes(month_start(key), entries)

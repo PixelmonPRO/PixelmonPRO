@@ -1,0 +1,15 @@
+PixelmonPRO profile - Copyright (C) 2026 Articuno
+https://github.com/PixelmonPRO/PixelmonPRO
+
+The original software in this project is licensed under the GNU Affero
+General Public License, version 3 only (AGPL-3.0-only). See LICENSE and
+the section 7 terms in docs/ADDITIONAL-TERMS.txt. The software is provided
+without warranty, including any implied warranty of merchantability or
+fitness for a particular purpose.
+
+The software licence covers the generators, browser code, styles, build
+and test tools, and templates. The profile text, standalone illustrations,
+animations and other creative materials have separate terms. See
+docs/ASSETS.md and docs/TRADEMARKS.md. REUSE.toml maps files to licences.
+
+Third-party tools and dependencies retain their own licences.

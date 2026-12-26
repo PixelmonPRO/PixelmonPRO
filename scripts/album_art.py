@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree
 
-TEMPLATES = Path(__file__).parent
+TEMPLATES = Path(__file__).resolve().parents[1] / "site/templates"
 SLEEVE = (TEMPLATES / "sleeve.svg.in").read_text(encoding="utf-8")
 VALLEY = (TEMPLATES / "valley.svg.in").read_text(encoding="utf-8")
 SEASONS = ("Winter", "Spring", "Summer", "Autumn")
