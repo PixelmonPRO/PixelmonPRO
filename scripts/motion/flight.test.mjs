@@ -1,59 +1,112 @@
-import {test} from "node:test"
+import { test } from "node:test"
+import { execFileSync } from "node:child_process"
+import { fileURLToPath } from "node:url"
 import assert from "node:assert/strict"
-import {createCanvas} from "@napi-rs/canvas"
-import {drawBird} from "./flight.mjs"
-import {feathers,phases,seasons} from "./sky.mjs"
-import {animator,frames,height,width} from "./render.mjs"
+import { createCanvas } from "@napi-rs/canvas"
+import { drawBird, gaze } from "./flight.mjs"
+import { finish } from "./effects.mjs"
+import { feathers, phases, seasons } from "./sky.mjs"
+import { animator, height, width } from "./render.mjs"
+import { frameCount, pose, rail } from "./route.mjs"
 
-function delta(a,b) {
-  let total=0
-  for(let i=0;i<a.length;i+=4) total+=Math.abs(a[i+3]-b[i+3])
-  return total
+function inkCount(frame) {
+  let count=0
+  for(let i=3;i<frame.data.length;i+=4) if(frame.data[i]>16)count++
+  return count
 }
 
-test("the silhouette keeps moving through the loop boundary without a held or broken frame",()=>{
-  const ink=createCanvas(width,height).getContext("2d")
-  function alpha(i) {
-    ink.clearRect(0,0,width,height)
-    drawBird(ink,i/frames,feathers("sunset"))
-    return ink.getImageData(430,0,530,height).data
-  }
-  const first=alpha(0), motion=[]
-  let last=first
-  for (let i=1;i<=frames;i++) {
-    const pixels=alpha(i)
-    motion.push(delta(last,pixels))
-    last=pixels
-  }
-  assert.ok(Math.min(...motion)>0)
-  assert.ok(delta(first,last)<Math.min(...motion)*.01)
-  assert.ok(motion.at(-1)<Math.max(...motion.slice(0,-1))*1.1)
-})
-
-test("wingtip, far wing and ribbon change position independently of the body",()=>{
-  const ink=createCanvas(width,height).getContext("2d")
-  const parts=[[590,20,110,77],[830,70,80,78],[515,182,95,90]]
-  const sums=parts.map(()=>[])
-  for(let i=0;i<frames;i+=3){
-    ink.clearRect(0,0,width,height)
-    drawBird(ink,i/frames,feathers("day"))
-    for(const [k,area] of parts.entries()){
-      const rgba=ink.getImageData(...area).data
-      let areaSum=0
-      for(let j=3;j<rgba.length;j+=4) areaSum+=rgba[j]/255
-      sums[k].push(areaSum)
+test("the flight crosses the landscape with head up, no vertical clipping and a brief return",()=>{
+  const ctx=createCanvas(width,height+40).getContext("2d")
+  ctx.translate(0,20)
+  for(const phase of phases){
+    let outside=0
+    const xs=[]
+    for(let i=0;i<frameCount(phase);i++){
+      ctx.clearRect(0,-20,width,height+40)
+      const state=drawBird(ctx,i/frameCount(phase),feathers(phase),phase)
+      assert.equal(inkCount(ctx.getImageData(0,0,width,20)),0,phase+" top "+i)
+      assert.equal(inkCount(ctx.getImageData(0,height+20,width,20)),0,phase+" bottom "+i)
+      if(state.x<25 || state.x>width) {
+        if(!inkCount(ctx.getImageData(0,20,width,height))) outside++
+      } else {
+        xs.push(state.x)
+        const head=gaze(state)
+        assert.ok(head.y<0,phase+" head "+i)
+        if(!state.settle)assert.ok(head.x>40)
+      }
     }
+    assert.ok(Math.max(...xs)-Math.min(...xs)>1200)
+    assert.ok(outside<=8,phase+" empty sky "+outside)
   }
-  for(const samples of sums)assert.ok(Math.max(...samples)-Math.min(...samples)>150)
 })
 
-test("the weather and the bird return to the same pose in every scene",async()=>{
+test("the dawn landing holds both feet on the crossbar while the wings fold and open again",()=>{
+  const ctx=createCanvas(width,height).getContext("2d")
+  let frames=0
+  const spans=[]
+  for(let i=0;i<frameCount("dawn");i++){
+    ctx.clearRect(0,0,width,height)
+    const m=drawBird(ctx,i/frameCount("dawn"),feathers("dawn"),"dawn")
+    if(!m.contact)continue
+    frames++
+    for(const x of [1084,1096]){
+      assert.ok(inkCount(ctx.getImageData(x-2,135,5,3))>0,"missing rail contact "+i)
+    }
+    spans.push(inkCount(ctx.getImageData(985,20,58,82)))
+  }
+  assert.ok(frames>=45)
+  assert.ok(spans[0]>150&&spans.at(-1)>150)
+  assert.equal(Math.min(...spans),0)
+})
+
+test("the daylight dive recovers and the night ice bursts in open sky",()=>{
+  const day=Array.from({length:192},(_,i)=>pose(i/192,"day"))
+  const lowest=day.reduce((a,b)=>a.y>b.y?a:b)
+  assert.ok(lowest.y>200)
+  assert.ok(day.some(p=>p.u>lowest.u&&p.y<110))
+  const canvas=createCanvas(width,height)
+  const ctx=canvas.getContext("2d")
+  const ice=[]
+  for(let i=0;i<240;i++){
+    ctx.clearRect(0,0,width,height)
+    const m=pose(i/240,"night")
+    if(m.u<.35 || m.u>.69)continue
+    finish(ctx,i/240,m,canvas)
+    ice.push([m.u,inkCount(ctx.getImageData(708,75,85,80)),inkCount(ctx.getImageData(832,34,80,80))])
+  }
+  assert.equal(ice[0][1]+ice[0][2],0)
+  assert.ok(ice.some(([u,path])=>u<.54&&path>500))
+  assert.ok(ice.some(([u,,star])=>u>.58&&star>100))
+  assert.equal(ice.at(-1)[1]+ice.at(-1)[2],0)
+})
+
+test("the full scene returns to its opening pose and weather in every season",async()=>{
   for(const s of seasons)for(const p of phases){
     const draw=await animator(s,p)
     const a=draw(0).getContext("2d").getImageData(0,0,width,height).data
-    const b=draw(frames).getContext("2d").getImageData(0,0,width,height).data
+    const b=draw(frameCount(p)).getContext("2d").getImageData(0,0,width,height).data
     let error=0
     for(let i=0;i<a.length;i++)error+=Math.abs(a[i]-b[i])
     assert.ok(error<255,s+" "+p+" wrap error "+error)
+  }
+})
+
+test("encoded GIFs animate continuously from the last actual frame to the first",()=>{
+  const stride=320*80*3
+  for(const season of seasons)for(const phase of phases){
+    const scene=season+"-"+phase
+    const file=fileURLToPath(new URL("../../assets/sky/"+scene+".gif",import.meta.url))
+    const frames=frameCount(phase)
+    const rgb=execFileSync("ffmpeg",["-v","error","-i",file,"-vf","scale=320:80:flags=area",
+      "-pix_fmt","rgb24","-f","rawvideo","-"],{maxBuffer:stride*(frames+1),timeout:20000})
+    assert.equal(rgb.length,frames*stride,scene)
+    const difference=(a,b)=>{
+      let sum=0
+      for(let i=0;i<stride;i++)sum+=Math.abs(rgb[a*stride+i]-rgb[b*stride+i])
+      return sum
+    }
+    const seam=difference(frames-1,0)
+    const neighbor=Math.max(difference(frames-2,frames-1),difference(0,1))
+    assert.ok(seam>0&&seam<neighbor*1.5,scene+" boundary "+seam+" vs "+neighbor)
   }
 })

@@ -2,7 +2,14 @@
 
 [Back to the profile](./README.md) · [Side B](./ACTIVITY.md) · [Original sunset](./assets/intro.gif)
 
-Choose a still to open the animation. Every loop lasts 5.76 seconds. The profile uses Moscow time (UTC+3) and the seasons of the Northern Hemisphere.
+Choose a still to open the animation. Each time of day has a different flight path. The profile uses Moscow time (UTC+3) and the seasons of the Northern Hemisphere.
+
+| Flight | Action | Loop |
+| --- | --- | ---: |
+| Dawn | A gentle landing on the crossbar, a look around and a push back into the sky | 9.60 s |
+| Day | A dive through the clouds and a climbing turn with an icy wake | 7.68 s |
+| Sunset | A long glide with a trail of drifting lights | 8.64 s |
+| Night | A gathering of frost, a beam and a snow crystal opening in the sky | 9.60 s |
 
 ## Winter · Snow
 
@@ -38,6 +45,6 @@ Choose a still to open the animation. Every loop lasts 5.76 seconds. The profile
 
 ## Behind the scenes
 
-The first sunset had drifting lights and a nearly still silhouette. This version follows the same composition with a new cloud painting and articulated wings. Three wingbeats move the bird through each loop. The tail follows a little later. [How the frames are rendered](./scripts/motion/README.md).
+The first sunset had drifting lights and a nearly still silhouette. This version follows the same composition with a new cloud painting and articulated wings. The bird passes behind the foreground post. The wings fold at rest and the long tail follows each change in direction a little later. [How the frames are rendered](./scripts/motion/README.md).
 
 [GitHub Actions](./.github/workflows/profile.yml) updates the selected scene. Scheduled times are approximate. The [activity calendar](./ACTIVITY.md) refreshes once a day.
