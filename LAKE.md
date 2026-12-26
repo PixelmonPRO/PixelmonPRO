@@ -2,7 +2,9 @@
 
 [Profile](./README.md) · [Side B](./ACTIVITY.md) · [Flight](./FLIGHT.md)
 
-**Jan 2026 – Dec 2026** · 258 contributions · 21 public commits
+[Play the interactive edition](https://pixelmonpro.github.io/PixelmonPRO/lake.html)
+
+**Jan 2026 – Dec 2026** · 280 contributions · 42 public commits
 
 The twelve Poké Balls mark the months above the water. Select one on the profile to open its GitHub calendar. The reflections mark months with activity.
 
@@ -32,6 +34,8 @@ The koi swims east at dawn and by day, then west at sunset and at night. Collect
 | [2026-08-27](https://github.com/PixelmonPRO?tab=overview&from=2026-08-27&to=2026-08-27) | 1 | 0 |
 | [2026-09-10](https://github.com/PixelmonPRO?tab=overview&from=2026-09-10&to=2026-09-10) | 1 | 0 |
 | [2026-12-21](https://github.com/PixelmonPRO?tab=overview&from=2026-12-21&to=2026-12-21) | 1 | 0 |
+| [2026-12-25](https://github.com/PixelmonPRO?tab=overview&from=2026-12-25&to=2026-12-25) | 2 | 2 |
+| [2026-12-26](https://github.com/PixelmonPRO?tab=overview&from=2026-12-26&to=2026-12-26) | 20 | 19 |
 
 Counts follow the [GitHub contribution calendar](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference). The public commit column counts commits credited by GitHub in public repositories. It excludes other types of contribution.
 

@@ -487,26 +487,28 @@
     <path fill="none" d="M213 236C249 254 293 257 344 230M388 218Q448 186 499 216M551 237C610 261 651 254 685 202" opacity="0.76" stroke="#c3fff5" stroke-width="1.2" stroke-linecap="round"/>
   </g>
   <g id="activity">
-    <use xlink:href="#scale" fill="#fff3a9" transform="translate(155.66 216.79) rotate(15.49) scale(0.598 0.443)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(184.66 226.07) rotate(19.19) scale(0.637 0.472)"/>
-    <use xlink:href="#scale" fill="#b4fff1" transform="translate(213.65 236.11) rotate(18.21) scale(0.676 0.500)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(242.65 244.28) rotate(12.39) scale(0.714 0.529)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(271.65 247.98) rotate(1.15) scale(0.753 0.558)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(302.62 244.10) rotate(-14.36) scale(0.792 0.586)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(333.77 233.26) rotate(-22.78) scale(0.830 0.615)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(364.91 219.18) rotate(-24.92) scale(0.869 0.644)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(396.06 205.56) rotate(-21.30) scale(0.908 0.672)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(427.21 196.13) rotate(-11.09) scale(0.946 0.701)"/>
-    <use xlink:href="#scale" fill="#fff3a9" transform="translate(458.35 194.45) rotate(4.85) scale(0.985 0.730)"/>
-    <use xlink:href="#scale" fill="#fff3a9" transform="translate(489.50 200.31) rotate(15.41) scale(1.024 0.758)"/>
-    <use xlink:href="#scale" fill="#fff3a9" transform="translate(520.64 210.60) rotate(20.25) scale(1.062 0.787)"/>
-    <use xlink:href="#scale" fill="#b4fff1" transform="translate(551.79 222.29) rotate(20.06) scale(1.101 0.815)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(582.94 232.34) rotate(14.80) scale(1.140 0.844)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(614.08 237.74) rotate(3.77) scale(1.178 0.873)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(640.02 232.89) rotate(-28.36) scale(1.051 0.901)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(664.19 213.65) rotate(-45.07) scale(1.051 0.930)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(688.35 186.84) rotate(-49.39) scale(1.051 0.959)"/>
-    <use xlink:href="#scale" fill="#f2fbff" transform="translate(712.52 159.69) rotate(-45.87) scale(1.051 0.987)"/>
+    <use xlink:href="#scale" fill="#fff3a9" transform="translate(154.34 216.43) rotate(15.20) scale(0.596 0.442)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(180.70 224.71) rotate(18.97) scale(0.632 0.468)"/>
+    <use xlink:href="#scale" fill="#b4fff1" transform="translate(207.06 233.90) rotate(18.84) scale(0.667 0.494)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(233.43 242.04) rotate(14.80) scale(0.702 0.520)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(259.79 247.17) rotate(6.43) scale(0.737 0.546)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(287.05 247.13) rotate(-7.36) scale(0.772 0.572)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(315.36 240.30) rotate(-18.65) scale(0.807 0.598)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(343.68 228.96) rotate(-24.09) scale(0.842 0.624)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(371.99 215.91) rotate(-24.61) scale(0.878 0.650)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(400.31 203.95) rotate(-20.33) scale(0.913 0.676)"/>
+    <use xlink:href="#scale" fill="#fff3a9" transform="translate(428.62 195.86) rotate(-10.44) scale(0.948 0.702)"/>
+    <use xlink:href="#scale" fill="#fff3a9" transform="translate(456.94 194.34) rotate(4.23) scale(0.983 0.728)"/>
+    <use xlink:href="#scale" fill="#fff3a9" transform="translate(485.25 199.19) rotate(14.32) scale(1.018 0.754)"/>
+    <use xlink:href="#scale" fill="#b4fff1" transform="translate(513.57 208.03) rotate(19.61) scale(1.053 0.780)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(541.88 218.60) rotate(20.65) scale(1.089 0.806)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(570.20 228.62) rotate(17.60) scale(1.124 0.832)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(598.51 235.81) rotate(10.05) scale(1.159 0.858)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(625.74 237.76) rotate(-7.17) scale(0.955 0.884)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(647.71 228.02) rotate(-35.74) scale(0.955 0.910)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(669.68 207.96) rotate(-46.83) scale(0.955 0.937)"/>
+    <use xlink:href="#scale" fill="#f2fbff" transform="translate(691.65 183.00) rotate(-49.37) scale(0.955 0.963)"/>
+    <use xlink:href="#scale" fill="#fff3a9" transform="translate(713.62 158.56) rotate(-45.50) scale(0.955 0.989)"/>
   </g>
   <g id="crest-head" transform="translate(757 133)">
     <path fill="#8dfcf8" d="M-37 -4L-44 -25L-20 -20L-50 -61L-14 -46L-27 -75L4 -54L13 -44L12 -60L26 -35L25 -23Q39 -21 48 -6L60 0L70 11L45 7L27 16L6 16L-11 21L-30 27L-19 15L-43 24Z"/>

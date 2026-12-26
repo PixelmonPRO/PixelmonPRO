@@ -4,9 +4,9 @@
 
 Each sleeve opens the full-size record. The links below it open the two landscapes and the original dates.
 
-### December 2026 · 1 contribution · 1 active day
+### December 2026 · 23 contributions · 3 active days
 
-[![December 2026 · 1 contribution · 1 active day](./12.svg)](./12.svg)
+[![December 2026 · 23 contributions · 3 active days](./12.svg)](./12.svg)
 
 [Constellation](./12-sky.svg) · [Arkberg](./12-ridge.svg) · [GitHub calendar](https://github.com/PixelmonPRO?tab=overview&from=2026-12-01&to=2026-12-31)
 
