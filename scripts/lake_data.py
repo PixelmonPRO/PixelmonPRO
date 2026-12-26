@@ -93,6 +93,6 @@ def guide(period: list[date], days: dict[date, int], commits: Counter[date], pag
 
 def outputs(root: Path, period: list[date], days: dict[date, int], commits: Counter[date], pages: bool) -> dict[Path, str]:
     data = snapshot(period, days, commits)
-    template = Path(__file__).with_name("lake.html.in").read_text(encoding="utf-8")
+    template = (Path(__file__).resolve().parents[1] / "site/templates/lake.html.in").read_text(encoding="utf-8")
     return {root / "archive/lake.json": data, root / "LAKE.md": guide(period, days, commits, pages),
             root / "lake.html": template.replace("__LAKE_DATA__", data.strip())}

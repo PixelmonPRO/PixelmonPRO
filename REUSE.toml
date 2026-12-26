@@ -1,0 +1,17 @@
+version = 1
+SPDX-PackageName = "PixelmonPRO"
+SPDX-PackageDownloadLocation = "https://github.com/PixelmonPRO/PixelmonPRO"
+
+[[annotations]]
+path = [".github/**", ".gitignore", "scripts/**", "site/**", "docs/**", "NOTICE",
+        "index.html", "lake.html", "assets/lake/manifest.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Articuno"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+[[annotations]]
+path = ["*.md", "site/editions.json", "archive/**", "assets/**/*.png", "assets/**/*.gif",
+        "assets/**/*.svg", "assets/**/*.mp4", "scripts/motion/**/*.webp", "scripts/motion/**/*.png"]
+precedence = "override"
+SPDX-FileCopyrightText = "Articuno"
+SPDX-License-Identifier = "LicenseRef-Profile-Content"

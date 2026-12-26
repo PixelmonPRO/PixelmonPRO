@@ -11,11 +11,10 @@ on:
       - ".github/workflows/profile.yml"
       - "scripts/**"
       - "assets/**"
-      - "editions.json"
-      - "album.css"
-      - "album.js"
-      - "lake.css"
-      - "lake.js"
+      - "site/**"
+      - "LICENSE"
+      - "NOTICE"
+      - "docs/**"
       - "ACTIVITY.md"
       - "README.md"
 
@@ -105,13 +104,7 @@ jobs:
       - name: Package the interactive collection
         if: vars.SIDE_B_PAGES == 'true'
         run: |
-          mkdir -p _site/assets/sky _site/scripts/motion
-          cp index.html album.css album.js lake.html lake.css lake.js _site/
-          cp -r scripts/motion/water _site/scripts/motion/
-          cp assets/sky/*.{png,mp4} _site/assets/sky/
-          cp -r archive _site/
-          cp -r assets/contact _site/assets/
-          cp assets/{intro.gif,flight.gif,flight-still.png,midnight.svg,sunrise.svg} _site/assets/
+          python3 -B scripts/package_site.py
           node scripts/motion/visit.mjs --site
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         if: vars.SIDE_B_PAGES == 'true'
