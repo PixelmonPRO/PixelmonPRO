@@ -206,6 +206,6 @@ export function lakeside(ctx,t,season,phase,u) {
   if(phase==="night")iceReflection(ctx,u)
   station(ctx,t,phase)
   lights(ctx,t,phase)
-  if(phase==="night"||season==="summer"||season==="spring")sail(ctx,t,phase)
+  if(season!=="winter"&&(phase==="night"||season==="summer"||season==="spring"))sail(ctx,t,phase)
   flock(ctx,t,phase,season)
 }

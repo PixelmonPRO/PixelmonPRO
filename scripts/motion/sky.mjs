@@ -1,5 +1,6 @@
 import { createCanvas } from "@napi-rs/canvas"
 import { firmament, luminary, glow } from "./firmament.mjs"
+import {terrain,ice} from "./seasons.mjs"
 import { infrastructure } from "./poles.mjs"
 
 const tau = Math.PI * 2
@@ -76,11 +77,13 @@ export function sceneryName(season,phase) {
   return phase==="day" && season!=="summer"?season:phase
 }
 
-export function backdrop(painting,season,phase) {
+export function backdrop(painting,season,phase,land) {
   const sky=createCanvas(1280,320)
   const ctx=sky.getContext("2d")
   ctx.imageSmoothingQuality="high"
   ctx.drawImage(painting,0,-50,1280,1280*painting.height/painting.width)
+  if(phase!=="day")terrain(ctx,land,season,phase)
+  if(season==="winter")ice(ctx,phase)
   const [cap,haze,shore]=veil[season]
   const night=phase==="night"
   const colour=ctx.createLinearGradient(0,0,0,320)

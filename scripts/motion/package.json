@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "render": "node render.mjs",
-    "test": "node --test flight.test.mjs"
+    "test": "node --test flight.test.mjs lake.test.mjs"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.1"

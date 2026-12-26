@@ -9,6 +9,7 @@ import { once } from "node:events"
 import { drawBird } from "./flight.mjs"
 import { behind, finish } from "./effects.mjs"
 import { frameCount, pose } from "./route.mjs"
+import {canopy,overhang} from "./seasons.mjs"
 import { foreground } from "./verge.mjs"
 import { lakeside } from "./lakeside.mjs"
 import { twinkle } from "./firmament.mjs"
@@ -21,12 +22,16 @@ const common = ["-nostdin","-hide_banner","-loglevel","error","-y"]
 export async function animator(season, phase) {
   if (!seasons.includes(season) || !phases.includes(phase)) throw new RangeError("Unknown season or light")
   const frames = frameCount(phase)
-  const [plate,horizon] = await Promise.all([
+  const [plate,horizon,land,atlas] = await Promise.all([
     loadImage(join(here,"sky.png")),
     loadImage(join(here,"paint",sceneryName(season,phase)+".webp")),
+    phase==="day"?null:loadImage(join(here,"paint",sceneryName(season,"day")+".webp")),
+    loadImage(join(here,"paint","canopy.webp")),
   ])
+  const branch=canopy(atlas,season,phase)
   const structures=poles(plate,season,phase)
-  const sky=backdrop(horizon,season,phase)
+  overhang(structures.getContext("2d"),branch,season)
+  const sky=backdrop(horizon,season,phase,land)
   const canvas = createCanvas(width,height)
   const ctx = canvas.getContext("2d")
   const colors = feathers(phase)

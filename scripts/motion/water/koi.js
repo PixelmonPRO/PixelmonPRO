@@ -2,7 +2,7 @@
 {
   const {cos,sin,atan2,sqrt,PI}=Math
   const tau=2*PI
-  const {glow,ripple,dot}=globalThis.LakeTrail
+  const {glow,dot}=globalThis.LakeTrail
 
   function spine(plan,x,t) {
     const points=[]
@@ -88,20 +88,13 @@
     const a=t*tau*12
     const radius=i=>Math.max(0,(19-11*i/108)*sqrt(Math.max(0,1-((i-39)/78)**2))*Math.min(1,sqrt(i/12)))
     const trailing=Math.min(84,3.6*caught+1.35*charge)
-    const night=plan.phase==="night"
     const tone=charge?"#ffe093":plan.pearl
-    const [tx,ty]=head(82)
-    glow(ctx,tx,ty,60,tone,night?.18:.08)
     for(let i=0;i<trailing;i+=4.75){
       const [u,v]=head(138+i,sin(i*.12+a)*1.8)
       const size=(1-i/100)*3.7
       glow(ctx,u,v,size*2.3,tone,.49)
       dot(ctx,u,v,size*.68,tone)
     }
-    ctx.save()
-    ctx.translate(2,7)
-    ribbon(ctx,head,0,145,i=>radius(i)*1.08,i=>-radius(i)*1.08,"#04173363")
-    ctx.restore()
     for(const side of [-1,1]){
       fin(ctx,head,side,30,69,31+4*sin(a+side),plan)
       fin(ctx,head,side,72,98,17+2*sin(a+.7),plan)
@@ -134,12 +127,95 @@
       ctx.strokeStyle="#e9fdff66"
       ctx.stroke()
     }
-    for(let i=0;i<7;i++){
-      const age=(t*7+i/7)%1
-      const at=head(85+96*age,(i%2?1:-1)*(12+15*age))
-      ripple(ctx,...at,1+2*age,(1-age)*.7,plan.pearl)
-    }
   }
 
-  globalThis.LakeKoi={swim}
+  function eddies(ctx,plan,x,t,depth) {
+    const pulse=t*tau
+    ctx.save()
+    ctx.strokeStyle=plan.phase==="sunset"?"#ffe0ba":"#c2f6ff"
+    const speed=plan.speed*plan.dir
+    for(let i=0;i<4;i++){
+      const u=(t*4+i*.25)%1
+      const anchor=x-speed*(.025+u*.0625)
+      const y=plan.y(anchor)
+      const angle=atan2(plan.y(anchor+4)-plan.y(anchor-4),8)
+      const radius=13+u*32
+      ctx.save()
+      ctx.translate(anchor,y)
+      ctx.rotate(angle)
+      ctx.scale(plan.dir,1)
+      for(const side of [1,-1]){
+        ctx.scale(1,side)
+        ctx.globalAlpha=(.41-.22*depth)*sin(PI*u)
+        ctx.lineWidth=1.45
+        ctx.beginPath()
+        ctx.ellipse(0,0,radius*1.16,radius*.77,0,.12,2.23)
+        ctx.stroke()
+        ctx.globalAlpha*=.58
+        ctx.beginPath()
+        ctx.ellipse(-3,0,radius*1.10,radius*.7,0,.67,2.04)
+        ctx.stroke()
+      }
+      ctx.restore()
+    }
+    for(let i=0;i<8;i++){
+      const age=(t*3+i*.381)%1
+      const at=x-speed*(.04+age*.09)
+      const y=plan.y(at)+(i%2?1:-1)*(9+9*age)+5*sin(i+3*pulse)-age*12
+      const r=1.1+2.2*age
+      ctx.globalAlpha=.68*sin(PI*age)
+      ctx.lineWidth=.82
+      ctx.beginPath()
+      ctx.arc(at,y,r,0,tau)
+      ctx.stroke()
+      dot(ctx,at-.28*r,y-.51*r,.8,"#efffff")
+    }
+    ctx.restore()
+  }
+
+  function dive(ctx,fish,plan,x,t,caught,charge) {
+    const {dir,phase,season}=plan
+    const water={winter:"#1768a1",spring:"#1e79a3",summer:"#007e87",autumn:"#146576"}[season]
+    const pulse=t*tau
+    const depth=.5+.30*cos(2*pulse+plan.seed)+.19*sin(x*.018+plan.seed)
+    const left=Math.floor(x)-(dir===1?266:54)
+    const sub=fish.getContext("2d")
+    sub.clearRect(0,0,fish.width,fish.height)
+    sub.save()
+    sub.translate(x-left,plan.y(x))
+    const scale=1-.14*depth
+    sub.scale(scale,scale)
+    sub.translate(-x,-plan.y(x))
+    swim(sub,plan,x,t,caught,charge)
+    sub.restore()
+    sub.save()
+    sub.globalCompositeOperation="source-atop"
+    sub.globalAlpha=.13+.15*depth
+    sub.fillStyle=phase==="night"?"#16497e":water
+    sub.fillRect(0,0,fish.width,fish.height)
+    sub.globalAlpha=.36+.15*(1-depth)
+    sub.strokeStyle=phase==="sunset"?"#ffddba":"#c4ffff"
+    for(let i=0;i<10;i++){
+      const y=33+i*17+4*sin(pulse*2+i)
+      const start=32*Math.floor(left/32)
+      sub.beginPath()
+      for(let n=start;n<=left+fish.width+32;n+=8){
+        const h=4*sin(n*.041+pulse*2+i*17)+1.6*cos(n*.097-pulse*3)
+        sub.lineTo(n-left,y+h)
+      }
+      sub.lineWidth=1.6+1.3*sin(i*2+pulse*2)
+      sub.stroke()
+    }
+    sub.restore()
+    ctx.save()
+    ctx.globalAlpha=.90-.18*depth
+    for(let row=0;row<fish.height;row+=4){
+      const shift=(.8+depth)*sin(row*.22+pulse*4)+.7*sin(row*.091-pulse*3)
+      ctx.drawImage(fish,0,row,fish.width,4,left+shift,row,fish.width,4)
+    }
+    ctx.restore()
+    eddies(ctx,plan,x,t,depth)
+  }
+
+  globalThis.LakeKoi={dive}
 }

@@ -23,9 +23,9 @@ export async function animate(months,season,phase) {
   const plan=course(months,season,phase)
   const canvas=createCanvas(width,height)
   const ctx=canvas.getContext("2d")
-  const water=await loadImage(join(here,"water",phase+".webp"))
-  const background=createCanvas(width,height)
-  background.getContext("2d").drawImage(water,0,0,width,height)
+  const [water,bank,cover]=await Promise.all([phase+".webp",season+".webp","cover.png"].map(name=>
+    loadImage(join(here,"water",name))))
+  const background=globalThis.LakeTrail.prepare(createCanvas,plan,water,bank,cover)
   const gif=createCanvas(936,182)
   const dest=gif.getContext("2d")
   dest.imageSmoothingQuality="high"
@@ -40,8 +40,8 @@ export async function animate(months,season,phase) {
 
 async function main() {
   const dest=join(output,"manifest.json")
-  const sources=[file, ...["lake.mjs","render.mjs","package-lock.json","water/koi.js","water/trail.js",
-    ...phases.map(p=>"water/"+p+".webp")].map(name=>join(here,name))]
+  const sources=[file, ...["lake.mjs","render.mjs","package-lock.json","water/koi.js","water/trail.js","water/cover.png",
+    ...[...phases,...seasons].map(p=>"water/"+p+".webp")].map(name=>join(here,name))]
   const input=createHash("sha256").update(sources.map(digest).join("/")).digest("hex")
   const names=assets.flatMap(key=>[key+".gif",key+".png"])
   if(existsSync(dest)){

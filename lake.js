@@ -113,18 +113,17 @@
     state.texture=null
     $("play").disabled=true
     $("error").hidden=true
-    const phase=$("phase").value
-    const water=new Image()
-    water.src="scripts/motion/water/"+phase+".webp"
+    const [water,bank,cover]=[$("phase").value+".webp",$("season").value+".webp","cover.png"].map(name=>{
+      const image=new Image()
+      image.src="scripts/motion/water/"+name
+      return image
+    })
     refresh()
     try{
-      await water.decode()
+      await Promise.all([water.decode(),bank.decode(),cover.decode()])
       if(token!==state.token)return
-      const plate=document.createElement("canvas")
-      plate.width=lake.width
-      plate.height=lake.height
-      plate.getContext("2d").drawImage(water,0,0,lake.width,lake.height)
-      state.texture=plate
+      const createCanvas=(width,height)=>Object.assign(document.createElement("canvas"),{width,height})
+      state.texture=lake.prepare(createCanvas,state.plan,water,bank,cover)
       $("play").disabled=false
       playback()
     }catch(error){

@@ -4,7 +4,7 @@ The original 1280 × 320 GIF is preserved in [assets/intro.gif](../../assets/int
 
 ## How the landscape works
 
-The seven paintings in `paint/` share one shoreline and mountain. Each season has a separate daytime painting. `day.webp` is the summer view. Dawn, sunset and night have their own artwork, tinted for each season. The artwork is rendered locally by Canvas. No third-party image server is used.
+The seven landscapes in `paint/` share one shoreline and mountain. Each season has a separate daytime painting. `day.webp` is the summer view. At dawn, sunset and night, `seasons.mjs` lights the seasonal terrain and blends it into the corresponding sky, preserving the town lights. The four quadrants of `canopy.webp` supply snowy spruce, cherry blossom, willow and maple branches. Winter replaces the boat with ice floes. Canvas renders the scene locally.
 
 `firmament.mjs` paints the moon, four seasonal star patterns, an occasional meteor and the winter aurora. `lakeside.mjs` handles the train, boats, flock, fog, glints, window lights and the reflection of the ice burst. `poles.mjs` keeps the crossbar aligned with the feet. Weather particles are split into near and far layers. `verge.mjs` draws grass and a wind-blown branch over the nearest roof.
 
@@ -24,6 +24,12 @@ npm run render -- summer-sunset winter-night
 
 Omit the scene names to export all sixteen. The renderer writes a 25 fps GIF (240 frames at dawn and night, 192 by day and 216 at sunset) and an exact PNG of its first decoded frame to [assets/sky](../../assets/sky/). It uses a shared palette within each loop, ordered dithering and transparent delta frames. FFmpeg versions can affect encoded bytes.
 
-The profile links to one GIF at a time. The static gallery links to all of them. The daily workflow runs the calendar generator, and the other three scheduled runs update only the image paths and alternative text in the profile. These jobs need no Node.js packages or FFmpeg. To test the clock separately, run `python3 -B scripts/sky_clock.py` from the repository root.
+The profile displays one matching pair of GIFs at a time. The daily workflow runs the calendar generator and checks whether the lake needs a new render. The other three scheduled runs update the image paths and alternative text in the profile with Python alone. To test the clock separately, run `python3 -B scripts/sky_clock.py` from the repository root.
 
 The season changes with the month in Moscow. Time windows begin at 05:00, 09:00, 17:00 and 21:00 UTC+3. The refresh is scheduled 17 minutes into each window. The choice is shared by visitors. A delayed job selects the scene for its actual execution time. See [GitHub's notes on scheduled events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+## Lake layers
+
+The lake looks down through the surface. `water/trail.js` combines the seasonal pond with the matching light, using the same preparation code for the browser and the GIFs. `water/koi.js` scales the carp about its nose as it dives, refracts its silhouette and draws moving highlights and eddies. The surface layer then covers it with ice, blossoms, lily pads or maple leaves. Calendar markers remain on top for selection.
+
+After replacing a seasonal pond painting, run `node mask.mjs` and inspect `water/cover.png` in winter, spring, summer and autumn order. The colour thresholds in `mask.mjs` are specific to these four paintings. A precomputed alpha mask lets the browser display local files without reading pixels from a canvas containing file URLs. Run `node --test lake.test.mjs` and `node lake.mjs` to verify and regenerate the lake. The cache includes the mask, both sets of paintings, the rendering code and the calendar.
