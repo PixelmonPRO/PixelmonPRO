@@ -36,6 +36,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: main
+          persist-credentials: false
       - name: Select the current sky
         run: |
           export PROFILE_INSTANT="$(date -u +%Y-%m-%dT%H:%M:%S+00:00)"
@@ -53,14 +54,10 @@ jobs:
             node scripts/motion/visit.mjs
           fi
           git add -- README.md assets/sky/ assets/lake/
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git diff --cached --check
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "chore(profile): change the light over the skyline"
-          git push origin HEAD:main
+      - name: Publish signed scene changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/publish_profile.py light
 
   update:
     permissions:
@@ -72,6 +69,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: main
+          persist-credentials: false
       - name: Prepare the lake renderer
         run: |
           npm ci --prefix scripts/motion --ignore-scripts --no-audit --no-fund
@@ -92,17 +90,12 @@ jobs:
           export PROFILE_INSTANT="$(date -u +%Y-%m-%dT%H:%M:%S+00:00)"
           python3 -B scripts/update_profile.py
           node scripts/motion/visit.mjs
-      - name: Save changed files only
+      - name: Publish signed calendar changes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add -- README.md ACTIVITY.md LAKE.md archive/ index.html lake.html assets/lake/ assets/midnight.svg assets/sunrise.svg assets/flight.gif assets/flight-still.png assets/sky/
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git diff --cached --check
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "chore(profile): refresh contribution calendar"
-          git push origin HEAD:main
+          python3 -B scripts/publish_profile.py update
 
       - name: Package the interactive collection
         if: vars.SIDE_B_PAGES == 'true'
