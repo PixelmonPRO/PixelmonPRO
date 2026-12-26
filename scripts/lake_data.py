@@ -4,6 +4,8 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from clusters import clusters
+
 PAGES = "https://pixelmonpro.github.io/PixelmonPRO/lake.html"
 
 
@@ -45,11 +47,16 @@ def complete_groups(payload: dict, start: date, end: date, fetch) -> list[dict]:
 
 def snapshot(period: list[date], days: dict[date, int], commits: Counter[date]) -> str:
     months = []
+    groups = clusters(days)
     for first in period:
         rows = [[day.day, value, commits[day]] for day, value in sorted(days.items())
                 if value and day.replace(day=1) == first]
-        months.append({"key": first.strftime("%Y-%m"), "size": calendar.monthrange(first.year, first.month)[1],
-                       "points": rows})
+        month = {"key": first.strftime("%Y-%m"), "size": calendar.monthrange(first.year, first.month)[1],
+                 "points": rows}
+        monthly = groups.get(first, [])
+        if len(monthly) < len(rows):
+            month["ends"] = [group[-1][0].day for group in monthly]
+        months.append(month)
     return json.dumps({"months": months}, separators=(",", ":")) + "\n"
 
 
@@ -62,9 +69,9 @@ def guide(period: list[date], days: dict[date, int], commits: Counter[date], pag
     rows += [f"**{date_range}** · {sum(days.values()):,} contributions · {total:,} public commits", "",
              "The twelve Poké Balls mark the months above the water. Select one on the profile to open "
              "its GitHub calendar. The reflections mark months with activity.", "",
-             "Each light is an active day. A gold ring means the day includes commits to public repositories. "
-             "Larger lights mean more contributions. In months with more than five active days, lights are grouped "
-             "into seven-day intervals starting on the first. The table keeps every date.", "",
+             "The year shows up to 24 lights. Nearby dates in the same month can share one light. "
+             "Size reflects their combined activity. A gold ring means at least one public commit. "
+             "Select a month to see each day separately. The table keeps every date.", "",
              "The koi swims east at dawn and by day, then west at sunset and at night. "
              "Collected lights fade into ripples and the trail grows. The first public commit turns it gold. "
              "A quiet month leaves open water.", "",

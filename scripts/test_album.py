@@ -53,6 +53,16 @@ class CollectionTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             album.notes(date(2026, 7, 1), {"2026-07": {"palette": "missing"}})
 
+    def test_master_balls_follow_the_sleeve_and_levels(self) -> None:
+        source = (profile.ROOT / "assets/balls/master.svg").read_text(encoding="utf8")
+        for count, expected in [(50, 0), (99, 0), (100, 1), (250, 2), (500, 3), (1000, 4), (9999, 4)]:
+            item = Edition(date(2026, 3, 1), ((1, count),), count)
+            svg = album.ring(item, source)
+            self.assertEqual(svg.count('fill="#ffe299"'), expected)
+            self.assertIn('stroke-dasharray="1 30"', svg)
+            self.assertTrue(all(colour in svg for colour in item.colors))
+            self.assertIn("Master Ball", ElementTree.fromstring(svg).find("{*}title").text)
+
     def test_actions_and_untrusted_notes(self) -> None:
         first = date(2026, 2, 1)
         entries = {"2026-02": {"note": '<img src="x">', "url": "https://soundcloud.com/artist/track",

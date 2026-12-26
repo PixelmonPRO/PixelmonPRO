@@ -87,7 +87,7 @@
     const head=spine(plan,x,t)
     const a=t*tau*12
     const radius=i=>Math.max(0,(19-11*i/108)*sqrt(Math.max(0,1-((i-39)/78)**2))*Math.min(1,sqrt(i/12)))
-    const trailing=Math.min(84,3.6*caught+1.35*charge)
+    const trailing=(3.6*caught+1.35*charge)*plan.trailScale
     const tone=charge?"#ffe093":plan.pearl
     for(let i=0;i<trailing;i+=4.75){
       const [u,v]=head(138+i,sin(i*.12+a)*1.8)

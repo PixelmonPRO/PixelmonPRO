@@ -75,6 +75,18 @@ def ring(edition: Edition, source: str) -> str:
     if title is None or not title.text:
         raise ValueError("Missing ball name")
     body = source.replace(f">{title.text}</title>", f">{title.text} · {edition.caption}</title>")
+    if edition.total >= 50:
+        dusk, dawn = edition.colors
+        body = body.replace("#d69bff", dawn).replace("#995bde", dusk).replace("#ef5a9d", dawn)
+        marks = marks.replace("#20bcae", dusk)
+        marks += (f'<circle cx="32" cy="24" r="3" fill="{dusk}"/>'
+                  f'<circle cx="31.4" cy="23.4" r="1.7" fill="{dawn}"/>')
+        for floor, x, y in [(100, 56, 10), (250, 8, 38), (500, 8, 10), (1000, 56, 38)]:
+            if edition.total >= floor:
+                marks += (f'<g transform="translate({x} {y})">'
+                          f'<circle r="6" fill="{dawn}" opacity=".18"/>'
+                          '<path d="M0 -6Q.9 -.9 5 0Q.9 .9 0 6Q-.9 .9 -5 0Q-.9 -.9 0 -6" '
+                          'fill="#ffe299" stroke="#a85b28" stroke-width=".5"/></g>')
     return body.replace("</svg>", marks + "\n</svg>")
 
 

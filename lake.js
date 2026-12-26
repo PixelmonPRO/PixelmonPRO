@@ -170,7 +170,10 @@
     $("scope").textContent=state.focus?dateLabel(state.focus):"Twelve months"
     $("reset").hidden=!state.focus
     $("totals").textContent=count(n,commits?"public commit":"contribution")+" · "+count(state.numDays,"active day")
-    $("instructions").textContent=n?"Choose a light or date to stop the koi there. Gold marks days with public commits.":
+    const grouped=days.some(d=>d.points.length>1)
+    const hint=grouped?"Choose a grouped light to open its month, or a date to stop the koi there.":
+      "Choose a light or date to stop the koi there. Gold marks days with public commits."
+    $("instructions").textContent=n?hint:
       (commits?"No public commits here. Show all activity or choose a different month.":"No active days here. The koi has open water.")
     for(const b of $("months").children)b.setAttribute("aria-pressed",String(b.dataset.month===state.focus))
     for(const mode of ["all","commits"])$(mode).setAttribute("aria-pressed",String(mode===state.metric))

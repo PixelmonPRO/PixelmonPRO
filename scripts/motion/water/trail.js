@@ -18,13 +18,19 @@
     const [pearl,ink,accent,shade,dir]=themes[phase]
     const source=months.filter(m=>!focus||m.key===focus)
     const days=[]
+    const packed=months.some(m=>m.ends)
+    const crowded=!packed&&months.reduce((n,m)=>n+m.points.length,0)>24
     const step=width*.96/source.length
     let seed=seasons.indexOf(season)*.81+phases.indexOf(phase)*1.37+variation*2.39996323
     for(const [monthIndex,month] of source.entries()){
       const visible=month.points.filter(p=>metric==="all"||p[2]>0)
       const buckets=new Map()
-      for(const [day,count,commits] of visible){
-        const slot=!focus&&visible.length>5?Math.floor((day-1)/7):day
+      for(const [index,[day,count,commits]] of visible.entries()){
+        let slot=day
+        if(!focus){
+          if(month.ends)slot=month.ends.find(end=>day<=end)
+          else if(crowded||visible.length>5)slot=Math.floor(index*(crowded?2:3)/visible.length)
+        }
         if(!buckets.has(slot))buckets.set(slot,[])
         buckets.get(slot).push([day,count,commits])
         seed+=day*.019+count*.0087+commits*.07
@@ -33,8 +39,8 @@
         const total=points.reduce((n,p)=>n+p[1],0)
         const commits=points.reduce((n,p)=>n+p[2],0)
         const x=focus?42+(width-84)*(points[0][0]-1)/(month.size-1)
-          :width*.02+(monthIndex+.5+(i-(buckets.size-1)/2)*.188)*step
-        days.push({x,points,total,commits,key:month.key,spacing:focus?32:buckets.size>1?18:65})
+          :width*.02+(monthIndex+(i+.5)/buckets.size)*step
+        days.push({x,points,total,commits,key:month.key,spacing:focus?32:step/buckets.size})
       }
     }
     const frequency=2.4+.19*phases.indexOf(phase)+.12*seasons.indexOf(season)
@@ -50,10 +56,13 @@
     for(const day of days){
       day.y=y(day.x)
       day.value=metric==="all"?day.total:day.commits
-      day.radius=Math.min(day.spacing*.42,5+1.24*Math.log2(day.value+1))
+      const mass=Math.log1p(day.value)/Math.log(1501)
+      day.radius=Math.min(day.spacing*.31,11.4,5.1+6.3*Math.sqrt(mass))
       day.visit=(distance(day.x)+63)/speed
     }
-    return {days,dir,seed,season,phase,metric,y,speed,pearl,ink,accent,shade,focus,source}
+    const energy=days.reduce((n,p)=>n+3.6*p.points.length+1.35*p.commits,0)
+    const trailScale=84/Math.max(84,energy)
+    return {days,dir,seed,season,phase,metric,y,speed,pearl,ink,accent,shade,focus,source,trailScale}
   }
 
   function ripple(ctx,x,y,r,alpha,color) {
@@ -86,32 +95,40 @@
     ctx.fill()
   }
 
-  function beacon(ctx,plan,point,time,pulse) {
+  function beacon(ctx,plan,point,time,pulse,head) {
     const {x,y,radius:r,commits}=point
     const color=commits?"#ffb442":"#85f5ff"
     const elapsed=time-point.visit
-    if(elapsed>=0&&elapsed<.135) {
-      const f=elapsed/.135
-      ripple(ctx,x,y,r+32*f,.84*(1-f),color)
-      ripple(ctx,x,y,r+18*f,.70*(1-f),"#fff9dc")
-      glow(ctx,x,y,r*2.9,color,.85*(1-f)**3)
+    const behind=(head-x)*plan.dir
+    const fade=clamp((behind+3)/16,0,1)*clamp((151-behind)/50,0,1)
+    if(elapsed>=0&&elapsed<.095) {
+      const f=elapsed/.095
+      ripple(ctx,x,y,r+34*f,.72*(1-f),color)
+      ripple(ctx,x,y,r+21*f,.47*(1-f),"#fff9dc")
+      glow(ctx,x,y,r*2.3,color,.45*(1-f)**3)
     }
     ctx.save()
     const reset=clamp((time-.90)/.08,0,1)
-    ctx.globalAlpha=elapsed<0?1:.27+.73*reset
+    ctx.globalAlpha=(elapsed<0?1:.22+.78*reset)*(1-.84*fade)
     ctx.translate(x,y)
     const intensity=.73+.27*sin(pulse*2+x*.12)
-    glow(ctx,0,0,r*2.4,color,.61*intensity)
-    ripple(ctx,0,r*.4,r*1.28,.5*intensity,color)
+    const cluster=point.points.length>1
+    const reach=Math.min(point.spacing*.52,r*(cluster?2.3:2.05))
+    glow(ctx,0,0,reach,color,(cluster?.59:.46)*intensity)
+    ripple(ctx,0,r*.42,r*1.21,.38*intensity,color)
     if(commits){
       ctx.beginPath()
       ctx.arc(0,0,r+.9,0,tau)
       ctx.strokeStyle="#ffbd49"
-      ctx.lineWidth=1.65
+      ctx.lineWidth=cluster?1.65:1.32
       ctx.stroke()
     }
+    if(cluster){
+      const flare=(.7+.3*sin(3*pulse+x))*(1+Math.min(1,point.points.length/12))
+      for(const sign of [-1,1])dot(ctx,0,sign*(r+4),1.1*flare,commits?"#ffe6a2":"#d2fcff")
+    }
     ctx.scale(r,r)
-    ctx.fillStyle=commits?"#ffdd72":"#bcfaff"
+    ctx.fillStyle=commits?"#ffe3a1":"#bcfaff"
     ctx.beginPath()
     if(plan.phase==="dawn"){
       for(let k=0;k<5;k++){
@@ -126,7 +143,7 @@
       ctx.lineTo(0,1.11)
       ctx.lineTo(-.78,0)
     }else if(plan.phase==="sunset"){
-      ctx.roundRect(-.76,-.93,1.52,1.77,.43)
+      ctx.roundRect(-.58,-.73,1.16,1.46,.45)
     }else{
       ctx.moveTo(0,-1.3)
       ctx.quadraticCurveTo(.1,-.1,1,0)
@@ -271,7 +288,7 @@
       }
       ctx.restore()
     }
-    for(const day of plan.days)beacon(ctx,plan,day,still?0:progress,pulse)
+    for(const day of plan.days)beacon(ctx,plan,day,still?0:progress,pulse,head)
     ctx.restore()
     return {caught,charge,head}
   }

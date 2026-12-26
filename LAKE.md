@@ -6,7 +6,7 @@
 
 The twelve Poké Balls mark the months above the water. Select one on the profile to open its GitHub calendar. The reflections mark months with activity.
 
-Each light is an active day. A gold ring means the day includes commits to public repositories. Larger lights mean more contributions. In months with more than five active days, lights are grouped into seven-day intervals starting on the first. The table keeps every date.
+The year shows up to 24 lights. Nearby dates in the same month can share one light. Size reflects their combined activity. A gold ring means at least one public commit. Select a month to see each day separately. The table keeps every date.
 
 The koi swims east at dawn and by day, then west at sunset and at night. Collected lights fade into ripples and the trail grows. The first public commit turns it gold. A quiet month leaves open water.
 

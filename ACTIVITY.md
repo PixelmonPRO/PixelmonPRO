@@ -14,7 +14,7 @@
 
 <!-- sleeve:end -->
 
-The stars on the profile follow active days from left to right over twelve months. Brighter links connect adjacent days on each side of the record. Gold stars mark 20 or more contributions, teal marks 5–19 and the smallest stars mark 1–4.
+The stars follow the last twelve months from left to right. The year has room for 24 stars. In busy months, nearby dates share one star. Its glow reflects their combined contributions. The busiest group in each month stands out. Colour follows the busiest day in the group. Gold marks 20 or more contributions, teal marks 5–19 and pale blue marks 1–4.
 
 Each sleeve carries a month of my GitHub calendar. Read the record clockwise from the top. A mint ray marks an active day. Its length reflects the number of contributions on that date.
 
@@ -22,7 +22,7 @@ Stars connect consecutive active dates. The Arkberg skyline puts a peak on every
 
 ## Twelve months
 
-The Poké Balls on the profile open the last twelve months of activity, oldest first. The outer ring shows the share of active days in the month.
+The Poké Balls open the last twelve months of activity, oldest first. The outer ring shows the share of active days. A Master Ball takes its colours from the monthly sleeve and gains a spark at 100, 250, 500 and 1,000 contributions.
 
 <!-- months:start -->
 
