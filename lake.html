@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="lake.css">
   <script defer src="scripts/motion/water/trail.js"></script>
   <script defer src="scripts/motion/water/koi.js"></script>
+  <script defer src="scripts/motion/water/visits.js"></script>
   <script defer src="lake.js"></script>
 </head>
 <body>
@@ -37,7 +38,10 @@
     </div>
   </div>
   <div class="landscape">
-    <img id="sky" width="1280" height="320" alt="Articuno flying above the lake">
+    <div class="panorama">
+      <img id="sky" width="1280" height="320" alt="Articuno flying above the lake">
+      <canvas id="veil" width="1280" height="320" aria-hidden="true" hidden></canvas>
+    </div>
     <div class="buoys" aria-label="Focus on one month" id="months"></div>
     <canvas id="water" width="1152" height="224" aria-label="A koi follows dated lights. Select a date in the list below to visit it."></canvas>
   </div>

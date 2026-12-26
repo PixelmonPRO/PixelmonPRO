@@ -19,8 +19,9 @@ function digest(path) {
   return createHash("sha256").update(data).digest("hex")
 }
 
-export async function animate(months,season,phase) {
+export async function animate(months,season,phase,scenery) {
   const plan=course(months,season,phase)
+  plan.scenery=scenery
   const canvas=createCanvas(width,height)
   const ctx=canvas.getContext("2d")
   const [water,bank,cover]=await Promise.all([phase+".webp",season+".webp","cover.png"].map(name=>

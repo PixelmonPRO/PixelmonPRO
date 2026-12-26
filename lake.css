@@ -7,9 +7,10 @@
 .lake-title label { color:var(--muted); font-size:14px }
 .lake-title select { display:block; font-size:16px; min-width:130px; margin-top:4px; color:var(--text) }
 .landscape { border-radius:16px; background:var(--panel) }
-.landscape>img,canvas { display:block; width:100%; height:auto }
-.landscape>img { border-radius:16px 16px 0 0 }
-canvas { border-radius:0 0 16px 16px; cursor:crosshair; touch-action:pan-y }
+.panorama { position:relative; border-radius:16px 16px 0 0; overflow:hidden }
+#sky,#water,#veil:not([hidden]) { display:block; width:100%; height:auto }
+#veil { position:absolute; inset:0; pointer-events:none }
+#water { border-radius:0 0 16px 16px; cursor:crosshair; touch-action:pan-y }
 .buoys { flex-wrap:nowrap; padding:6px 0; gap:0 }
 .buoys button { flex:1; min-width:0; padding:5px 0; color:var(--muted); border-radius:10px; font-size:14px }
 .buoys img { width:min(100%,55px); height:auto; display:block; margin:0 auto 2px }

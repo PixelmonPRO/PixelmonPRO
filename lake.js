@@ -4,11 +4,15 @@
   const {months}=JSON.parse($("data").textContent)
   const lake=globalThis.LakeTrail
   const ctx=$("water").getContext("2d")
+  const visits=globalThis.LakeVisits
+  const veil=$("veil").getContext("2d")
   const state={focus:"",metric:"all",playing:!matchMedia("(prefers-reduced-motion: reduce)").matches,
                position:.46,variation:0,selected:null,plan:null,texture:null,token:0}
-  const clock=new Date(Date.now()+3*3600000)
+  const localTime=()=>new Date(Date.now()+3*3600000)
+  const seasonAt=clock=>lake.seasons[Math.floor(((clock.getUTCMonth()+1)%12)/3)]
+  const clock=localTime()
   const hour=clock.getUTCHours()
-  $("season").value=lake.seasons[Math.floor(((clock.getUTCMonth()+1)%12)/3)]
+  $("season").value=seasonAt(clock)
   $("phase").value=hour<5||hour>=21?"night":hour<9?"dawn":hour<17?"day":"sunset"
   const locale=new Intl.DateTimeFormat("en",{month:"short",timeZone:"UTC"})
   const monthName=key=>locale.format(new Date(key+"-01T00:00:00Z"))
@@ -41,7 +45,12 @@
   function display(){
     if(!state.texture)return
     const {position,plan,texture,selected}=state
-    const stats=lake.render(ctx,plan,texture,(position+.54)%1)
+    const t=(position+.54)%1
+    const stats=lake.render(ctx,plan,texture,t)
+    if(plan.visit){
+      veil.clearRect(0,0,1280,320)
+      visits.sky(veil,plan.visit,t,plan.phase)
+    }
     if(selected)lake.ripple(ctx,selected.x,selected.y,selected.radius+12,1,"#ffedc9")
     $("time").value=Math.round(position*1000)
     $("status").textContent=stats.caught+" / "+state.numDays+" days"
@@ -76,8 +85,18 @@
     playback()
   }
 
+  function syncVisit(){
+    const key=state.plan.season===seasonAt(localTime())?visits.forDate(new Date()):null
+    if(state.plan.visit===key)return false
+    state.plan.visit=key
+    $("veil").hidden=!key
+    state.plan.scenery=key?(c,t,x,plan)=>visits.water(c,key,t,x,plan):undefined
+    return true
+  }
+
   function refresh(){
     state.plan=lake.course(months,$("season").value,$("phase").value,state.metric,state.focus,state.variation)
+    syncVisit()
     const {days}=state.plan
     clearSelection()
     $("entries").replaceChildren()
@@ -177,9 +196,18 @@
   $("phase").onchange=load
   $("season").onchange=load
   $("retry").onclick=load
+  let midnight
+  function watchDate(){
+    clearTimeout(midnight)
+    if(document.hidden)return
+    if(syncVisit())display()
+    midnight=setTimeout(watchDate,86400000-localTime().getTime()%86400000+50)
+  }
   document.addEventListener("visibilitychange",()=>{
+    watchDate()
     if(document.hidden)cancelAnimationFrame(handle)
     else playback()
   })
   load()
+  watchDate()
 }

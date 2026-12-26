@@ -1,3 +1,4 @@
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -6,6 +7,11 @@ from album_art import SEASONS
 
 PROFILE_CLOCK = timezone(timedelta(hours=3))
 PERIODS = ((21, "night"), (17, "sunset"), (9, "day"), (5, "dawn"), (0, "night"))
+
+
+def instant() -> datetime:
+    value = os.getenv("PROFILE_INSTANT")
+    return datetime.fromisoformat(value).astimezone(timezone.utc) if value else datetime.now(timezone.utc)
 
 
 def scene(at: datetime) -> tuple[str, str]:
@@ -62,4 +68,4 @@ def refresh(root: Path, at: datetime) -> None:
 
 
 if __name__ == "__main__":
-    refresh(Path(__file__).resolve().parents[1], datetime.now(timezone.utc))
+    refresh(Path(__file__).resolve().parents[1], instant())

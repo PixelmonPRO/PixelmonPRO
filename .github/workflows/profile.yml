@@ -3,7 +3,7 @@ name: Refresh the contribution calendar
 on:
   schedule:
     - cron: "17 6 * * *"
-    - cron: "17 2,14,18 * * *"
+    - cron: "17 2,14,18,21 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,19 +28,29 @@ concurrency:
 
 jobs:
   light:
-    if: github.repository == 'PixelmonPRO/PixelmonPRO' && github.ref == 'refs/heads/main' && github.event.schedule == '17 2,14,18 * * *'
+    if: github.repository == 'PixelmonPRO/PixelmonPRO' && github.ref == 'refs/heads/main' && github.event.schedule == '17 2,14,18,21 * * *'
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: main
       - name: Select the current sky
         run: |
+          export PROFILE_INSTANT="$(date -u +%Y-%m-%dT%H:%M:%S+00:00)"
           python3 -B scripts/sky_clock.py
-          git add -- README.md
+          active=$(node scripts/motion/visit.mjs --active)
+          if [ "$active" = yes ]; then
+            npm ci --prefix scripts/motion --ignore-scripts --no-audit --no-fund
+            if ! command -v ffmpeg >/dev/null; then
+              sudo apt-get update
+              sudo apt-get install -y --no-install-recommends ffmpeg
+            fi
+            node scripts/motion/visit.mjs
+          fi
+          git add -- README.md assets/sky/ assets/lake/
           if git diff --cached --quiet; then
             exit 0
           fi
@@ -53,7 +63,7 @@ jobs:
   update:
     permissions:
       contents: write
-    if: github.repository == 'PixelmonPRO/PixelmonPRO' && github.ref == 'refs/heads/main' && github.event.schedule != '17 2,14,18 * * *'
+    if: github.repository == 'PixelmonPRO/PixelmonPRO' && github.ref == 'refs/heads/main' && github.event.schedule != '17 2,14,18,21 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -71,15 +81,18 @@ jobs:
         run: |
           go test scripts/flight.go scripts/flight_test.go
           python3 -B -m unittest discover -s scripts
-          node --test scripts/motion/lake.test.mjs
+          node --test scripts/motion/lake.test.mjs scripts/motion/visit.test.mjs
       - name: Read contributions from GitHub
         env:
           SIDE_B_PAGES: ${{ vars.SIDE_B_PAGES }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B scripts/update_profile.py
+        run: |
+          export PROFILE_INSTANT="$(date -u +%Y-%m-%dT%H:%M:%S+00:00)"
+          python3 -B scripts/update_profile.py
+          node scripts/motion/visit.mjs
       - name: Save changed files only
         run: |
-          git add -- README.md ACTIVITY.md LAKE.md archive/ index.html lake.html assets/lake/ assets/midnight.svg assets/sunrise.svg assets/flight.gif assets/flight-still.png assets/sky/orbit-dark.svg assets/sky/orbit-light.svg
+          git add -- README.md ACTIVITY.md LAKE.md archive/ index.html lake.html assets/lake/ assets/midnight.svg assets/sunrise.svg assets/flight.gif assets/flight-still.png assets/sky/
           if git diff --cached --quiet; then
             exit 0
           fi

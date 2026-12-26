@@ -19,7 +19,7 @@ export const width = 1280, height = 320
 const here = fileURLToPath(new URL(".",import.meta.url))
 const common = ["-nostdin","-hide_banner","-loglevel","error","-y"]
 
-export async function animator(season, phase) {
+export async function animator(season, phase, scenery) {
   if (!seasons.includes(season) || !phases.includes(phase)) throw new RangeError("Unknown season or light")
   const frames = frameCount(phase)
   const [plate,horizon,land,atlas] = await Promise.all([
@@ -41,6 +41,7 @@ export async function animator(season, phase) {
     const state=pose(t,phase,season)
     twinkle(ctx,t,season,phase)
     lakeside(ctx,t,season,phase,state.u)
+    scenery?.(ctx,t,phase)
     air(ctx,t,season,phase,false,state)
     ctx.drawImage(structures,0,0)
     behind(ctx,t,state)

@@ -24,9 +24,9 @@ npm run render -- summer-sunset winter-night
 
 Omit the scene names to export all sixteen. The renderer writes a 25 fps GIF (240 frames at dawn and night, 192 by day and 216 at sunset) and an exact PNG of its first decoded frame to [assets/sky](../../assets/sky/). It uses a shared palette within each loop, ordered dithering and transparent delta frames. FFmpeg versions can affect encoded bytes.
 
-The profile displays one matching pair of GIFs at a time. The daily workflow runs the calendar generator and checks whether the lake needs a new render. The other three scheduled runs update the image paths and alternative text in the profile with Python alone. To test the clock separately, run `python3 -B scripts/sky_clock.py` from the repository root.
+The profile displays one matching pair of GIFs at a time. The daily workflow runs the calendar generator and checks whether the lake needs a new render. Four smaller jobs select the light and check for a change of date. On most days the clock changes only README paths and alternative text. For a special scene, the job prepares the renderer and builds one matching pair of animations and posters. The interactive lake draws the same motifs in Canvas and checks the date again at local midnight in Moscow and on tab return.
 
-The season changes with the month in Moscow. Time windows begin at 05:00, 09:00, 17:00 and 21:00 UTC+3. The refresh is scheduled 17 minutes into each window. The choice is shared by visitors. A delayed job selects the scene for its actual execution time. See [GitHub's notes on scheduled events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+The season changes with the month in Moscow. Time windows begin at 05:00, 09:00, 17:00 and 21:00 UTC+3. The refresh is scheduled 17 minutes into each window and at 00:17 for the date change. The choice is shared by visitors. A delayed job selects the scene for its actual execution time. See [GitHub's notes on scheduled events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 
 ## Lake layers
 

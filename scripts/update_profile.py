@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 import album
 import lake_data
 from signal_art import signal
-from sky_clock import pair
+from sky_clock import instant as profile_instant, pair
 
 ROOT = Path(__file__).resolve().parents[1]
 ACCOUNT = "PixelmonPRO"
@@ -198,7 +198,7 @@ def render(root, today, payload, *, pages: bool = False, instant: datetime | Non
 
 
 if __name__ == "__main__":
-    instant = datetime.now(timezone.utc)
+    instant = profile_instant()
     now = instant.date()
     first = months(now)[0]
     result = fetch(first, now)

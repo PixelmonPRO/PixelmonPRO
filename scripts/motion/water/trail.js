@@ -244,6 +244,7 @@
     shimmer(ctx,plan,pulse)
     current(ctx,plan,t)
     ctx.drawImage(image.surface,0,0)
+    plan.scenery?.(ctx,t,head,plan)
     if(!plan.focus)for(let m=0;m<12;m++){
       const x=width*(.02+(m+.5)*.08)
       const row=plan.source[m].points
