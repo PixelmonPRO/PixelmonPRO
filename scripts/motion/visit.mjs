@@ -2,6 +2,7 @@ import {copyFileSync,readFileSync,writeFileSync,mkdtempSync,rmSync} from "node:f
 import {join,resolve} from "node:path"
 import {tmpdir} from "node:os"
 import {fileURLToPath} from "node:url"
+import "./water/clock.js"
 import "./water/motifs.js"
 import "./water/visits.js"
 
@@ -35,7 +36,7 @@ export async function renderVisit(folder,key,season,phase,months) {
   const water=await animate(months,season,phase,(c,t,x,plan)=>visits.water(c,key,t,x,plan))
   const palette=join(folder,"palette.png")
   await encode(top,frameCount(phase),join(folder,"sky.gif"),palette)
-  await encode(i=>water(i*globalThis.LakeTrail.frames/192),192,join(folder,"lake.gif"),palette,20)
+  await encode(water,frameCount(phase),join(folder,"lake.gif"),palette)
   writeFileSync(join(folder,"lake.png"),water(0,true).toBuffer("image/png"))
 }
 
@@ -54,19 +55,22 @@ export function upcoming(instant) {
 async function packageSkies(instant) {
   const scenes=upcoming(instant)
   if(!scenes.size)return
-  const {animator,encode}=await import("./render.mjs")
+  const {animator,encode,interactiveSky}=await import("./render.mjs")
   const {frameCount}=await import("./route.mjs")
   const {phases}=await import("./sky.mjs")
   const page=join(root,"_site","lake.html")
   const html=readFileSync(page,"utf8")
-  const slot='<img id="sky"'
+  const slot='<video id="sky"'
   if(!html.includes(slot))throw new Error("Missing sky in lake page")
   const folder=mkdtempSync(join(tmpdir(),"profile-site-"))
   try{
     for(const [key,season] of scenes)for(const phase of phases){
       const draw=await animator(season,phase,await skyLayer(key,phase))
-      const gif=join(root,"_site","assets","sky","visit-"+key+"-"+phase+".gif")
-      await encode(draw,frameCount(phase),gif,join(folder,"palette.png"))
+      const base=join(folder,"scene")
+      const out=join(root,"_site","assets","sky","visit-"+key+"-"+phase)
+      await encode(draw,frameCount(phase),base+".gif",join(folder,"palette.png"))
+      interactiveSky(base+".gif")
+      for(const ext of [".png",".mp4"])copyFileSync(base+ext,out+ext)
     }
     writeFileSync(page,html.replace(slot,slot+' data-scenes="'+[...scenes.keys()].join(" ")+'"'))
   }finally{

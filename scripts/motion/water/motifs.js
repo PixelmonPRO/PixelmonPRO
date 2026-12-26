@@ -2,6 +2,7 @@
 {
   const {PI,cos,sin,sqrt}=Math
   const tau=2*PI
+  const {wrap,smooth}=globalThis.ProfileLoop
   const noise=i=>{const n=sin(i*77.63+2.17)*42564.41;return n-Math.floor(n)}
   function circle(c,x,y,r,color) {
     c.beginPath()
@@ -90,7 +91,7 @@
 
   function spray(c,x,y,a) {
     for(let j=0;j<28;j++){
-      const u=(a*3/tau+noise(j))%1
+      const u=wrap(a*3/tau+noise(j))
       const px=x+(noise(j+174)-.5)*(7+16*u)+2.9*u*sin(a)
       const py=y+u*u*97
       c.save()
@@ -120,7 +121,7 @@
     c.restore()
     spray(c,x+14,y+8,a)
     for(let j=0;j<17;j++){
-      const u=(a/tau+noise(j+2))%1
+      const u=wrap(a/tau+noise(j+2))
       c.save()
       c.globalAlpha=.9*sin(PI*u)
       local(c,x-47-81*u+9*cos(a*3+j),y-51+u*101+9*sin(a*3+j),1,3*a+j,()=>{
@@ -141,7 +142,7 @@
   function bats(c,a,phase) {
     c.save()
     for(let i=0;i<11;i++){
-      const q=(a/tau+noise(i+136))%1
+      const q=wrap(a/tau+noise(i+136))
       const x=108+985*q,y=211-110*sin(PI*q)+27*sin(4*a+2.1*i)
       c.globalAlpha=Math.min(1,q*8,(1-q)*8)*.91
       local(c,x,y,.43+.67*noise(i),.22*cos(a*4+i),()=>{
@@ -195,11 +196,11 @@
         c.restore()
       })
       for(let i=0;i<25;i++){
-        const u=(noise(i)+a/tau)%1
+        const u=wrap(noise(i)+a/tau)
         const px=260*noise(56+i)+17*cos(a*2+i),py=70+250*u
         const r=noise(i+4)*2.4
         glow(c,px,py,3+r,"#faffff",.37*sin(PI*u))
-        circle(c,px,py,r*.86,"#f1fcffd2")
+        circle(c,px,py,r*.86*smooth(u/.11)*smooth((1-u)/.08),"#f1fcffd2")
       }
     }else{
       const flicker=.9+.05*sin(a*13)+.05*cos(a*9)
@@ -316,7 +317,7 @@
   }
 
   function birds(c,a,colors){
-    const x=-210+1700*((a/tau+.39)%1)
+    const x=-210+1700*wrap(a/tau+.39)
     const y=87+23*cos(a*2)
     for(let i=0;i<2;i++){
       const dx=i===0?-91:50
@@ -438,7 +439,7 @@
       circle(c,76,7,3.2,"#172c5a")
       circle(c,77,6,1.4,"#fffcda")
       for(let n=0;n<14;n++){
-        const f=(2*a/tau+n/14)%1
+        const f=wrap(2*a/tau+n/14)
         const dx=(n%2?1:-1)*(10+21*noise(n))*f*f
         spark(c,45+dx,-26-(27+16*noise(n+34))*f*(2-f)-2*sin(a),2.3*sin(PI*f),accent)
       }
@@ -495,18 +496,23 @@
     const {x,y,r,u,color}=s
     const day=phase==="day"
     c.save()
-    if(u<0){
-      const f=1+u/.26
-      const py=251-(251-y)*(1-(1-f)**2)
+    if(u<.082){
+      const height=elapsed=>y+(251-y)*(Math.min(0,elapsed)/.26)**2
+      const flame=smooth((u+.26)/.04)*(1-smooth(u/.082))
       for(let j=0;j<22;j++){
-        const l=j/22
-        c.globalAlpha=Math.max(0,1-l)*Math.min(1,f*5)
-        circle(c,x+2*sin(l*9),Math.min(252,py+l*67),1.55-l,day?"#ffcd77":"#ffeda8")
+        const l=j/22,stamp=u-.062*l
+        if(stamp<-.26||stamp>0)continue
+        c.globalAlpha=(1-l)*smooth((stamp+.26)/.024)*smooth(-stamp/.042)
+        circle(c,x+2*sin(l*9),height(stamp),1.55-l,day?"#ffcd77":"#ffeda8")
       }
-      spark(c,x,py,5,color)
-    }else{
+      c.globalAlpha=flame
+      const flash=smooth((u+.044)/.044)
+      glow(c,x,height(u),12+18*flash,color,.6)
+      spark(c,x,height(u),4+5*flash,color)
+    }
+    if(u>0){
       const age=u/.74
-      const power=Math.min(1,age*13)*(1-age**2)**1.15
+      const power=smooth(age/.088)*(1-smooth((age-.23)/.77))
       c.globalAlpha=power
       glow(c,x,y,r*.76,color,.22+.49*(1-age)**8)
       const count=willow?48:35
@@ -601,7 +607,7 @@
       c.restore()
       shape(c,"#f0ffee82",x-w,y-6,x,y-8,x+w,y-6,x,y-4)
       stroke(c,"#eaffffaf",1.1,x-w+1,y-5,x-w+1,y+4,x,y+9)
-      if(power>.55)spark(c,x,y,2.5*power,"#fffbea")
+      if(power>.35)spark(c,x,y,2.5*power*smooth((power-.35)/.35),"#fffbea")
     }
   }
 

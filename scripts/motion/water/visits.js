@@ -2,6 +2,7 @@
 {
   const {PI,cos,sin}=Math
   const tau=2*PI
+  const {wrap,smooth}=globalThis.ProfileLoop
   const visits={
     "01-01":"bloom","01-07":"frost","02-14":"pair","02-27":"twins","02-29":"leviathan",
     "03-30":"islet","04-20":"wishes","05-05":"stream","07-07":"weave","07-20":"orbit",
@@ -46,9 +47,9 @@
           [[375,125,70],[836,98,91],[545,77,61],[903,169,39],[711,61,38]]
         return points.map(([x,y,r],i)=>{
           const offset=willow?[.57,.68,.11]:[.48,.54,.09,.85,.27]
-          const u=(2*a/tau+offset[i])%1-.26
+          const u=wrap(2*a/tau+offset[i])-.26
           return {x,y,r,u,color:willow?(i===1?"#ffbd68":"#ffe19a"):colors[i%3],
-            power:Math.max(0,sin(PI*u/.74))}
+            power:smooth((u+.052)/.13)*(1-smooth((u-.14)/.60))}
         })
       }
       case "wishes":return lamps.map(([x,y,k],i)=>({
@@ -64,7 +65,7 @@
       })
       case "weave":return [468,910].map((x,i)=>({x,power:.75+.24*cos(2*a+i),color:colors[i]}))
       case "letters":return [{x:640-184*cos(a),power:.79,color:"#ffdf9d"}]
-      case "pair":return [{x:-210+1700*((a/tau+.39)%1),power:.67,color:colors[1]}]
+      case "pair":return [{x:-210+1700*wrap(a/tau+.39),power:.67,color:colors[1]}]
       case "stream":return [0,1,2].map(i=>({x:818+i*31,power:.61,color:colors[i]}))
       case "leviathan":return [{x:433+27*sin(a),color:"#a0edff",power:.69}]
       case "frost":return [{x:183,color:"#ffd888",power:.81+.12*cos(4*a)}]
@@ -103,7 +104,7 @@
     for(const [i,s] of lights.entries()){
       lantern(c,s.x,s.y,s.k,a+i,s.color)
       for(let j=0;j<5;j++){
-        const p=(a/tau+noise(11*i+j))%1
+        const p=wrap(a/tau+noise(11*i+j))
         const x=s.x+(noise(j*7+i)-.5)*76+13*sin(a+j),y=s.y+86*p-18
         spark(c,x,y,3.7*sin(p*PI)**.6,"#fff3b0")
       }
@@ -131,11 +132,12 @@
 
   function sky(c,key,t,phase,painting) {
     if(!key||(art.painted(key)&&!painting))return
-    const colors=palettes[key],a=tau*(t%1)
+    const colors=palettes[key],a=tau*wrap(t)
     const lights=sources(key,a,phase)
     c.save()
     for(const [i,{x,color,power}] of lights.entries()){
-      if(x>265&&x<998)pathOfLight(c,x,261,28,42,color,power*brightness[phase]*.72,a,17*i)
+      const visible=smooth((x-265)/45)*smooth((998-x)/45)
+      pathOfLight(c,x,261,28,42,color,visible*power*brightness[phase]*.72,a,17*i)
     }
     switch(key){
       case "bloom":
@@ -164,8 +166,8 @@
   function rings(c,x,y,a,color,size){
     c.save()
     for(let j=0;j<3;j++){
-      const f=(a/tau*2+j/3)%1
-      c.globalAlpha=.61*(1-f)**1.32
+      const f=wrap(a/tau*2+j/3)
+      c.globalAlpha=.61*smooth(f/.085)*(1-f)**1.32
       c.beginPath()
       c.ellipse(x,y,3+size*f,1+size*f*.31,0,0,tau)
       c.strokeStyle=color
@@ -201,7 +203,7 @@
 
   function water(c,key,t,head,plan){
     if(!key)return
-    const a=tau*(t%1)
+    const a=tau*wrap(t)
     const lights=sources(key,a,plan.phase)
     const night=plan.phase==="night"
     const colors=palettes[key]
@@ -235,9 +237,9 @@
         rings(c,x,67,a,"#d3ffff",73)
         haze(c,x,65,35,9,"#86faff",.67)
         for(let i=0;i<21;i++){
-          const u=(a/tau*5+noise(i))%1
+          const u=wrap(a/tau*5+noise(i))
           const y=65-(8+14*noise(i+35))*4*u*(1-u)
-          circle(c,x+u*(noise(i+13)-.5)*57,y,1.65*(1-u),"#d8ffff")
+          circle(c,x+u*(noise(i+13)-.5)*57,y,1.65*(1-u)*smooth(u/.15),"#d8ffff")
         }
         petals(c,a,"#ffa7bfc5")
         break
@@ -254,13 +256,16 @@
         break
       case "leviathan":
         for(let i=0;i<24;i++){
-          const u=(2*a/tau+noise(i))%1
+          const u=wrap(2*a/tau+noise(i))
           const x=lights[0].x*.9-47+noise(i+19)*95+6*sin(4*a+i)
+          c.save()
+          c.globalAlpha=smooth(u/.12)*smooth((1-u)/.2)
           c.beginPath()
           c.arc(x,183-129*u,.5+4*u,0,tau)
           c.lineWidth=.85
           c.strokeStyle="#d1fdff97"
           c.stroke()
+          c.restore()
         }
         rings(c,lights[0].x*.9+21,50,a,"#afffff",48)
         break

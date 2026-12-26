@@ -1,10 +1,11 @@
+import "./water/clock.js"
 const {sin, cos, PI} = Math
 export const tau = 2*PI
 export const rail = {x:1090, y:135.5}
 
 const routes = {
   dawn: {
-    frames:240, cover:.323, beats:7,
+    cover:.323, beats:7,
     keys:[
       [0,-70,190,.67,-.07], [.14,206,126,.80,-.12], [.245,464,151,.94,.11],
       [.323,666,157,1.04,-.04], [.410,878,112,.95,-.21], [.485,1031,88,.83,-.06],
@@ -14,7 +15,7 @@ const routes = {
     ],
   },
   day: {
-    frames:192, cover:.448, beats:5,
+    cover:.448, beats:5,
     keys:[
       [0,-70,94,.62,-.04], [.17,174,82,.66,.03], [.31,416,92,.79,.22],
       [.448,660,158,1.05,.14], [.535,852,214,1.05,.10], [.626,1020,173,.89,-.35],
@@ -22,7 +23,7 @@ const routes = {
     ],
   },
   sunset: {
-    frames:216, cover:.48, beats:5,
+    cover:.48, beats:5,
     keys:[
       [0,-70,196,.72,-.04], [.18,172,171,.81,-.20], [.32,420,104,.88,-.1],
       [.48,675,149,1.06,.015], [.59,863,154,1.02,-.08], [.70,1044,88,.83,-.22],
@@ -30,7 +31,7 @@ const routes = {
     ],
   },
   night: {
-    frames:240, cover:.68, beats:7,
+    cover:.68, beats:7,
     keys:[
       [0,-70,109,.66,.08], [.19,199,186,.82,.15], [.32,404,167,.94,-.22],
       [.412,524,135,1.01,-.17], [.483,561,139,1.02,-.12], [.51,542,151,1.01,-.12],
@@ -46,7 +47,7 @@ export function smooth(a,b,t) {
 }
 
 export const blend = (a,b,w) => a+(b-a)*w
-export const frameCount = phase => routes[phase].frames
+export const {frameCount,fps}=globalThis.ProfileLoop
 
 function slope(keys,i,field) {
   const current = keys[i], left=keys[i-1], right=keys[i+1]
@@ -78,7 +79,7 @@ export function motionAt(u,phase,season) {
   const before=sample(route.keys,Math.max(u-.004,0))
   const after=sample(route.keys,Math.min(u+.004,.999999))
   const look=sample(route.keys,Math.min(u+.024,.999999))
-  const seconds=(Math.min(u+.004,.999999)-Math.max(u-.004,0))*route.frames/25
+  const seconds=(Math.min(u+.004,.999999)-Math.max(u-.004,0))*frameCount(phase)/fps
   const vx=(after[0]-before[0])/seconds, vy=(after[1]-before[1])/seconds
   const gate=(a,b,c,d)=>smooth(a,b,u)*(1-smooth(c,d,u))
   const landed=phase==="dawn"

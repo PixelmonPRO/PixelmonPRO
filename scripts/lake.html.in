@@ -7,6 +7,7 @@
   <title>Lake Trail · PixelmonPRO</title>
   <link rel="stylesheet" href="album.css">
   <link rel="stylesheet" href="lake.css">
+  <script defer src="scripts/motion/water/clock.js"></script>
   <script defer src="scripts/motion/water/trail.js"></script>
   <script defer src="scripts/motion/water/koi.js"></script>
   <script defer src="scripts/motion/water/motifs.js"></script>
@@ -40,7 +41,7 @@
   </div>
   <div class="landscape">
     <div class="panorama">
-      <img id="sky" width="1280" height="320" alt="Articuno flying above the lake">
+      <video id="sky" width="1280" height="320" muted playsinline loop preload="auto" aria-label="Articuno flying above the lake"></video>
       <canvas id="veil" width="1280" height="320" aria-hidden="true" hidden></canvas>
     </div>
     <div class="buoys" aria-label="Focus on one month" id="months"></div>

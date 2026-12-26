@@ -2,10 +2,11 @@ import {test} from "node:test"
 import assert from "node:assert/strict"
 import {createCanvas,loadImage} from "@napi-rs/canvas"
 import {animate} from "./lake.mjs"
+import {frameCount} from "./route.mjs"
 import "./water/trail.js"
 import "./water/koi.js"
 
-const {course,frames,width,height,phases,seasons,prepare,render}=globalThis.LakeTrail
+const {course,width,height,phases,seasons,prepare,render}=globalThis.LakeTrail
 const year=Array.from({length:12},(_,i)=>({key:"2024-"+String(i+1).padStart(2,"0"),
   size:new Date(Date.UTC(2024,i+1,0)).getUTCDate(),points:[]}))
 const sample=year.map((m,i)=>({...m,points:i===1?[[1,2,1],[14,1,0],[29,7,3]]:[]}))
@@ -38,6 +39,7 @@ test("grouping preserves a leap year of contributions, zoom restores all individ
 test("each phase returns to its first frame, including the empty route",async()=>{
   for(const season of seasons)for(const phase of phases){
     const draw=await animate(phase==="dawn"?year:sample,season,phase)
+    const frames=frameCount(phase)
     const first=draw(0).toBuffer("image/png")
     assert.ok(!draw(frames/3).toBuffer("image/png").equals(first))
     assert.ok(draw(frames).toBuffer("image/png").equals(first))

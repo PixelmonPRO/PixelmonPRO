@@ -4,11 +4,12 @@ import { createHash } from "node:crypto"
 import { fileURLToPath } from "node:url"
 import { join,resolve } from "node:path"
 import { tmpdir } from "node:os"
+import { frameCount } from "./route.mjs"
 import { encode } from "./render.mjs"
 import "./water/trail.js"
 import "./water/koi.js"
 
-const {seasons,phases,course,render,width,height,frames}=globalThis.LakeTrail
+const {seasons,phases,course,render,width,height}=globalThis.LakeTrail
 const here=fileURLToPath(new URL(".",import.meta.url))
 const file=join(here,"../../archive/lake.json")
 const output=join(here,"../../assets/lake")
@@ -20,6 +21,7 @@ function digest(path) {
 }
 
 export async function animate(months,season,phase,scenery) {
+  const frames=frameCount(phase)
   const plan=course(months,season,phase)
   plan.scenery=scenery
   const canvas=createCanvas(width,height)
@@ -41,7 +43,7 @@ export async function animate(months,season,phase,scenery) {
 
 async function main() {
   const dest=join(output,"manifest.json")
-  const sources=[file, ...["lake.mjs","render.mjs","package-lock.json","water/koi.js","water/trail.js","water/cover.png",
+  const sources=[file, ...["lake.mjs","render.mjs","water/clock.js","package-lock.json","water/koi.js","water/trail.js","water/cover.png",
     ...[...phases,...seasons].map(p=>"water/"+p+".webp")].map(name=>join(here,name))]
   const input=createHash("sha256").update(sources.map(digest).join("/")).digest("hex")
   const names=assets.flatMap(key=>[key+".gif",key+".png"])
@@ -59,7 +61,7 @@ async function main() {
     for(const name of assets){
       const [season,phase]=name.split("-")
       const draw=await animate(months,season,phase)
-      await encode(i=>draw(i*frames/192),192,join(tmp,name+".gif"),join(tmp,"palette.png"),20)
+      await encode(draw,frameCount(phase),join(tmp,name+".gif"),join(tmp,"palette.png"))
       writeFileSync(join(tmp,name+".png"),draw(0,true).toBuffer("image/png"))
       console.log(name)
     }

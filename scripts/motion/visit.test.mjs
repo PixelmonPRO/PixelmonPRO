@@ -7,6 +7,7 @@ import "./water/trail.js"
 import "./water/koi.js"
 
 const {forDate,water}=globalThis.LakeVisits
+const {frameCount}=globalThis.ProfileLoop
 const {months}=JSON.parse(readFileSync(new URL("../../archive/lake.json",import.meta.url),"utf8"))
 const dates=year=>{
   const values=[]
@@ -49,34 +50,55 @@ test("the site includes both sides of a date boundary without publishing a calen
   assert.deepEqual([...upcoming(new Date("2028-12-31T21:00:00Z"))],[["bloom","winter"]])
 })
 
-test("all variants loop on both layers and leave the contribution route intact",async()=>{
-  const ctx=createCanvas(1280,320).getContext("2d")
-  const plan=globalThis.LakeTrail.course(months,"winter","day")
-  const original=JSON.stringify(plan)
-  function frame(f,t){
-    ctx.clearRect(0,0,1280,320)
-    f(t)
-    return ctx.getImageData(0,0,1280,320).data
-  }
-  for(const key of dates(2028)){
-    for(const phase of ["day","night","sunset","dawn"]){
-      const paint=await skyLayer(key,phase)
-      const draw=t=>paint(ctx,t)
-      const first=frame(draw,0)
-      assert.ok(first.some(x=>x>0),key)
-      const last=frame(draw,1)
-      let error=0
-      for(let j=0;j<first.length;j++)error+=Math.abs(first[j]-last[j])
-      assert.ok(error<1500,key+" sky wrap "+error)
-      assert.ok(!Buffer.from(first).equals(Buffer.from(frame(draw,.271))),key)
+function difference(a,b){
+  let delta=0
+  for(let i=3;i<a.length;i+=4)delta+=Math.abs(a[i]-b[i])
+  return delta
+}
+
+test("the last displayed frame flows into the first in every scene and light",async()=>{
+  const ctx=createCanvas(640,160).getContext("2d")
+  ctx.scale(.5,.5)
+  for(const key of dates(2028))for(const phase of globalThis.LakeTrail.phases){
+    const paint=await skyLayer(key,phase)
+    const plan=globalThis.LakeTrail.course(months,"winter",phase)
+    const original=JSON.stringify(plan)
+    const count=frameCount(phase)
+    for(const [name,draw] of [["sky",t=>paint(ctx,t)],["water",t=>water(ctx,key,t,630,plan)]]){
+      const frame=i=>{
+        ctx.clearRect(0,0,1280,320)
+        draw(i/count)
+        return ctx.getImageData(0,0,640,160).data
+      }
+      const tag=[key,phase,name].join(" ")
+      const first=frame(0),last=frame(count-1)
+      const next=frame(1),before=frame(count-2)
+      const seam=difference(last,first)
+      const natural=Math.max(difference(before,last),difference(first,next))
+      assert.ok(seam>0&&seam<=natural*1.65+400,tag+" seam "+seam+" neighbors "+natural)
+      assert.ok(difference(first,frame(count-.0001))<seam*.05+100,tag+" reset")
+      assert.ok(first.some(x=>x>0),tag+" blank")
+      assert.ok(Buffer.from(first).equals(Buffer.from(frame(count))),tag+" repeat")
+      assert.ok(!Buffer.from(first).equals(Buffer.from(frame(Math.round(count*.271)))),tag+" static")
     }
-    const draw=t=>water(ctx,key,t,630,plan)
-    const first=frame(draw,0)
-    assert.ok(first.some(x=>x>0),key)
-    const last=frame(draw,1)
-    let error=0
-    for(let j=0;j<first.length;j++)error+=Math.abs(first[j]-last[j])
-    assert.ok(error<1500,key+" water wrap "+error)
     assert.equal(JSON.stringify(plan),original)
+  }
+})
+
+test("rockets ignite before their trail fades and leave no particle at respawn",()=>{
+  const ctx=createCanvas(256,256).getContext("2d")
+  const intensity=(u,willow)=>{
+    ctx.clearRect(0,0,256,256)
+    globalThis.LakeMotifs.flare(ctx,{x:128,y:96,r:82,u,color:"#ffb45c"},"night",willow)
+    const rgba=ctx.getImageData(0,0,256,256).data
+    let alpha=0
+    for(let i=3;i<rgba.length;i+=4)alpha+=rgba[i]
+    return alpha
+  }
+  for(const willow of [true,false]){
+    for(let tick=-8;tick<=8;tick++)assert.ok(intensity(tick/400,willow)>10000)
+    assert.equal(intensity(-.26,willow),0)
+    assert.equal(intensity(.74,willow),0)
+    assert.ok(intensity(.739,willow)<intensity(.6,willow)*.01)
   }
 })

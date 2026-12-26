@@ -2,7 +2,7 @@
 {
   const { PI, sin, cos }=Math
   const tau=2*PI
-  const width=1152, height=224, frames=240
+  const width=1152, height=224
   const themes={
     dawn:   ["#f9d4cc","#e1958c","#ffebcd","#6f4764",1],
     day:    ["#fff6d9","#d94d2f","#ffab44","#4d3047",1],
@@ -275,5 +275,5 @@
     ctx.restore()
     return {caught,charge,head}
   }
-  globalThis.LakeTrail={course,prepare,render,frames,width,height,themes,phases,seasons,ripple,glow,dot}
+  globalThis.LakeTrail={course,prepare,render,width,height,themes,phases,seasons,ripple,glow,dot}
 }

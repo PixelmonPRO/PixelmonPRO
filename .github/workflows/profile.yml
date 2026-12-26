@@ -108,7 +108,7 @@ jobs:
           mkdir -p _site/assets/sky _site/scripts/motion
           cp index.html album.css album.js lake.html lake.css lake.js _site/
           cp -r scripts/motion/water _site/scripts/motion/
-          cp assets/sky/*.{gif,png} _site/assets/sky/
+          cp assets/sky/*.{png,mp4} _site/assets/sky/
           cp -r archive _site/
           cp -r assets/contact _site/assets/
           cp assets/{intro.gif,flight.gif,flight-still.png,midnight.svg,sunrise.svg} _site/assets/

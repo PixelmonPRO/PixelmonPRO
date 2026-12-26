@@ -4,6 +4,8 @@
   const {months}=JSON.parse($("data").textContent)
   const lake=globalThis.LakeTrail
   const ctx=$("water").getContext("2d")
+  const sky=$("sky")
+  const {wrap,frameCount}=globalThis.ProfileLoop
   const visits=globalThis.LakeVisits
   const veil=$("veil").getContext("2d")
   const state={focus:"",metric:"all",playing:!matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -24,35 +26,61 @@
   function url(){
     const {season,phase,visit}=state.plan
     const name=composite.has(visit)?"visit-"+visit:season
-    return "assets/sky/"+name+"-"+phase+(state.playing?".gif":".png")
+    return "assets/sky/"+name+"-"+phase
   }
   const dayKey=(key,day)=>key+"-"+String(day).padStart(2,"0")
-  let handle=0, previous=0
+  let handle=0
+  const sceneTime=()=>wrap(state.position-.46)
 
-  function playback(){
-    const src=url()
-    if($("sky").getAttribute("src")!==src)$("sky").src=src
-    $("sky").alt="Flight · "+$("season").value+" · "+$("phase").value
-    $("play").textContent=state.playing?"Pause":"Play"
-    cancelAnimationFrame(handle)
-    previous=0
-    display()
-    if(state.playing&&state.texture)handle=requestAnimationFrame(tick)
-  }
-
-  function tick(now){
-    const delta=previous?Math.min(now-previous,100):0
-    const before=Math.floor(state.position*lake.frames)
-    state.position=(state.position+delta*Number($("speed").value)/(lake.frames*40))%1
-    previous=now
-    if(before!==Math.floor(state.position*lake.frames))display()
+  function tick(){
+    if(!state.playing||document.hidden||!state.texture)return
+    if(!sky.seeking&&sky.readyState>=2&&sky.duration>0){
+      const count=frameCount(state.plan.phase)
+      const frame=Math.min(count-1,Math.floor(sky.currentTime/sky.duration*count))
+      if(frame!==Math.floor(sceneTime()*count+1e-7)){
+        state.position=wrap(frame/count+.46)
+        display()
+      }
+    }
     handle=requestAnimationFrame(tick)
   }
+
+  function playback(){
+    cancelAnimationFrame(handle)
+    $("play").textContent=state.playing?"Pause":"Play"
+    display()
+    if(!state.texture)return
+    const base=url()
+    if(sky.getAttribute("src")!==base+".mp4"||sky.error){
+      sky.setAttribute("aria-label","Flight · "+state.plan.season+" · "+state.plan.phase)
+      sky.poster=base+".png"
+      sky.src=base+".mp4"
+      return
+    }
+    if(!sky.readyState)return
+    const target=sceneTime()*sky.duration
+    if(Math.abs(sky.currentTime-target)>.001)sky.currentTime=target
+    sky.playbackRate=Number($("speed").value)
+    if(!state.playing||document.hidden){
+      sky.pause()
+      return
+    }
+    sky.play().catch(error=>{
+      if(error.name!=="AbortError"&&sky.getAttribute("src")===base+".mp4"){
+        state.playing=false
+        $("play").textContent="Play"
+      }
+    })
+    handle=requestAnimationFrame(tick)
+  }
+
+  sky.onloadedmetadata=playback
+  $("speed").onchange=()=>{sky.playbackRate=Number($("speed").value)}
 
   function display(){
     if(!state.texture)return
     const {position,plan,texture,selected}=state
-    const t=(position+.54)%1
+    const t=sceneTime()
     const stats=lake.render(ctx,plan,texture,t)
     if(plan.visit&&!composite.has(plan.visit)){
       veil.clearRect(0,0,1280,320)
@@ -152,6 +180,7 @@
   async function load(){
     const token=++state.token
     cancelAnimationFrame(handle)
+    sky.pause()
     state.texture=null
     $("play").disabled=true
     $("error").hidden=true
@@ -215,11 +244,15 @@
     }
     if(selected)visit(selected)
   }
-  $("sky").onerror=()=>{
+  sky.onerror=()=>{
     if(composite.delete(state.plan.visit)){
       state.plan.visit=undefined
       syncVisit()
       playback()
+    }else{
+      cancelAnimationFrame(handle)
+      $("play").disabled=true
+      $("error").hidden=false
     }
   }
   $("phase").onchange=load
@@ -234,8 +267,10 @@
   }
   document.addEventListener("visibilitychange",()=>{
     watchDate()
-    if(document.hidden)cancelAnimationFrame(handle)
-    else playback()
+    if(document.hidden){
+      cancelAnimationFrame(handle)
+      sky.pause()
+    }else playback()
   })
   load()
   watchDate()

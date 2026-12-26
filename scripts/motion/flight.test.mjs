@@ -1,4 +1,5 @@
 import { test } from "node:test"
+import { readFileSync } from "node:fs"
 import { execFileSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 import assert from "node:assert/strict"
@@ -12,7 +13,7 @@ import { twinkle } from "./firmament.mjs"
 import { lakeside } from "./lakeside.mjs"
 import { foreground } from "./verge.mjs"
 import { animator, height, width } from "./render.mjs"
-import { frameCount, pose, rail, world } from "./route.mjs"
+import { fps, frameCount, pose, rail, world } from "./route.mjs"
 
 function inkCount(frame) {
   let count=0
@@ -96,13 +97,19 @@ test("the full scene returns to its opening pose and weather in every season",as
   }
 })
 
-test("encoded GIFs animate continuously from the last actual frame to the first",()=>{
-  const stride=320*80*3
-  for(const season of seasons)for(const phase of phases){
-    const scene=season+"-"+phase
-    const file=fileURLToPath(new URL("../../assets/sky/"+scene+".gif",import.meta.url))
+test("sky and lake GIFs use the same frame clock and repeat without a cut",()=>{
+  for(const season of seasons)for(const phase of phases)for(const layer of ["sky","lake"]){
+    const scene=layer+"/"+season+"-"+phase
+    const file=fileURLToPath(new URL("../../assets/"+scene+".gif",import.meta.url))
     const frames=frameCount(phase)
-    const rgb=execFileSync("ffmpeg",["-v","error","-i",file,"-vf","scale=320:80:flags=area",
+    const [w,h]=layer==="sky"?[320,80]:[288,56]
+    const stride=w*h*3
+    assert.ok(readFileSync(file).includes(Buffer.from("NETSCAPE2.0\x03\x01\0\0\0")),scene+" infinite loop")
+    const timing=JSON.parse(execFileSync("ffprobe",["-v","error","-show_entries","frame=duration_time",
+      "-of","json",file],{timeout:20000}))
+    assert.equal(timing.frames.length,frames,scene)
+    assert.ok(timing.frames.every(f=>Number(f.duration_time)===1/fps),scene+" frame delay")
+    const rgb=execFileSync("ffmpeg",["-v","error","-ignore_loop","1","-i",file,"-vf","scale="+w+":"+h+":flags=area",
       "-pix_fmt","rgb24","-f","rawvideo","-"],{maxBuffer:stride*(frames+1),timeout:20000})
     assert.equal(rgb.length,frames*stride,scene)
     const difference=(a,b)=>{

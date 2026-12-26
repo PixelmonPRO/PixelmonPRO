@@ -8,7 +8,7 @@ import { pipeline } from "node:stream/promises"
 import { once } from "node:events"
 import { drawBird } from "./flight.mjs"
 import { behind, finish } from "./effects.mjs"
-import { frameCount, pose } from "./route.mjs"
+import { frameCount, fps, pose } from "./route.mjs"
 import {canopy,overhang} from "./seasons.mjs"
 import { foreground } from "./verge.mjs"
 import { lakeside } from "./lakeside.mjs"
@@ -61,7 +61,7 @@ function* pixels(draw, frames, stride) {
   }
 }
 
-export async function encode(draw, frames, target, palette, fps=25) {
+export async function encode(draw, frames, target, palette) {
   const sample=draw(0)
   const raw=["-f","rawvideo","-pixel_format","rgba","-video_size",sample.width+"x"+sample.height,"-framerate",String(fps),"-i","pipe:0"]
   execFileSync("ffmpeg",[...common,...raw,"-vf","palettegen=stats_mode=full","-frames:v","1","-threads","1",palette],
@@ -72,6 +72,12 @@ export async function encode(draw, frames, target, palette, fps=25) {
   const [[code]] = await Promise.all([once(ff,"close"),pipeline(pixels(draw,frames,1),ff.stdin)])
   if (code !== 0) throw new Error("GIF encoder failed for "+target)
   execFileSync("ffmpeg",[...common,"-i",target,"-frames:v","1","-threads","1",target.replace(/\.gif$/, ".png")],{timeout:30000})
+}
+
+export function interactiveSky(gif) {
+  const target=gif.replace(/\.gif$/, ".mp4")
+  execFileSync("ffmpeg",[...common,"-ignore_loop","1","-i",gif,"-an","-c:v","libx264",
+    "-pix_fmt","yuv420p","-crf","19","-g","75","-threads","2","-movflags","+faststart",target],{timeout:60000})
 }
 
 async function main(options) {
@@ -86,6 +92,7 @@ async function main(options) {
       const [season, phase] = name.split("-")
       const target=join(out,name+".gif")
       await encode(await animator(season,phase),frameCount(phase),target,join(tmp,"colors.png"))
+      interactiveSky(target)
       console.log(name,statSync(target).size)
     }
   } finally {
