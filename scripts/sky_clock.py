@@ -38,10 +38,25 @@ def banner(root: Path, readme: str, at: datetime) -> str:
     return result
 
 
+def pair(root: Path, readme: str, at: datetime) -> str:
+    result = banner(root, readme, at)
+    season, phase = scene(at)
+    prefix = f"assets/lake/{season}-{phase}"
+    for suffix, magic in ((".gif", b"GIF89a"), (".png", b"\x89PNG")):
+        with (root / (prefix + suffix)).open("rb") as handle:
+            if handle.read(len(magic)) != magic:
+                raise ValueError("Invalid lake asset")
+        pattern = r"\./assets/lake/[a-z]+-[a-z]+" + re.escape(suffix)
+        result, number = re.subn(pattern, "./" + prefix + suffix, result)
+        if number != 1:
+            raise ValueError("Expected one matching lake image")
+    return result
+
+
 def refresh(root: Path, at: datetime) -> None:
     path = root / "README.md"
     before = path.read_text(encoding="utf-8")
-    after = banner(root, before, at)
+    after = pair(root, before, at)
     if before != after:
         path.write_text(after, encoding="utf-8", newline="\n")
 

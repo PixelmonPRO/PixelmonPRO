@@ -18,7 +18,7 @@ def response(today, events):
     for offset in range((today - start).days + 1):
         d = start + timedelta(days=offset)
         days.append({"date": d.isoformat(), "contributionCount": events.get(d, 0)})
-    return {"data": {"user": {"contributionsCollection": {"contributionCalendar": {
+    return {"data": {"user": {"contributionsCollection": {"commitContributionsByRepository": [], "contributionCalendar": {
         "totalContributions": sum(events.values()),
         "weeks": [{"contributionDays": days[i:i+7]} for i in range(0, len(days), 7)],
     }}}}}

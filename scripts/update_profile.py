@@ -10,8 +10,9 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 import album
+import lake_data
 from signal_art import signal
-from sky_clock import banner
+from sky_clock import pair
 
 ROOT = Path(__file__).resolve().parents[1]
 ACCOUNT = "PixelmonPRO"
@@ -83,7 +84,7 @@ def monthly_table(rows):
     return "\n".join(lines)
 
 
-def calendar_markup(rows):
+def calendar_markup(rows, public: int = 0, pages: bool = False):
     links = [month_link(month, count, active) for month, count, active in rows]
     first, last = rows[0][0], rows[-1][0]
     start = f"{first:%b}" if first.year == last.year else f"{first:%b %Y}"
@@ -91,8 +92,17 @@ def calendar_markup(rows):
     active = sum(n for _, _, n in rows)
     stats = (f"{total:,} contribution{'s' if total != 1 else ''} · "
              f"{active} active day{'s' if active != 1 else ''}")
-    return ('<p align="center">\n  ' + "".join(links) + "<br>\n"
-            f'  <sub>{start} – {last:%b %Y} · <a href="./ACTIVITY.md">Side B · {stats}</a></sub>\n</p>')
+    lake = lake_data.PAGES if pages else "./LAKE.md"
+    commits = f"{public:,} public commit{'s' if public != 1 else ''}"
+    return ('<p align="center">\n  ' + "".join(links) + '<br>\n'
+            f'  <a href="{lake}" title="Lake Trail · {commits}">\n'
+            '    <picture>\n'
+            '      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lake/winter-day.png">\n'
+            f'      <img src="./assets/lake/winter-day.gif" width="100%" alt="Koi collecting lights from the calendar · {commits}">\n'
+            '    </picture>\n'
+            '  </a><br>\n'
+            f'  <sub>{start} – {last:%b %Y} · <a href="./ACTIVITY.md">{stats}</a>'
+            f' · <a href="{lake}">{commits}</a></sub>\n</p>')
 
 
 WAVES = ((112, 210), (274, 248), (448, 194), (622, 238), (757, 133))
@@ -159,7 +169,10 @@ def render(root, today, payload, *, pages: bool = False, instant: datetime | Non
     issues = album.collect(root, period, days)
     files, cover = album.build(root, issues, month_url, ball, pages=pages)
     at = instant or datetime(today.year, today.month, today.day, 9, tzinfo=timezone.utc)
-    files[readme] = banner(root, section(readme, "calendar", calendar_markup(rows)), at)
+    commits = lake_data.public_commits(payload["data"]["user"]["contributionsCollection"], days)
+    files.update(lake_data.outputs(root, period, days, commits, pages))
+    markup = calendar_markup(rows, sum(commits.values()), pages)
+    files[readme] = pair(root, section(readme, "calendar", markup), at)
     for theme in ("dark", "light"):
         illustration = signal(period[-1], days, dark=theme == "dark")
         ElementTree.fromstring(illustration)
@@ -188,4 +201,9 @@ def render(root, today, payload, *, pages: bool = False, instant: datetime | Non
 if __name__ == "__main__":
     instant = datetime.now(timezone.utc)
     now = instant.date()
-    render(ROOT, now, fetch(months(now)[0], now), pages=os.getenv("SIDE_B_PAGES") == "true", instant=instant)
+    first = months(now)[0]
+    result = fetch(first, now)
+    groups = lake_data.complete_groups(result, first, now, fetch)
+    result["data"]["user"]["contributionsCollection"]["commitContributionsByRepository"] = groups
+    render(ROOT, now, result, pages=os.getenv("SIDE_B_PAGES") == "true", instant=instant)
+    subprocess.run(["node", ROOT / "scripts/motion/lake.mjs"], check=True, timeout=300)

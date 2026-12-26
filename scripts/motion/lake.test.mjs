@@ -1,0 +1,52 @@
+import {test} from "node:test"
+import assert from "node:assert/strict"
+import {animate} from "./lake.mjs"
+import "./water/trail.js"
+import "./water/koi.js"
+
+const {course,frames,width,phases,seasons}=globalThis.LakeTrail
+const year=Array.from({length:12},(_,i)=>({key:"2024-"+String(i+1).padStart(2,"0"),
+  size:new Date(Date.UTC(2024,i+1,0)).getUTCDate(),points:[]}))
+const sample=year.map((m,i)=>({...m,points:i===1?[[1,2,1],[14,1,0],[29,7,3]]:[]}))
+
+test("the koi reaches every light in order, including a rare day in February",()=>{
+  for(const season of seasons)for(const phase of phases){
+    const route=course(sample,season,phase)
+    assert.equal(route.days.length,3)
+    for(const marker of route.days){
+      const path=marker.visit*route.speed-63
+      assert.ok(Math.abs((route.dir===1?path:width-path)-marker.x)<.001)
+      assert.equal(route.y(marker.x),marker.y)
+    }
+    const order=[...route.days].sort((a,b)=>a.visit-b.visit).map(d=>d.points[0][0])
+    assert.deepEqual(order,["day","dawn"].includes(phase)?[1,14,29]:[29,14,1])
+  }
+})
+
+test("grouping preserves a leap year of contributions, zoom restores all individual dates",()=>{
+  const dense=year.map(m=>({...m,points:Array.from({length:m.size},(_,i)=>[i+1,i+1,1])}))
+  const route=course(dense,"winter","night")
+  assert.equal(route.days.reduce((s,p)=>s+p.commits,0),366)
+  assert.ok(route.days.length<=60)
+  assert.equal(route.days.reduce((s,p)=>s+p.total,0),dense.reduce((n,m)=>n+m.size*(m.size+1)/2,0))
+  assert.equal(course(dense,"spring","day","all","2024-02").days.length,29)
+  assert.equal(course(sample,"summer","night","commits").days.length,2)
+  assert.deepEqual(course(year,"summer","sunset").days,[])
+})
+
+test("each phase returns to its first frame, including the empty route",async()=>{
+  for(const phase of phases){
+    const draw=await animate(phase==="dawn"?year:sample,"winter",phase)
+    const first=draw(0).toBuffer("image/png")
+    assert.ok(!draw(frames/3).toBuffer("image/png").equals(first))
+    assert.ok(draw(frames).toBuffer("image/png").equals(first))
+  }
+})
+
+
+test("new routes move the lights but preserve their month, counts and encounter order",()=>{
+  const original=course(sample,"summer","night")
+  const shuffled=course(sample,"summer","night","all","",1)
+  assert.deepEqual(original.days.map(({key,value,x,visit})=>[key,value,x,visit]),shuffled.days.map(({key,value,x,visit})=>[key,value,x,visit]))
+  assert.notDeepEqual(original.days.map(d=>d.y),shuffled.days.map(d=>d.y))
+})

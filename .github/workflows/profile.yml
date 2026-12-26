@@ -14,6 +14,8 @@ on:
       - "editions.json"
       - "album.css"
       - "album.js"
+      - "lake.css"
+      - "lake.js"
       - "ACTIVITY.md"
       - "README.md"
 
@@ -53,15 +55,23 @@ jobs:
       contents: write
     if: github.repository == 'PixelmonPRO/PixelmonPRO' && github.ref == 'refs/heads/main' && github.event.schedule != '17 2,14,18 * * *'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: main
+      - name: Prepare the lake renderer
+        run: |
+          npm ci --prefix scripts/motion --ignore-scripts --no-audit --no-fund
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
       - name: Test the renderer
         run: |
           go test scripts/flight.go scripts/flight_test.go
           python3 -B -m unittest discover -s scripts
+          node --test scripts/motion/lake.test.mjs
       - name: Read contributions from GitHub
         env:
           SIDE_B_PAGES: ${{ vars.SIDE_B_PAGES }}
@@ -69,7 +79,7 @@ jobs:
         run: python3 -B scripts/update_profile.py
       - name: Save changed files only
         run: |
-          git add -- README.md ACTIVITY.md archive/ index.html assets/midnight.svg assets/sunrise.svg assets/flight.gif assets/flight-still.png assets/sky/orbit-dark.svg assets/sky/orbit-light.svg
+          git add -- README.md ACTIVITY.md LAKE.md archive/ index.html lake.html assets/lake/ assets/midnight.svg assets/sunrise.svg assets/flight.gif assets/flight-still.png assets/sky/orbit-dark.svg assets/sky/orbit-light.svg
           if git diff --cached --quiet; then
             exit 0
           fi
@@ -82,8 +92,10 @@ jobs:
       - name: Package the interactive collection
         if: vars.SIDE_B_PAGES == 'true'
         run: |
-          mkdir -p _site/assets
-          cp index.html album.css album.js _site/
+          mkdir -p _site/assets/sky _site/scripts/motion
+          cp index.html album.css album.js lake.html lake.css lake.js _site/
+          cp -r scripts/motion/water _site/scripts/motion/
+          cp assets/sky/*.{gif,png} _site/assets/sky/
           cp -r archive _site/
           cp assets/{intro.gif,flight.gif,flight-still.png,midnight.svg,sunrise.svg} _site/assets/
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b

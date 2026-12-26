@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Lake Trail · PixelmonPRO</title>
+  <link rel="stylesheet" href="album.css">
+  <link rel="stylesheet" href="lake.css">
+  <script defer src="scripts/motion/water/trail.js"></script>
+  <script defer src="scripts/motion/water/koi.js"></script>
+  <script defer src="lake.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://github.com/PixelmonPRO">
+    <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+      <circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 22A14 14 0 0 1 22 8M36 22A14 14 0 0 1 22 36" stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M22 10Q23 21 33 22Q23 23 11 22Q21 21 22 10" fill="currentColor"/>
+    </svg>
+    PixelmonPRO
+  </a>
+  <nav aria-label="Explore">
+    <a href="index.html">Side B</a>
+    <a href="#log">Dates</a>
+    <a href="https://github.com/PixelmonPRO">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <div class="lake-title">
+    <div><h1>Lake Trail</h1><p id="period"></p></div>
+    <div class="controls">
+      <button id="shuffle">New route</button>
+      <label>Season<select id="season"><option value="winter">Winter</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option></select></label>
+      <label>Light<select id="phase"><option value="dawn">Dawn</option><option value="day">Day</option><option value="sunset">Sunset</option><option value="night">Night</option></select></label>
+    </div>
+  </div>
+  <div class="landscape">
+    <img id="sky" width="1280" height="320" alt="Articuno flying above the lake">
+    <div class="buoys" aria-label="Focus on one month" id="months"></div>
+    <canvas id="water" width="1152" height="224" aria-label="A koi follows dated lights. Select a date in the list below to visit it."></canvas>
+  </div>
+  <noscript>Enable JavaScript to play the scene or open the <a href="https://github.com/PixelmonPRO/PixelmonPRO/blob/main/LAKE.md">calendar table</a>.</noscript>
+  <p id="error" role="alert" hidden>Could not open this scene. <button id="retry">Try again</button></p>
+  <div class="controls player-row">
+    <button id="play" class="primary" disabled>Play</button>
+    <input id="time" aria-label="Position on the route" type="range" min="0" max="1000" value="0">
+    <output id="status"></output>
+    <select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select>
+  </div>
+  <div id="log">
+    <div class="row"><h2 id="scope">Twelve months</h2><button id="reset" hidden>Show all months</button></div>
+    <div class="controls mode-row">
+      <div role="group" aria-label="Activity filter">
+        <button id="all" aria-pressed="true">All activity</button>
+        <button id="commits" aria-pressed="false">Public commits</button>
+      </div>
+      <strong id="totals" aria-live="polite"></strong>
+    </div>
+    <p class="instructions" id="instructions">Pick a Poké Ball to focus on a month. Choose a light or a date to stop the koi there.</p>
+    <div id="selection" aria-live="polite"></div>
+    <div class="entries" id="entries"></div>
+    <details>
+      <summary>How the trail works</summary>
+      <p>Each light marks an active day. Gold rings indicate commits in public repositories. Bigger lights carry more activity. A pickup extends the trail and the first public commit turns it gold.</p>
+      <p>The koi collects blossoms at dawn, crystals by day, lanterns at sunset and stars at night. At sunset it changes direction. Select New route to change the path while keeping every date and count.</p>
+      <p>On the twelve-month view, months with over five active days use seven-day groups starting on the first. Select any month to see its individual days. The list always keeps every date.</p>
+      <p>Only dates and counts are stored. The GitHub calendar includes activity beyond commits. Public commits are the subset GitHub credits to public repositories.</p>
+    </details>
+  </div>
+</main>
+<footer><span>Lake Trail · PixelmonPRO</span><a href="index.html">Explore Side B →</a></footer>
+<script type="application/json" id="data">{"months":[{"key":"2026-01","size":31,"points":[[20,21,17],[21,1,1]]},{"key":"2026-02","size":28,"points":[[17,5,0],[18,2,0],[21,1,0],[24,4,3],[28,3,0]]},{"key":"2026-03","size":31,"points":[[4,1,0],[20,1,0],[30,1,0]]},{"key":"2026-04","size":30,"points":[[16,42,0],[17,115,0],[18,44,0],[23,10,0],[24,1,0]]},{"key":"2026-05","size":31,"points":[]},{"key":"2026-06","size":30,"points":[]},{"key":"2026-07","size":31,"points":[]},{"key":"2026-08","size":31,"points":[[25,1,0],[26,2,0],[27,1,0]]},{"key":"2026-09","size":30,"points":[[10,1,0]]},{"key":"2026-10","size":31,"points":[]},{"key":"2026-11","size":30,"points":[]},{"key":"2026-12","size":31,"points":[[21,1,0]]}]}</script>
+</body></html>

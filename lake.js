@@ -1,0 +1,186 @@
+"use strict"
+{
+  const $=id=>document.getElementById(id)
+  const {months}=JSON.parse($("data").textContent)
+  const lake=globalThis.LakeTrail
+  const ctx=$("water").getContext("2d")
+  const state={focus:"",metric:"all",playing:!matchMedia("(prefers-reduced-motion: reduce)").matches,
+               position:.46,variation:0,selected:null,plan:null,texture:null,token:0}
+  const clock=new Date(Date.now()+3*3600000)
+  const hour=clock.getUTCHours()
+  $("season").value=lake.seasons[Math.floor(((clock.getUTCMonth()+1)%12)/3)]
+  $("phase").value=hour<5||hour>=21?"night":hour<9?"dawn":hour<17?"day":"sunset"
+  const locale=new Intl.DateTimeFormat("en",{month:"short",timeZone:"UTC"})
+  const monthName=key=>locale.format(new Date(key+"-01T00:00:00Z"))
+  const dateLabel=key=>monthName(key)+" "+key.slice(0,4)
+  const count=(n,name)=>n.toLocaleString("en")+" "+name+(n===1?"":"s")
+  const url=()=>"assets/sky/"+$("season").value+"-"+$("phase").value+(state.playing?".gif":".png")
+  const dayKey=(key,day)=>key+"-"+String(day).padStart(2,"0")
+  let handle=0, previous=0
+
+  function playback(){
+    const src=url()
+    if($("sky").getAttribute("src")!==src)$("sky").src=src
+    $("sky").alt="Flight · "+$("season").value+" · "+$("phase").value
+    $("play").textContent=state.playing?"Pause":"Play"
+    cancelAnimationFrame(handle)
+    previous=0
+    display()
+    if(state.playing&&state.texture)handle=requestAnimationFrame(tick)
+  }
+
+  function tick(now){
+    const delta=previous?Math.min(now-previous,100):0
+    const before=Math.floor(state.position*lake.frames)
+    state.position=(state.position+delta*Number($("speed").value)/(lake.frames*40))%1
+    previous=now
+    if(before!==Math.floor(state.position*lake.frames))display()
+    handle=requestAnimationFrame(tick)
+  }
+
+  function display(){
+    if(!state.texture)return
+    const {position,plan,texture,selected}=state
+    const stats=lake.render(ctx,plan,texture,(position+.54)%1)
+    if(selected)lake.ripple(ctx,selected.x,selected.y,selected.radius+12,1,"#ffedc9")
+    $("time").value=Math.round(position*1000)
+    $("status").textContent=stats.caught+" / "+state.numDays+" days"
+  }
+
+  function clearSelection(){
+    state.selected=null
+    $("selection").replaceChildren()
+    for(const button of $("entries").children)button.setAttribute("aria-pressed","false")
+  }
+
+  function visit(point,row){
+    if(point.points.length>1){
+      state.focus=point.key
+      refresh()
+      if(!row)return
+      point=state.plan.days.find(d=>d.points[0][0]===row[0])
+    }
+    const [day,all,publicCount]=point.points[0]
+    const key=dayKey(point.key,day)
+    clearSelection()
+    state.playing=false
+    state.position=point.visit+.001
+    state.selected=point
+    const info=document.createElement("span")
+    info.textContent=key+" · "+count(all,"contribution")+" · "+count(publicCount,"public commit")
+    const link=document.createElement("a")
+    link.href="https://github.com/PixelmonPRO?tab=overview&from="+key+"&to="+key
+    link.textContent="View day on GitHub ↗"
+    $("selection").replaceChildren(info,link)
+    $("entries").querySelector('[data-day="'+key+'"]').setAttribute("aria-pressed","true")
+    playback()
+  }
+
+  function refresh(){
+    state.plan=lake.course(months,$("season").value,$("phase").value,state.metric,state.focus,state.variation)
+    const {days}=state.plan
+    clearSelection()
+    $("entries").replaceChildren()
+    const commits=state.metric==="commits"
+    for(const point of days)for(const row of point.points){
+      const [day,all,n]=row
+      const b=document.createElement("button")
+      const units=document.createElement("b")
+      units.textContent=(n?"✦ ":"")+(commits?n:all).toLocaleString("en")
+      b.dataset.day=dayKey(point.key,day)
+      b.classList.toggle("gold",n>0)
+      b.setAttribute("aria-pressed","false")
+      b.setAttribute("aria-label",b.dataset.day+", "+count(all,"contribution")+", "+count(n,"public commit"))
+      b.append(monthName(point.key)+" "+day,units)
+      b.onclick=()=>visit(point,row)
+      $("entries").append(b)
+    }
+    const n=days.reduce((sum,d)=>sum+d.value,0)
+    state.numDays=days.reduce((sum,d)=>sum+d.points.length,0)
+    $("scope").textContent=state.focus?dateLabel(state.focus):"Twelve months"
+    $("reset").hidden=!state.focus
+    $("totals").textContent=count(n,commits?"public commit":"contribution")+" · "+count(state.numDays,"active day")
+    $("instructions").textContent=n?"Choose a light or date to stop the koi there. Gold marks days with public commits.":
+      (commits?"No public commits here. Show all activity or choose a different month.":"No active days here. The koi has open water.")
+    for(const b of $("months").children)b.setAttribute("aria-pressed",String(b.dataset.month===state.focus))
+    for(const mode of ["all","commits"])$(mode).setAttribute("aria-pressed",String(mode===state.metric))
+    display()
+  }
+
+  async function load(){
+    const token=++state.token
+    cancelAnimationFrame(handle)
+    state.texture=null
+    $("play").disabled=true
+    $("error").hidden=true
+    const phase=$("phase").value
+    const water=new Image()
+    water.src="scripts/motion/water/"+phase+".webp"
+    refresh()
+    try{
+      await water.decode()
+      if(token!==state.token)return
+      const plate=document.createElement("canvas")
+      plate.width=lake.width
+      plate.height=lake.height
+      plate.getContext("2d").drawImage(water,0,0,lake.width,lake.height)
+      state.texture=plate
+      $("play").disabled=false
+      playback()
+    }catch(error){
+      if(token===state.token)$("error").hidden=false
+      console.error(error)
+    }
+  }
+
+  $("period").textContent=dateLabel(months[0].key)+" – "+dateLabel(months.at(-1).key)
+  for(const month of months){
+    const b=document.createElement("button")
+    const img=document.createElement("img")
+    img.src="archive/"+month.key.replace("-","/")+"-ball.svg"
+    img.alt=""
+    b.dataset.month=month.key
+    b.setAttribute("aria-label",dateLabel(month.key))
+    b.append(img,monthName(month.key))
+    b.onclick=()=>{
+      state.focus=state.focus===month.key?"":month.key
+      refresh()
+    }
+    $("months").append(b)
+  }
+  for(const mode of ["all","commits"])$(mode).onclick=()=>{
+    state.metric=mode
+    refresh()
+  }
+  $("shuffle").onclick=()=>{
+    state.variation++
+    refresh()
+  }
+  $("reset").onclick=()=>{state.focus="";refresh()}
+  $("play").onclick=()=>{clearSelection();state.playing=!state.playing;playback()}
+  $("time").oninput=()=>{
+    clearSelection()
+    state.position=Math.min(.9999,Number($("time").value)/1000)
+    state.playing=false
+    playback()
+  }
+  $("water").onclick=event=>{
+    if(!state.texture)return
+    const box=$("water").getBoundingClientRect()
+    const sx=box.width/lake.width, sy=box.height/lake.height
+    let selected=null, gap=Math.max(22,26*sx)
+    for(const point of state.plan.days){
+      const distance=Math.hypot(event.clientX-box.left-point.x*sx,event.clientY-box.top-point.y*sy)
+      if(distance<gap){selected=point;gap=distance}
+    }
+    if(selected)visit(selected)
+  }
+  $("phase").onchange=load
+  $("season").onchange=load
+  $("retry").onclick=load
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)cancelAnimationFrame(handle)
+    else playback()
+  })
+  load()
+}

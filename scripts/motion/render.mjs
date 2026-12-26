@@ -17,7 +17,6 @@ import { seasons, phases, feathers, backdrop, poles, sceneryName, air } from "./
 export const width = 1280, height = 320
 const here = fileURLToPath(new URL(".",import.meta.url))
 const common = ["-nostdin","-hide_banner","-loglevel","error","-y"]
-const raw = ["-f","rawvideo","-pixel_format","rgba","-video_size","1280x320","-framerate","25","-i","pipe:0"]
 
 export async function animator(season, phase) {
   if (!seasons.includes(season) || !phases.includes(phase)) throw new RangeError("Unknown season or light")
@@ -50,12 +49,15 @@ export async function animator(season, phase) {
 
 function* pixels(draw, frames, stride) {
   for (let i=0; i<frames; i+=stride) {
-    const frame = draw(i).getContext("2d").getImageData(0,0,width,height)
+    const canvas=draw(i)
+    const frame=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height)
     yield Buffer.from(frame.data.buffer)
   }
 }
 
-async function encode(draw, frames, target, palette) {
+export async function encode(draw, frames, target, palette, fps=25) {
+  const sample=draw(0)
+  const raw=["-f","rawvideo","-pixel_format","rgba","-video_size",sample.width+"x"+sample.height,"-framerate",String(fps),"-i","pipe:0"]
   execFileSync("ffmpeg",[...common,...raw,"-vf","palettegen=stats_mode=full","-frames:v","1","-threads","1",palette],
                {input:Buffer.concat([...pixels(draw,frames,Math.floor(frames/12))]),timeout:30000})
   const ff = spawn("ffmpeg",[...common,...raw,"-i",palette,"-lavfi",

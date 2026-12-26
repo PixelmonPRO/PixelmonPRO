@@ -1,6 +1,6 @@
 # Side B
 
-[Back to the profile](./README.md) · [All sixteen skies](./FLIGHT.md)
+[Back to the profile](./README.md) · [Lake Trail](./LAKE.md) · [All sixteen skies](./FLIGHT.md)
 
 <!-- sleeve:start -->
 
@@ -81,9 +81,10 @@ The static illustration follows your GitHub theme. Read from the tip of the tail
 
 [Editing the collection, publishing the interactive edition and opening a seasonal poll](./scripts/EDITIONS.md)
 
-The renderer needs Python 3.10+, Go 1.22+ and an authenticated GitHub CLI. It requests dates and contribution counts from the [GraphQL calendar](./scripts/calendar.graphql). No separate service or personal access token is required for the workflow.
+The renderer needs Python 3.10+, Go 1.22+, Node.js 22, FFmpeg and an authenticated GitHub CLI. It requests dates and contribution counts from the [GraphQL calendar](./scripts/calendar.graphql). No separate service or personal access token is required for the workflow.
 
 ```sh
+npm ci --prefix scripts/motion --ignore-scripts
 go test scripts/flight.go scripts/flight_test.go
 python3 -B -m unittest discover -s scripts
 python3 -B scripts/update_profile.py
