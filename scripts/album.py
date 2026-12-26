@@ -71,7 +71,7 @@ def notes(first: date, entries: dict[str, dict[str, str]]) -> str:
         raise ValueError("A translation needs a term, translation and reason")
     if translation <= info.keys():
         lines.append(f'<p><strong>{escape(info["term"])} → '
-                     f'<span lang="ru">{escape(info["translation"])}</span></strong><br>'
+                     f'{escape(info["translation"])}</strong><br>'
                      f'{escape(info["reason"])}</p>')
     if {"track", "url"} & info.keys():
         if not {"track", "url"} <= info.keys():

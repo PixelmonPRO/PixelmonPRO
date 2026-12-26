@@ -8,7 +8,7 @@
 
 **December 2026 · 1 contribution · 1 active day**
 
-<p><strong>Save point → <span lang="ru">Точка сохранения</span></strong><br>A location calls for a noun. On a button, the same idea becomes a verb — «Сохранить».</p>
+<p>A save point marks a place in a game. On a button, a single word will do — “Save”.</p>
 
 [All sleeves](./archive/README.md) · [Constellation](./archive/2026/12-sky.svg) · [Arkberg](./archive/2026/12-ridge.svg)
 
