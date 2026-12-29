@@ -1,13 +1,13 @@
 {
-  "input": "2eaebcbd9c56110e5670bd41ddb1beed778f108327522033ac41ea0b76f7ac8d",
+  "input": "2cc1b7ee6925c63debdac018c01670280372ea0e50209a33a3406450d06bc227",
   "files": {
-    "winter-dawn.gif": "cb2acfba706e117b042d1e6bfa79d95f42ea2d40a85a95f418a565daf8818c02",
-    "winter-dawn.png": "829d80654dd1887676ec770ba829e54108825ea496949d935350d428a92f0c81",
-    "winter-day.gif": "d432b39add83548a1046e4675f6b599bf51dfde0709b208538838e28d8848181",
-    "winter-day.png": "79e6689e2cc93a23712f0eb6c6630a376584e63345ac4ca911310c7fff788bcb",
-    "winter-sunset.gif": "d11b2f2ddf699825cc1c6b0fbef736cb54d48edad54dbc1560145159b4c5504c",
-    "winter-sunset.png": "61c96f47a53e7db0b22fd8f2376a8bfb8fb1600c63eb46fd0e527686f16ea9ae",
-    "winter-night.gif": "0292e15bd889566853e7f3c01db9c0be65eeb55ddd37f2ba741b04a134b1dce0",
-    "winter-night.png": "2bfcacf1928c6ba7eb09e340fa35694dbb4aa967546120b35ccb0053715ef47a"
+    "winter-dawn.gif": "fe51ff10eb0e5cdeb66b85c85abc0ce1c2ccd1acd73b872608aee396a4d59c6e",
+    "winter-dawn.png": "9e2f7dc9e7f75cc3f09696110595d55a39fa60696507e4cb716ec17f10913b4c",
+    "winter-day.gif": "650b84f49b1ae2a333bc39059d10bee6e2734576f89694243505a7823a22a457",
+    "winter-day.png": "bf6e8f019a634a8729a635fd10777582ae29c1dda04d19b8303c300c13951c8f",
+    "winter-sunset.gif": "b2a5a62cff8c134085376ab7d4c3dc9fdde131e6aac1fbb5b9ae771739c6c2a3",
+    "winter-sunset.png": "3650f9068f790443457f056eb9629352360afe2b5f112074ed0fbd58b4d08478",
+    "winter-night.gif": "76c2aa131ad52e8ab09ee7a9511d6fb4665c33fa19f58c90593d7f05e037c339",
+    "winter-night.png": "1418d9e182df296143fe6b21758fd65dfdfe8bc5868b9f40ee663c03648a2ba2"
   }
 }

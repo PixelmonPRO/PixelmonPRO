@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
-<title id="title">Constellation · December 2026 · 31 contributions · 4 active days</title>
-<desc id="desc">Day (contributions) — 21 (1), 25 (2), 26 (24), 27 (4)</desc>
+<title id="title">Constellation · December 2026 · 48 contributions · 5 active days</title>
+<desc id="desc">Day (contributions) — 21 (1), 25 (2), 26 (24), 27 (4), 29 (17)</desc>
 <defs>
 <linearGradient id="haze" x2=".15" y2="1">
 <stop stop-color="#0f1d3b"/>
@@ -23,10 +23,12 @@
 <path d="M556.67 125.16V340" stroke="#bcdee8" stroke-dasharray="2 6" opacity=".48"/>
 <path stroke="#cefbff" stroke-width="2" d="M556.67 108.16L577.33 143.78"/>
 <path d="M577.33 160.78V340" stroke="#bcdee8" stroke-dasharray="2 6" opacity=".48"/>
+<path d="M618.67 167.72V340" stroke="#bcdee8" stroke-dasharray="2 6" opacity=".48"/>
 <g transform="translate(453.33 195.02) scale(0.85)"><circle r="12" fill="#fef2c1" opacity=".15"/><path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#fff2cb"/><circle r="2.5" fill="white"/></g>
 <g transform="translate(536.00 183.33) scale(0.88)"><circle r="12" fill="#fef2c1" opacity=".15"/><path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#fff2cb"/><circle r="2.5" fill="white"/></g>
 <g transform="translate(556.67 108.16) scale(1.11)"><circle r="12" fill="#fef2c1" opacity=".15"/><path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#fff2cb"/><circle r="2.5" fill="white"/></g>
 <g transform="translate(577.33 143.78) scale(0.92)"><circle r="12" fill="#fef2c1" opacity=".15"/><path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#fff2cb"/><circle r="2.5" fill="white"/></g>
+<g transform="translate(618.67 150.72) scale(1.06)"><circle r="12" fill="#fef2c1" opacity=".15"/><path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#fff2cb"/><circle r="2.5" fill="white"/></g>
 <path d="M0 337H700V420H0Z" fill="#0c1e36"/>
 <path d="M15 337H685" stroke="#afefed" stroke-width="1.4" opacity=".76"/>
 <path d="M40.00 356v7" stroke="#748da3" stroke-width="2"/>
@@ -61,7 +63,7 @@
 <path d="M556.67 356v14" stroke="#91fff2" stroke-width="4"/>
 <path d="M577.33 356v14" stroke="#91fff2" stroke-width="4"/>
 <path d="M598.00 356v7" stroke="#748da3" stroke-width="2"/>
-<path d="M618.67 356v7" stroke="#748da3" stroke-width="2"/>
+<path d="M618.67 356v14" stroke="#91fff2" stroke-width="4"/>
 <path d="M639.33 356v7" stroke="#748da3" stroke-width="2"/>
 <path d="M660.00 356v7" stroke="#748da3" stroke-width="2"/>
 <text x="660.00" y="400" text-anchor="middle" fill="#e4effc" font-size="21">31</text>

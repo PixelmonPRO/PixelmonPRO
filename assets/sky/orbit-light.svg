@@ -1,47 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 92" role="img" aria-labelledby="title">
-<title id="title">Active days · 23. Stars · 23. Record · December 2026</title>
+<title id="title">Active days · 24. Stars · 24. Record · December 2026</title>
 <defs><radialGradient id="sun"><stop stop-color="#f1983e" stop-opacity=".9"/><stop offset=".44" stop-color="#f1983e" stop-opacity=".32"/><stop offset="1" stop-color="#f1983e" stop-opacity="0"/></radialGradient><radialGradient id="mint"><stop stop-color="#0dab9c" stop-opacity=".9"/><stop offset=".44" stop-color="#0dab9c" stop-opacity=".32"/><stop offset="1" stop-color="#0dab9c" stop-opacity="0"/></radialGradient><radialGradient id="ice"><stop stop-color="#8071db" stop-opacity=".9"/><stop offset=".44" stop-color="#8071db" stop-opacity=".32"/><stop offset="1" stop-color="#8071db" stop-opacity="0"/></radialGradient></defs>
-<path d="M398.5 51.1L365.4 25.0" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M365.4 25.0L332.3 50.3" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M332.3 50.3L299.2 47.1" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M299.2 47.1L266.1 38.8" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M266.1 38.8L233.0 65.5" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M233.0 65.5L199.9 64.3" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M199.9 64.3L166.8 51.3" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M166.8 51.3L133.7 38.3" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
-<path d="M133.7 38.3L100.6 45.3" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M100.6 45.3L67.5 32.1" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
-<g transform="translate(398.5 51.1) scale(8.39)" fill="#ad5b18"><title>2026-04-16 (42)</title>
+<path d="M399.8 33.3L369.5 45.7" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
+<path d="M369.5 45.7L339.2 29.2" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M339.2 29.2L308.8 54.8" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M308.8 54.8L278.5 49.9" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M278.5 49.9L248.2 42.6" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M248.2 42.6L217.8 66.7" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M217.8 66.7L187.5 60.4" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M187.5 60.4L157.2 47.4" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M157.2 47.4L126.8 38.0" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
+<path d="M126.8 38.0L96.5 46.2" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M96.5 46.2L66.2 32.3" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
+<g transform="translate(399.8 33.3) scale(9.19)" fill="#ad5b18"><title>2026-04-17 (115)</title>
+<circle r="1.78" fill="url(#sun)" opacity="0.78"/><path d="M-.58 -.58L.58 .58M-.58 .58L.58 -.58" stroke="#ad5b18" stroke-width=".09" opacity=".74"/>
+<path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
+<g transform="translate(369.5 45.7) scale(8.39)" fill="#ad5b18"><title>2026-04-16 (42)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(365.4 25.0) scale(5.38)" fill="#57509c"><title>2026-03-30 (1)</title>
+<g transform="translate(339.2 29.2) scale(5.38)" fill="#57509c"><title>2026-03-30 (1)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(332.3 50.3) scale(5.38)" fill="#57509c"><title>2026-03-20 (1)</title>
+<g transform="translate(308.8 54.8) scale(5.38)" fill="#57509c"><title>2026-03-20 (1)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(299.2 47.1) scale(5.38)" fill="#57509c"><title>2026-03-04 (1)</title>
+<g transform="translate(278.5 49.9) scale(5.38)" fill="#57509c"><title>2026-03-04 (1)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(266.1 38.8) scale(6.18)" fill="#57509c"><title>2026-02-28 (3)</title>
+<g transform="translate(248.2 42.6) scale(6.18)" fill="#57509c"><title>2026-02-28 (3)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(233.0 65.5) scale(6.42)" fill="#57509c"><title>2026-02-24 (4)</title>
+<g transform="translate(217.8 66.7) scale(6.42)" fill="#57509c"><title>2026-02-24 (4)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(199.9 64.3) scale(5.38)" fill="#57509c"><title>2026-02-21 (1)</title>
+<g transform="translate(187.5 60.4) scale(5.38)" fill="#57509c"><title>2026-02-21 (1)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(166.8 51.3) scale(5.86)" fill="#57509c"><title>2026-02-18 (2)</title>
+<g transform="translate(157.2 47.4) scale(5.86)" fill="#57509c"><title>2026-02-18 (2)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(133.7 38.3) scale(6.60)" fill="#246d89"><title>2026-02-17 (5)</title>
+<g transform="translate(126.8 38.0) scale(6.60)" fill="#246d89"><title>2026-02-17 (5)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(100.6 45.3) scale(5.38)" fill="#57509c"><title>2026-01-21 (1)</title>
+<g transform="translate(96.5 46.2) scale(5.38)" fill="#57509c"><title>2026-01-21 (1)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(67.5 32.1) scale(7.82)" fill="#ad5b18"><title>2026-01-20 (21)</title>
+<g transform="translate(66.2 32.3) scale(7.82)" fill="#ad5b18"><title>2026-01-20 (21)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
 <g transform="translate(480 46)">
@@ -87,56 +91,56 @@
 <g transform="rotate(290.323)"><path d="M0 -17V-32.16" stroke="#9afaf2" stroke-width="2.1" stroke-linecap="round"/><circle cy="-32.16" r="1.7" fill="#ffefde"/></g>
 <g transform="rotate(301.935)"><path d="M0 -17V-26.58" stroke="#9afaf2" stroke-width="2.1" stroke-linecap="round"/><circle cy="-26.58" r="1.7" fill="#ffefde"/></g>
 <g transform="rotate(313.548)"><path d="M0 -36V-38" stroke="#9bafcb" stroke-width="1.1"/></g>
-<g transform="rotate(325.161)"><path d="M0 -36V-38" stroke="#9bafcb" stroke-width="1.1"/></g>
+<g transform="rotate(325.161)"><path d="M0 -17V-31.02" stroke="#9afaf2" stroke-width="2.1" stroke-linecap="round"/><circle cy="-31.02" r="1.7" fill="#ffefde"/></g>
 <g transform="rotate(336.774)"><path d="M0 -36V-38" stroke="#9bafcb" stroke-width="1.1"/></g>
 <g transform="rotate(348.387)"><path d="M0 -36V-38" stroke="#9bafcb" stroke-width="1.1"/></g>
 <circle r="13.5" fill="url(#label)"/><circle r="2.7" fill="#111e2e"/>
 </g>
-<path d="M560.2 45.9L590.5 52.6" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
-<path d="M590.5 52.6L620.8 48.5" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M620.8 48.5L651.2 41.5" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
-<path d="M651.2 41.5L681.5 35.4" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M681.5 35.4L711.8 34.7" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
-<path d="M711.8 34.7L742.2 45.4" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
-<path d="M742.2 45.4L772.5 34.0" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M772.5 34.0L802.8 41.2" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M802.8 41.2L833.2 59.2" stroke="#246d89" stroke-width="1" opacity=".28"/>
-<path d="M833.2 59.2L863.5 64.0" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
-<path d="M863.5 64.0L893.8 37.4" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
-<g transform="translate(560.2 45.9) scale(9.19)" fill="#ad5b18"><title>2026-04-17 (115)</title>
-<circle r="1.78" fill="url(#sun)" opacity="0.78"/><path d="M-.58 -.58L.58 .58M-.58 .58L.58 -.58" stroke="#ad5b18" stroke-width=".09" opacity=".74"/>
-<path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(590.5 52.6) scale(8.43)" fill="#ad5b18"><title>2026-04-18 (44)</title>
+<path d="M560.2 46.6L590.5 52.8" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M590.5 52.8L620.8 47.4" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
+<path d="M620.8 47.4L651.2 39.6" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M651.2 39.6L681.5 40.7" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
+<path d="M681.5 40.7L711.8 49.6" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
+<path d="M711.8 49.6L742.2 28.1" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M742.2 28.1L772.5 28.6" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M772.5 28.6L802.8 53.3" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<path d="M802.8 53.3L833.2 68.3" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
+<path d="M833.2 68.3L863.5 43.4" stroke="#246d89" stroke-width="1.35" opacity=".58"/>
+<path d="M863.5 43.4L893.8 58.4" stroke="#246d89" stroke-width="1" opacity=".28"/>
+<g transform="translate(560.2 46.6) scale(8.43)" fill="#ad5b18"><title>2026-04-18 (44)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(620.8 48.5) scale(7.19)" fill="#246d89"><title>2026-04-23 (10)</title>
+<g transform="translate(590.5 52.8) scale(7.19)" fill="#246d89"><title>2026-04-23 (10)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(651.2 41.5) scale(5.38)" fill="#57509c"><title>2026-04-24 (1)</title>
+<g transform="translate(620.8 47.4) scale(5.38)" fill="#57509c"><title>2026-04-24 (1)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(681.5 35.4) scale(5.38)" fill="#57509c"><title>2026-08-25 (1)</title>
+<g transform="translate(651.2 39.6) scale(5.38)" fill="#57509c"><title>2026-08-25 (1)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(711.8 34.7) scale(5.86)" fill="#57509c"><title>2026-08-26 (2)</title>
+<g transform="translate(681.5 40.7) scale(5.86)" fill="#57509c"><title>2026-08-26 (2)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(742.2 45.4) scale(5.38)" fill="#57509c"><title>2026-08-27 (1)</title>
+<g transform="translate(711.8 49.6) scale(5.38)" fill="#57509c"><title>2026-08-27 (1)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(772.5 34.0) scale(5.38)" fill="#57509c"><title>2026-09-10 (1)</title>
+<g transform="translate(742.2 28.1) scale(5.38)" fill="#57509c"><title>2026-09-10 (1)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(802.8 41.2) scale(5.38)" fill="#57509c"><title>2026-12-21 (1)</title>
+<g transform="translate(772.5 28.6) scale(5.38)" fill="#57509c"><title>2026-12-21 (1)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(833.2 59.2) scale(5.86)" fill="#57509c"><title>2026-12-25 (2)</title>
+<g transform="translate(802.8 53.3) scale(5.86)" fill="#57509c"><title>2026-12-25 (2)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(863.5 64.0) scale(7.93)" fill="#ad5b18"><title>2026-12-26 (24)</title>
+<g transform="translate(833.2 68.3) scale(7.93)" fill="#ad5b18"><title>2026-12-26 (24)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
-<g transform="translate(893.8 37.4) scale(6.42)" fill="#57509c"><title>2026-12-27 (4)</title>
+<g transform="translate(863.5 43.4) scale(6.42)" fill="#57509c"><title>2026-12-27 (4)</title>
+<circle r="1.08" opacity=".1"/>
+<path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
+<g transform="translate(893.8 58.4) scale(7.64)" fill="#246d89"><title>2026-12-29 (17)</title>
 <circle r="1.08" opacity=".1"/>
 <path d="M0 -1.28Q.085 -.1 1 0Q.085 .1 0 1.28Q-.085 .1 -1 0Q-.085 -.1 0 -1.28"/><circle r=".21" fill="#ffffff"/></g>
 </svg>
