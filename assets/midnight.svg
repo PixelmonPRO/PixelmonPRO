@@ -510,7 +510,7 @@
     <use xlink:href="#scale" fill="#f2fbff" transform="translate(654.12 223.00) rotate(-40.24) scale(0.876 0.918)"/>
     <use xlink:href="#scale" fill="#fff3a9" transform="translate(674.26 202.98) rotate(-47.91) scale(0.876 0.942)"/>
     <use xlink:href="#scale" fill="#f2fbff" transform="translate(694.39 179.80) rotate(-49.25) scale(0.876 0.966)"/>
-    <use xlink:href="#scale" fill="#b4fff1" transform="translate(714.53 157.64) rotate(-45.18) scale(0.876 0.990)"/>
+    <use xlink:href="#scale" fill="#fff3a9" transform="translate(714.53 157.64) rotate(-45.18) scale(0.876 0.990)"/>
   </g>
   <g id="crest-head" transform="translate(757 133)">
     <path fill="#8dfcf8" d="M-37 -4L-44 -25L-20 -20L-50 -61L-14 -46L-27 -75L4 -54L13 -44L12 -60L26 -35L25 -23Q39 -21 48 -6L60 0L70 11L45 7L27 16L6 16L-11 21L-30 27L-19 15L-43 24Z"/>

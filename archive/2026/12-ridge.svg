@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
-<title id="title">Arkberg · December 2026 · 48 contributions · 5 active days</title>
-<desc id="desc">Day (contributions) — 21 (1), 25 (2), 26 (24), 27 (4), 29 (17)</desc>
+<title id="title">Arkberg · December 2026 · 54 contributions · 5 active days</title>
+<desc id="desc">Day (contributions) — 21 (1), 25 (2), 26 (24), 27 (4), 29 (23)</desc>
 <defs>
 <linearGradient id="haze" x2=".15" y2="1">
 <stop stop-color="#0f1d3b"/>
@@ -18,7 +18,7 @@
 <path fill="#274868" opacity=".76" d="M0 231L80 288L118 259L182 307L242 279L280 303L390 243L457 291L480 272L530 302L597 257L673 294L700 262V385H0Z"/>
 <path fill="#142d48" d="M0 309L54 267L174 330L278 293L364 324L432 305L530 335L677 254L700 257V426H0Z"/>
 <g transform="translate(556.67 0)"><path d="M-19.03 339L0 215.58L19.03 339Z" fill="url(#mount)"/><path d="M0 215.58L19.03 339L-2 339Z" fill="#13768b"/><path d="M-5 229.58L0 215.58L5 235.58L1 228.58L-2 235.58Z" fill="#efffff"/><circle cy="206.58" r="3.5" fill="#ffd99c"/></g>
-<g transform="translate(618.67 0)"><path d="M-18.23 339L0 231.65L18.23 339Z" fill="url(#mount)"/><path d="M0 231.65L18.23 339L-2 339Z" fill="#13768b"/><path d="M-5 245.65L0 231.65L5 251.65L1 244.65L-2 251.65Z" fill="#efffff"/><circle cy="222.65" r="3.5" fill="#ffd99c"/></g>
+<g transform="translate(618.67 0)"><path d="M-18.92 339L0 217.72L18.92 339Z" fill="url(#mount)"/><path d="M0 217.72L18.92 339L-2 339Z" fill="#13768b"/><path d="M-5 231.72L0 217.72L5 237.72L1 230.72L-2 237.72Z" fill="#efffff"/><circle cy="208.72" r="3.5" fill="#ffd99c"/></g>
 <g transform="translate(577.33 0)"><path d="M-16.05 339L0 275.60L16.05 339Z" fill="url(#mount)"/><path d="M0 275.60L16.05 339L-2 339Z" fill="#13768b"/><path d="M-5 289.60L0 275.60L5 295.60L1 288.60L-2 295.60Z" fill="#efffff"/><circle cy="266.60" r="3.5" fill="#ffd99c"/></g>
 <g transform="translate(536.00 0)"><path d="M-15.45 339L0 287.72L15.45 339Z" fill="url(#mount)"/><path d="M0 287.72L15.45 339L-2 339Z" fill="#13768b"/><path d="M-5 301.72L0 287.72L5 307.72L1 300.72L-2 307.72Z" fill="#efffff"/><circle cy="278.72" r="3.5" fill="#ffd99c"/></g>
 <g transform="translate(453.33 0)"><path d="M-15.03 339L0 296.30L15.03 339Z" fill="url(#mount)"/><path d="M0 296.30L15.03 339L-2 339Z" fill="#13768b"/><path d="M-5 310.30L0 296.30L5 316.30L1 309.30L-2 316.30Z" fill="#efffff"/><circle cy="287.30" r="3.5" fill="#ffd99c"/></g>
