@@ -77,7 +77,7 @@ The static illustration follows your GitHub theme. Read from the tip of the tail
 
 ## Updates
 
-[GitHub Actions](./.github/workflows/profile.yml) checks the calendar at 06:17 UTC and selects the morning, daytime, sunset and night illustrations at 05:17, 09:17, 17:17 and 21:17 Moscow time. Scheduled runs can be delayed. Only changed files are saved. A failed query leaves the previous snapshot in place. GitHub may [pause schedules after 60 days without repository activity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). The repository owner can enable or run the workflow from the Actions tab.
+[GitHub Actions](./.github/workflows/profile.yml) checks the [flight and lake scene](./FLIGHT.md) twice an hour. The calendar refresh is scheduled separately at 06:17 UTC each day. A delayed run selects the scene for the time it starts. Only changed files are saved. A failed query leaves the previous snapshot in place. GitHub may [pause schedules after 60 days without repository activity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). The repository owner can enable or run the workflow from the Actions tab.
 
 [Editing the collection, publishing the interactive edition and opening a seasonal poll](./scripts/EDITIONS.md)
 

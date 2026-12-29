@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from collections import Counter
@@ -15,13 +16,37 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class FlightClockTest(unittest.TestCase):
-    def test_moscow_clock_and_midnight_rollover(self) -> None:
+    def test_profile_clock_and_midnight_rollover(self) -> None:
         midnight = datetime(2026, 2, 28, 21, tzinfo=timezone.utc)
         self.assertEqual(scene(midnight - timedelta(seconds=1)), ("winter", "night"))
         for hour, name in [(0, "night"), (5, "dawn"), (9, "day"), (17, "sunset"), (21, "night")]:
             self.assertEqual(scene(midnight + timedelta(hours=hour)), ("spring", name))
         with self.assertRaises(ValueError):
             scene(datetime(2026, 3, 1))
+
+    def test_light_schedule_survives_a_missed_run_at_each_transition(self) -> None:
+        workflow = (ROOT / ".github/workflows/profile.yml").read_text(encoding="utf-8")
+        light = workflow.split("  light:", 1)[1].split("  update:", 1)[0]
+        cron = re.search(r"github\.event\.schedule == '([^']+)'", light)[1]
+        self.assertIn(f'- cron: "{cron}"', workflow)
+        self.assertIn(f"github.event.schedule != '{cron}'", workflow)
+        minute_field, hour_field, *days = cron.split()
+        self.assertEqual(days, ["*", "*", "*"])
+        minutes = sorted(map(int, minute_field.split(",")))
+        hours = range(24) if hour_field == "*" else sorted(map(int, hour_field.split(",")))
+        start = datetime(2026, 12, 28, tzinfo=timezone.utc)
+        body = banner(ROOT, (ROOT / "README.md").read_text(encoding="utf-8"), start)
+        changes = []
+        for hour in hours:
+            for minute in minutes:
+                if hour in (2, 6, 14, 18) and minute == minutes[0]:
+                    continue
+                at = start + timedelta(hours=hour, minutes=minute)
+                updated = banner(ROOT, body, at)
+                if updated != body:
+                    changes.append(scene(at)[1])
+                    body = updated
+        self.assertEqual(changes, ["dawn", "day", "sunset", "night"])
 
     def test_every_slot_has_matching_motion_and_still_and_keeps_calendar(self) -> None:
         body = (ROOT / "README.md").read_text(encoding="utf-8")

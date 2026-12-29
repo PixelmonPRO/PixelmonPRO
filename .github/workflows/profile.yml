@@ -1,9 +1,9 @@
-name: Refresh the contribution calendar
+name: Refresh the profile
 
 on:
   schedule:
     - cron: "17 6 * * *"
-    - cron: "17 2,14,18,21 * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   light:
-    if: github.repository == 'PixelmonPRO/PixelmonPRO' && github.ref == 'refs/heads/main' && github.event.schedule == '17 2,14,18,21 * * *'
+    if: github.repository == 'PixelmonPRO/PixelmonPRO' && github.ref == 'refs/heads/main' && github.event.schedule == '7,37 * * * *'
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -62,7 +62,7 @@ jobs:
   update:
     permissions:
       contents: write
-    if: github.repository == 'PixelmonPRO/PixelmonPRO' && github.ref == 'refs/heads/main' && github.event.schedule != '17 2,14,18,21 * * *'
+    if: github.repository == 'PixelmonPRO/PixelmonPRO' && github.ref == 'refs/heads/main' && github.event.schedule != '7,37 * * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
