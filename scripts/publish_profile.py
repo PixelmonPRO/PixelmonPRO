@@ -10,7 +10,7 @@ REPOSITORY = "PixelmonPRO/PixelmonPRO"
 MESSAGES = {
     "light": (
         "chore(profile): change the light over the skyline",
-        "Keep the flight banner and lake in sync with the Moscow clock and seasonal events.",
+        "Match the flight banner and lake to the current time of day and seasonal events.",
     ),
     "update": (
         "chore(profile): refresh contribution calendar",

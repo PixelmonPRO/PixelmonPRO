@@ -18,7 +18,7 @@ const dates=year=>{
   return values
 }
 
-test("dates follow midnight in Moscow, including the extra day and the 256th day",()=>{
+test("the profile date changes at midnight, including the extra day and the 256th day",()=>{
   const key=iso=>forDate(new Date(iso+"Z"))
   assert.equal(key("2028-02-28T20:59:59"),null)
   assert.equal(key("2028-02-28T21:00:00"),"leviathan")
