@@ -2,7 +2,7 @@
   <a href="./FLIGHT.md" title="Explore all four seasons and times of day">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="./assets/sky/visit-now.png">
-      <img src="./assets/sky/visit-now.gif" width="100%" alt="Articuno in flight · winter · night">
+      <img src="./assets/sky/visit-now.gif" width="100%" alt="Articuno in flight · winter · dawn">
     </picture>
   </a>
 </p>
