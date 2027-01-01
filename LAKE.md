@@ -4,7 +4,7 @@
 
 [Play the interactive edition](https://pixelmonpro.github.io/PixelmonPRO/lake.html)
 
-**Jan 2026 – Dec 2026** · 320 contributions · 76 public commits
+**Feb 2026 – Jan 2027** · 298 contributions · 58 public commits
 
 The twelve Poké Balls mark the months above the water. Select one on the profile to open its GitHub calendar. The reflections mark months with activity.
 
@@ -14,8 +14,6 @@ The koi swims east at dawn and by day, then west at sunset and at night. Collect
 
 | Date | Contributions | Public commits |
 | --- | ---: | ---: |
-| [2026-01-20](https://github.com/PixelmonPRO?tab=overview&from=2026-01-20&to=2026-01-20) | 21 | 17 |
-| [2026-01-21](https://github.com/PixelmonPRO?tab=overview&from=2026-01-21&to=2026-01-21) | 1 | 1 |
 | [2026-02-17](https://github.com/PixelmonPRO?tab=overview&from=2026-02-17&to=2026-02-17) | 5 | 0 |
 | [2026-02-18](https://github.com/PixelmonPRO?tab=overview&from=2026-02-18&to=2026-02-18) | 2 | 0 |
 | [2026-02-21](https://github.com/PixelmonPRO?tab=overview&from=2026-02-21&to=2026-02-21) | 1 | 0 |

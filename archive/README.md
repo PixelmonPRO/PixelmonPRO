@@ -2,6 +2,10 @@
 
 [Back to activity](../ACTIVITY.md)
 
+## [2027](./2027/README.md)
+
+<a href="./2027/01.svg"><img src="./2027/01.svg" width="32%" alt="January 2027 · 0 contributions · 0 active days"></a><br>
+
 ## [2026](./2026/README.md)
 
 <a href="./2026/01.svg"><img src="./2026/01.svg" width="32%" alt="January 2026 · 22 contributions · 2 active days"></a><a href="./2026/02.svg"><img src="./2026/02.svg" width="32%" alt="February 2026 · 15 contributions · 5 active days"></a><a href="./2026/03.svg"><img src="./2026/03.svg" width="32%" alt="March 2026 · 3 contributions · 3 active days"></a><br>

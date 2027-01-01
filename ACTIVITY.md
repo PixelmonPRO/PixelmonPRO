@@ -4,13 +4,11 @@
 
 <!-- sleeve:start -->
 
-[![Side B · December 2026 · 63 contributions · 5 active days](./archive/2026/12.svg)](./archive/2026/12.svg)
+[![Side B · January 2027 · 0 contributions · 0 active days](./archive/2027/01.svg)](./archive/2027/01.svg)
 
-**December 2026 · 63 contributions · 5 active days**
+**January 2027 · 0 contributions · 0 active days**
 
-<p>A save point marks a place in a game. On a button, a single word will do — “Save”.</p>
-
-[Open the interactive collection](https://pixelmonpro.github.io/PixelmonPRO/) · [All sleeves](./archive/README.md) · [Constellation](./archive/2026/12-sky.svg) · [Arkberg](./archive/2026/12-ridge.svg)
+[Open the interactive collection](https://pixelmonpro.github.io/PixelmonPRO/) · [All sleeves](./archive/README.md) · [Constellation](./archive/2027/01-sky.svg) · [Arkberg](./archive/2027/01-ridge.svg)
 
 <!-- sleeve:end -->
 
@@ -28,7 +26,6 @@ The Poké Balls open the last twelve months of activity, oldest first. The outer
 
 | Month | Contributions | Active days |
 | --- | ---: | ---: |
-| [Jan 2026](https://github.com/PixelmonPRO?tab=overview&from=2026-01-01&to=2026-01-31) | 22 | 2 |
 | [Feb 2026](https://github.com/PixelmonPRO?tab=overview&from=2026-02-01&to=2026-02-28) | 15 | 5 |
 | [Mar 2026](https://github.com/PixelmonPRO?tab=overview&from=2026-03-01&to=2026-03-31) | 3 | 3 |
 | [Apr 2026](https://github.com/PixelmonPRO?tab=overview&from=2026-04-01&to=2026-04-30) | 212 | 5 |
@@ -40,6 +37,7 @@ The Poké Balls open the last twelve months of activity, oldest first. The outer
 | [Oct 2026](https://github.com/PixelmonPRO?tab=overview&from=2026-10-01&to=2026-10-31) | 0 | 0 |
 | [Nov 2026](https://github.com/PixelmonPRO?tab=overview&from=2026-11-01&to=2026-11-30) | 0 | 0 |
 | [Dec 2026](https://github.com/PixelmonPRO?tab=overview&from=2026-12-01&to=2026-12-31) | 63 | 5 |
+| [Jan 2027](https://github.com/PixelmonPRO?tab=overview&from=2027-01-01&to=2027-01-31) | 0 | 0 |
 
 <!-- months:end -->
 
