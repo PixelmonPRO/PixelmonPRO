@@ -1,8 +1,8 @@
 <p align="center">
   <a href="./FLIGHT.md" title="Explore all four seasons and times of day">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/sky/winter-night.png">
-      <img src="./assets/sky/winter-night.gif" width="100%" alt="Articuno in flight · winter · night">
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/sky/winter-dawn.png">
+      <img src="./assets/sky/winter-dawn.gif" width="100%" alt="Articuno in flight · winter · dawn">
     </picture>
   </a>
 </p>
@@ -27,8 +27,8 @@
   <a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-02-01&amp;to=2026-02-28" title="February 2026 · 15 contributions · 5 active days"><img alt="February 2026 · 15 contributions · 5 active days" src="./archive/2026/02-ball.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-03-01&amp;to=2026-03-31" title="March 2026 · 3 contributions · 3 active days"><img alt="March 2026 · 3 contributions · 3 active days" src="./archive/2026/03-ball.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-04-01&amp;to=2026-04-30" title="April 2026 · 212 contributions · 5 active days"><img alt="April 2026 · 212 contributions · 5 active days" src="./archive/2026/04-ball.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-05-01&amp;to=2026-05-31" title="May 2026 · 0 contributions · 0 active days"><img alt="May 2026 · 0 contributions · 0 active days" src="./archive/2026/05-ball.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-06-01&amp;to=2026-06-30" title="June 2026 · 0 contributions · 0 active days"><img alt="June 2026 · 0 contributions · 0 active days" src="./archive/2026/06-ball.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-07-01&amp;to=2026-07-31" title="July 2026 · 0 contributions · 0 active days"><img alt="July 2026 · 0 contributions · 0 active days" src="./archive/2026/07-ball.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-08-01&amp;to=2026-08-31" title="August 2026 · 4 contributions · 3 active days"><img alt="August 2026 · 4 contributions · 3 active days" src="./archive/2026/08-ball.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-09-01&amp;to=2026-09-30" title="September 2026 · 1 contribution · 1 active day"><img alt="September 2026 · 1 contribution · 1 active day" src="./archive/2026/09-ball.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-10-01&amp;to=2026-10-31" title="October 2026 · 0 contributions · 0 active days"><img alt="October 2026 · 0 contributions · 0 active days" src="./archive/2026/10-ball.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-11-01&amp;to=2026-11-30" title="November 2026 · 0 contributions · 0 active days"><img alt="November 2026 · 0 contributions · 0 active days" src="./archive/2026/11-ball.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2026-12-01&amp;to=2026-12-31" title="December 2026 · 63 contributions · 5 active days"><img alt="December 2026 · 63 contributions · 5 active days" src="./archive/2026/12-ball.svg" width="8%"></a><a href="https://github.com/PixelmonPRO?tab=overview&amp;from=2027-01-01&amp;to=2027-01-31" title="January 2027 · 0 contributions · 0 active days"><img alt="January 2027 · 0 contributions · 0 active days" src="./archive/2027/01-ball.svg" width="8%"></a><br>
   <a href="https://pixelmonpro.github.io/PixelmonPRO/lake.html" title="Lake Trail · 58 public commits">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lake/winter-night.png">
-      <img src="./assets/lake/winter-night.gif" width="100%" alt="Koi collecting lights from the calendar · 58 public commits">
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lake/winter-dawn.png">
+      <img src="./assets/lake/winter-dawn.gif" width="100%" alt="Koi collecting lights from the calendar · 58 public commits">
     </picture>
   </a><br>
   <sub>Feb 2026 – Jan 2027 · 298 contributions · 22 active days · 58&nbsp;public&nbsp;commits</sub>
